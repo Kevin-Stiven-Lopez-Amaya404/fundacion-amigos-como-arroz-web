@@ -1,5 +1,7 @@
 // Decoración de la temporada (guirnalda, nieve, botón para pausarla y cuenta regresiva). La temporada la decide
 // seasonal.js en el <head> (atributo data-season); este módulo llega diferido con main.js e interna.js.
+import { initAdornosNavidad } from "./navidad-adornos.js";
+
 const SEASON_CONFIG = {
   // Copos simultáneos. En móvil se usa la versión reducida.
   snowflakes: { desktop: 14, mobile: 6 }, // pocos y tenues: decoran sin tapar el texto
@@ -170,6 +172,7 @@ export function initTemporada() {
   const init = () => {
     revealSeasonBlocks();
     buildGarland();
+    if (season === "navidad") initAdornosNavidad({ reduceMotion, isSmall });
     // La nieve solo aparece si hay dónde poner su botón de pausa.
     const canPause = Boolean(document.querySelector(".site-header .nav-list"));
     if (canPause && readSnowPreference()) buildSnow();

@@ -103,6 +103,52 @@
   .xmas-snow-toggle[aria-pressed="false"] { color: var(--texto-3); }
 
 
+  /* ===== Adornos de HU29 (los crea assets/js/modules/navidad-adornos.js) ===== */
+  .xmas-adorno { pointer-events: none; }
+  .xmas-adorno svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+  /* Papá Noel con sus renos: dentro de la foto del inicio (que recorta lo que sale), fuera de vista hasta que vuela */
+  .xmas-santa {
+    position: absolute;
+    top: clamp(12px, 9%, 90px);
+    left: 0;
+    z-index: 1;
+    width: clamp(180px, 32vw, 460px);
+    transform: translateX(-110%);
+    filter: drop-shadow(0 4px 10px rgb(12 20 28 / 0.35));
+  }
+  /* Estela de estrellitas detrás del trineo */
+  .xmas-santa::before {
+    content: "";
+    position: absolute;
+    top: 58%;
+    right: 100%;
+    width: 45%;
+    height: 10px;
+    background: radial-gradient(circle, var(--sol) 0 1.6px, transparent 2.2px) 0 50% / 14px 10px repeat-x;
+    mask-image: linear-gradient(90deg, transparent, #000);
+    opacity: 0;
+  }
+  .xmas-santa--vuela { animation: xmas-vuelo 7s cubic-bezier(0.45, 0.05, 0.55, 0.95) both; }
+  .xmas-santa--vuela::before { animation: xmas-twinkle 0.8s ease-in-out infinite; opacity: 0.9; }
+  .xmas-santa--vuela .xmas-patas { transform-box: fill-box; transform-origin: 50% 0; animation: xmas-galope 0.45s ease-in-out infinite alternate; }
+  .xmas-santa--vuela .xmas-renos { animation: xmas-mece 0.9s ease-in-out infinite alternate; }
+  .xmas-santa--vuela .xmas-trineo { animation: xmas-mece 1.2s ease-in-out infinite alternate-reverse; }
+
+  @keyframes xmas-vuelo {
+    0% { transform: translate(-110%, 40%) rotate(5deg); }
+    50% { transform: translate(calc(50vw - 50%), -8%) rotate(-3deg); }
+    100% { transform: translate(110vw, 12%) rotate(-7deg); }
+  }
+  @keyframes xmas-galope {
+    from { transform: rotate(-10deg); }
+    to { transform: rotate(10deg); }
+  }
+  @keyframes xmas-mece {
+    from { transform: translateY(-2px); }
+    to { transform: translateY(2px); }
+  }
+
   @keyframes xmas-fall {
     from { transform: translate3d(0, -5vh, 0) rotate(0deg); }
     to { transform: translate3d(var(--drift), calc(100svh + 48px), 0) rotate(200deg); }
@@ -119,6 +165,9 @@
   @media (prefers-reduced-motion: reduce) {
     .xmas-snow, .xmas-garland span::after, .xmas-ornament { animation: none; }
     .xmas-snow { display: none; }
+    /* Sin movimiento: Papá Noel se queda quieto en la esquina de la foto */
+    .xmas-santa { left: auto; right: 4%; width: clamp(140px, 24vw, 300px); transform: none; }
+    .xmas-adorno, .xmas-adorno *, .xmas-adorno::before, .xmas-adorno::after { animation: none !important; }
   }
   @media print {
     .xmas-snow, .xmas-garland, .xmas-snow-toggle { display: none; }

@@ -175,3 +175,68 @@ test("datos vacíos no dejan secciones vacías; con ejemplo aparecen", async ({ 
     await expect(page.locator(selector).first(), selector).toBeAttached();
   }
 });
+
+// Navidad (HU29): adornos de temporada. Con movimiento (la configuración general usa «reduce»).
+test.describe("Navidad", () => {
+  test.use({ reducedMotion: "no-preference" });
+  const NAVIDAD = "index.html?temporada=navidad";
+
+  test("Papá Noel está en el inicio, decorativo y sin recibir clics", async ({ page }) => {
+    await ir(page, NAVIDAD);
+    const santa = page.locator(".hero .xmas-santa");
+    await expect(santa).toHaveCount(1);
+    await expect(santa).toHaveAttribute("aria-hidden", "true");
+    expect(await santa.evaluate((e) => getComputedStyle(e).pointerEvents)).toBe("none");
+  });
+
+  test("Donar del inicio sigue recibiendo el clic mientras pasa Papá Noel", async ({ page }) => {
+    await ir(page, NAVIDAD);
+    const llega = () => {
+      const boton = document.querySelector(".hero-actions .btn-pink");
+      const r = boton.getBoundingClientRect();
+      return boton.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
+    };
+    // Durante la entrada del inicio (GSAP, ~3,5 s) el botón aún no recibe clics, con o sin Navidad: se espera a que
+    // los reciba y después se vigila mientras dura el vuelo (de 1,2 a 8,2 s).
+    await page.waitForFunction(llega, null, { timeout: 10000 });
+    for (const espera of [0, 1000, 1000]) {
+      await page.waitForTimeout(espera);
+      expect(await page.evaluate(llega)).toBe(true);
+    }
+  });
+
+  test("Papá Noel no crea desborde horizontal en 320 px", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await ir(page, NAVIDAD);
+    for (const espera of [0, 2000]) {
+      await page.waitForTimeout(espera);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+    }
+  });
+
+  test("con movimiento reducido Papá Noel se ve, quieto", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await ir(page, NAVIDAD);
+    const santa = page.locator(".hero .xmas-santa");
+    await expect(santa).toBeVisible();
+    const animaciones = await santa.evaluate((e) => [e, ...e.querySelectorAll("*")].map((n) => getComputedStyle(n).animationName).filter((a) => a !== "none"));
+    expect(animaciones).toEqual([]);
+  });
+
+  test("sin temporada no hay ningún adorno", async ({ page }) => {
+    await ir(page, "index.html?temporada=off");
+    expect(await page.locator(".xmas-adorno").count()).toBe(0);
+  });
+
+  test("Papá Noel vuelve a pasar al llegar a la campaña (solo en pantallas grandes)", async ({ page }, info) => {
+    await ir(page, NAVIDAD);
+    const santa = page.locator(".hero .xmas-santa");
+    // Primer vuelo al cargar; luego se borra la marca para ver si el segundo la vuelve a poner.
+    await expect(santa).toHaveClass(/xmas-santa--vuela/);
+    await santa.evaluate((e) => e.classList.remove("xmas-santa--vuela"));
+    await page.locator("#navidad").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(500);
+    if (info.project.name.endsWith("1440")) await expect(santa).toHaveClass(/xmas-santa--vuela/);
+    else await expect(santa).not.toHaveClass(/xmas-santa--vuela/);
+  });
+});
