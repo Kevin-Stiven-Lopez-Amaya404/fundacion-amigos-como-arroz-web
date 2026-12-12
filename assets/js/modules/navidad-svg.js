@@ -26,7 +26,7 @@ const renoDePerfil = (x, nariz) => `
     <path d="M24 44 Q31 40 40 44" fill="none" stroke="${ORO}" stroke-width="2"/>
   </g>`;
 
-export const SVG = {
+const DIBUJOS = {
   // Papá Noel en su trineo, con tres renos adelante. Vuela hacia la derecha.
   santa: `${abre("0 0 400 100")}
     <path d="M100 52 C150 50 190 48 340 46" fill="none" stroke="${ORO}" stroke-width="1.4" opacity=".85"/>
@@ -106,3 +106,6 @@ export const SVG = {
     <path d="M12 1.5 L14.9 8.6 L22.5 9.2 L16.7 14.1 L18.5 21.6 L12 17.6 L5.5 21.6 L7.3 14.1 L1.5 9.2 L9.1 8.6 Z" fill="${ORO}"/>
   </svg>`
 };
+
+// Sin espacios entre etiquetas: así los dibujos no suman texto (ni espacios) a las etiquetas donde se insertan.
+export const SVG = Object.fromEntries(Object.entries(DIBUJOS).map(([nombre, svg]) => [nombre, svg.replace(/>\s+</g, "><").trim()]));

@@ -135,6 +135,59 @@
   .xmas-santa--vuela .xmas-renos { animation: xmas-mece 0.9s ease-in-out infinite alternate; }
   .xmas-santa--vuela .xmas-trineo { animation: xmas-mece 1.2s ease-in-out infinite alternate-reverse; }
 
+  /* Luces: un cable curvo con bombillos de colores que parpadean, arriba de la foto */
+  .xmas-luces {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    display: flex;
+    justify-content: space-around;
+    height: 34px;
+    padding-inline: 2%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='30' preserveAspectRatio='none'%3E%3Cpath d='M0 2 Q40 26 80 2' fill='none' stroke='%232b3a2f' stroke-width='1.6'/%3E%3C/svg%3E") 0 0 / calc(100% / 9) 30px repeat-x;
+  }
+  .xmas-luces i {
+    position: relative;
+    top: calc(14px + 8px * sin(var(--i) * 1.75rad));
+    width: 9px;
+    height: 14px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    background: var(--color);
+    box-shadow: 0 0 12px 3px color-mix(in srgb, var(--color) 65%, transparent);
+    animation: xmas-twinkle 1.8s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -0.29s);
+  }
+  @media (max-width: 759px) { .xmas-luces i:nth-child(odd) { display: none; } }
+
+  /* Gorrito y estrellas en las etiquetas «■ Nombre» */
+  .xmas-gorro, .xmas-estrella { display: inline-block; flex: none; }
+  .xmas-gorro { width: 1.5em; margin-left: 2px; transform-origin: 20% 90%; animation: xmas-sway 3.5s ease-in-out infinite; }
+  .xmas-estrella { width: 0.9em; animation: xmas-brilla 2.4s ease-in-out infinite; }
+  .xmas-estrella + .xmas-estrella { width: 0.6em; animation-delay: -1.2s; }
+
+  /* Esferas colgando, arriba a la derecha de la sección */
+  .xmas-esferas {
+    position: absolute;
+    top: 0;
+    right: var(--margen);
+    z-index: 0;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .xmas-esferas .xmas-ornament { width: clamp(26px, 3vw, 40px); }
+  .xmas-esferas .xmas-ornament:nth-child(2) { width: clamp(20px, 2.4vw, 32px); margin-top: -14px; animation-delay: -2s; animation-duration: 7s; }
+  .xmas-esferas .xmas-ornament:nth-child(3) { width: clamp(30px, 3.4vw, 46px); margin-top: -26px; animation-delay: -4s; animation-duration: 5.5s; }
+
+  /* Lazo de regalo en las cifras */
+  html[data-season="navidad"] #impacto .metric-card { position: relative; }
+  .xmas-lazo { position: absolute; top: -10px; right: 8px; width: 28px; transform: rotate(12deg); }
+
+  @keyframes xmas-brilla {
+    0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    50% { opacity: 0.45; transform: scale(0.75) rotate(20deg); }
+  }
+
   @keyframes xmas-vuelo {
     0% { transform: translate(-110%, 40%) rotate(5deg); }
     50% { transform: translate(calc(50vw - 50%), -8%) rotate(-3deg); }

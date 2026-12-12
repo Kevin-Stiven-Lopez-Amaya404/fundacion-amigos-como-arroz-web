@@ -228,6 +228,26 @@ test.describe("Navidad", () => {
     expect(await page.locator(".xmas-adorno").count()).toBe(0);
   });
 
+  test("luces, gorritos, esferas y lazos en la portada sin cambiar los textos", async ({ page }, info) => {
+    await ir(page, "index.html?temporada=off");
+    // textContent: la temporada misma muestra u oculta bloques; los adornos no deben sumar texto.
+    const textos = await page.locator(".eyebrow").allTextContents();
+    await ir(page, NAVIDAD);
+    await expect(page.locator(".hero .xmas-luces")).toHaveCount(1);
+    expect(await page.locator(".xmas-gorro").count()).toBe(await page.locator(".eyebrow:not(.hero-badge)").count());
+    await expect(page.locator("#impacto .xmas-esferas .xmas-ornament")).toHaveCount(info.project.name.endsWith("1440") ? 3 : 1);
+    const tarjetas = page.locator("#impacto .metric-card");
+    expect(await tarjetas.count()).toBeGreaterThan(0);
+    expect(await page.locator("#impacto .metric-card .xmas-lazo").count()).toBe(await tarjetas.count());
+    expect(await page.locator(".eyebrow").allTextContents()).toEqual(textos);
+  });
+
+  test("gorrito y luces en las páginas internas", async ({ page }) => {
+    await ir(page, "programas/semilla.html?temporada=navidad");
+    await expect(page.locator(".program-detail-kicker .xmas-gorro")).toHaveCount(await page.locator(".program-detail-kicker").count());
+    await expect(page.locator(".pagina-portada .xmas-luces")).toHaveCount(1);
+  });
+
   test("Papá Noel vuelve a pasar al llegar a la campaña (solo en pantallas grandes)", async ({ page }, info) => {
     await ir(page, NAVIDAD);
     const santa = page.locator(".hero .xmas-santa");
