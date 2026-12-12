@@ -183,6 +183,52 @@
   html[data-season="navidad"] #impacto .metric-card { position: relative; }
   .xmas-lazo { position: absolute; top: -10px; right: 8px; width: 28px; transform: rotate(12deg); }
 
+  /* Campaña: reno que asoma desde abajo a la izquierda, regalos que se abren abajo a la derecha, campana */
+  .xmas-campaign { overflow: hidden; }
+  .xmas-reno-asoma {
+    position: absolute;
+    bottom: 0;
+    left: var(--margen);
+    width: clamp(70px, 9vw, 120px);
+    transform: translateY(105%);
+    transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1) 200ms;
+  }
+  .xmas-reno-asoma.xmas-visto { transform: translateY(18%); animation: xmas-asoma 4s ease-in-out 1.2s infinite; }
+  .xmas-regalos { position: absolute; right: var(--margen); bottom: 12px; display: flex; gap: 6px; align-items: flex-end; }
+  .xmas-regalo-abre { width: clamp(34px, 4vw, 52px); }
+  .xmas-regalo-abre:nth-child(2) { width: clamp(44px, 5vw, 66px); }
+  .xmas-regalo-abre .xmas-tapa { transform-box: fill-box; transform-origin: 0 100%; }
+  .xmas-regalos.xmas-visto .xmas-tapa { animation: xmas-abre 3.6s ease-in-out infinite; }
+  .xmas-regalos.xmas-visto .xmas-regalo-abre:nth-child(2) .xmas-tapa { animation-delay: -1.2s; }
+  .xmas-regalos.xmas-visto .xmas-regalo-abre:nth-child(3) .xmas-tapa { animation-delay: -2.4s; }
+  .xmas-campana { display: block; width: 34px; transform-origin: 50% 10%; animation: xmas-campanea 2.2s ease-in-out infinite; }
+  .xmas-campana .xmas-badajo { transform-box: view-box; transform-origin: 16px 8px; animation: xmas-campanea 2.2s ease-in-out -0.2s infinite; }
+  /* La campana solo cuando hay cuenta regresiva */
+  .xmas-campana:has(+ .xmas-countdown:empty) { display: none; }
+
+  /* Regalito en los botones Donar */
+  /* Fondo blanco: el regalo rojo no se ve sobre el botón rosa */
+  .xmas-regalo-boton { display: inline-block; width: 1.5em; margin-left: 0.45em; padding: 0.15em; border-radius: 50%; background: #fff; vertical-align: -0.35em; transform-origin: 50% 90%; }
+  a:hover > .xmas-regalo-boton, a:focus-visible > .xmas-regalo-boton { animation: xmas-agita 0.6s ease-in-out 2; }
+
+  @keyframes xmas-asoma {
+    0%, 100% { transform: translateY(18%) rotate(0deg); }
+    50% { transform: translateY(12%) rotate(-5deg); }
+  }
+  @keyframes xmas-abre {
+    0%, 55%, 100% { transform: translateY(0) rotate(0deg); }
+    70%, 85% { transform: translateY(-9px) rotate(-18deg); }
+  }
+  @keyframes xmas-campanea {
+    0%, 100% { transform: rotate(-12deg); }
+    50% { transform: rotate(12deg); }
+  }
+  @keyframes xmas-agita {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    25% { transform: rotate(-16deg) scale(1.15); }
+    75% { transform: rotate(16deg) scale(1.15); }
+  }
+
   @keyframes xmas-brilla {
     0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
     50% { opacity: 0.45; transform: scale(0.75) rotate(20deg); }
@@ -221,6 +267,7 @@
     /* Sin movimiento: Papá Noel se queda quieto en la esquina de la foto */
     .xmas-santa { left: auto; right: 4%; width: clamp(140px, 24vw, 300px); transform: none; }
     .xmas-adorno, .xmas-adorno *, .xmas-adorno::before, .xmas-adorno::after { animation: none !important; }
+    .xmas-reno-asoma { transform: translateY(18%); transition: none; }
   }
   @media print {
     .xmas-snow, .xmas-garland, .xmas-snow-toggle { display: none; }

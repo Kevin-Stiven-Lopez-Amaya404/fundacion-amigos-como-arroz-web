@@ -95,7 +95,40 @@ function ponerLazos() {
   document.querySelectorAll("#impacto .metric-card").forEach((tarjeta) => tarjeta.append(adorno("regalo", "xmas-lazo")));
 }
 
+// Campaña: un reno que asoma cuando la sección entra en pantalla, tres regalos que se abren y una campana junto a
+// la cuenta regresiva.
+function decorarCampana() {
+  const campana = document.querySelector("#navidad");
+  if (!campana) return;
+
+  const reno = adorno("reno", "xmas-reno-asoma");
+  const regalos = document.createElement("span");
+  regalos.className = "xmas-adorno xmas-regalos";
+  regalos.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 3; i += 1) regalos.append(adorno("regalo", "xmas-regalo-abre"));
+  campana.append(reno, regalos);
+  campana.querySelector("[data-xmas-countdown]")?.before(adorno("campana", "xmas-campana"));
+
+  const marcar = () => [reno, regalos].forEach((elemento) => elemento.classList.add("xmas-visto"));
+  if (!("IntersectionObserver" in window)) return marcar();
+  const observador = new IntersectionObserver((entradas) => {
+    if (!entradas.some((entrada) => entrada.isIntersecting)) return;
+    marcar();
+    observador.disconnect();
+  }, { threshold: 0.25 });
+  observador.observe(campana);
+}
+
+// Regalito al final de cada botón Donar: se agita al pasar el mouse o con el foco del teclado.
+function regalosEnBotones() {
+  document.querySelectorAll('a[data-analytics-event="clic_donar"]').forEach((enlace) => {
+    enlace.append(adorno("regalo", "xmas-regalo-boton"));
+  });
+}
+
 export function initAdornosNavidad({ reduceMotion, isSmall }) {
+  decorarCampana();
+  regalosEnBotones();
   ponerSanta({ reduceMotion, isSmall });
   colgarLuces();
   ponerGorrosYEstrellas();

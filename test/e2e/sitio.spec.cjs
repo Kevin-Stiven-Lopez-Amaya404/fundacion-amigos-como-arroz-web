@@ -248,6 +248,25 @@ test.describe("Navidad", () => {
     await expect(page.locator(".pagina-portada .xmas-luces")).toHaveCount(1);
   });
 
+  test("la campaña tiene reno que asoma, tres regalos y campana", async ({ page }) => {
+    await ir(page, NAVIDAD);
+    await expect(page.locator("#navidad .xmas-reno-asoma")).toHaveCount(1);
+    await expect(page.locator("#navidad .xmas-regalo-abre")).toHaveCount(3);
+    await expect(page.locator("#navidad .xmas-campana")).toHaveCount(1);
+    await page.locator("#navidad").scrollIntoViewIfNeeded();
+    await expect(page.locator("#navidad .xmas-reno-asoma")).toHaveClass(/xmas-visto/);
+  });
+
+  test("cada Donar lleva su regalito sin cambiar su nombre", async ({ page }) => {
+    await ir(page, "index.html?temporada=off");
+    const nombres = await page.locator("a[data-analytics-event=\"clic_donar\"]").evaluateAll((enlaces) => enlaces.map((a) => a.textContent.trim()));
+    await ir(page, NAVIDAD);
+    const donar = page.locator("a[data-analytics-event=\"clic_donar\"]");
+    const conTemporada = await donar.evaluateAll((enlaces) => enlaces.map((a) => a.textContent.trim()));
+    expect(conTemporada).toEqual(nombres);
+    expect(await page.locator("a[data-analytics-event=\"clic_donar\"] .xmas-regalo-boton").count()).toBe(await donar.count());
+  });
+
   test("Papá Noel vuelve a pasar al llegar a la campaña (solo en pantallas grandes)", async ({ page }, info) => {
     await ir(page, NAVIDAD);
     const santa = page.locator(".hero .xmas-santa");
