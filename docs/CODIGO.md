@@ -97,7 +97,7 @@ Lee `#site-data` (JSON que Eleventy escribe desde `site.json`): `SITE_DATA`, `CO
 | `eventos.js` | `registrarEvento()` y registro de los clics con `data-analytics-*` (solo si GA está cargado). |
 | `cookies.js` | Aviso de cookies y carga de GA4 solo con permiso; «Preferencias de cookies» del pie. |
 | `copiar.js` | Botones «Copiar número» de Donar, con anuncio en `role="status"`. |
-| `temporada.js` | Guirnalda, nieve (solo sobre las fotos del inicio, la campaña y las portadas internas; no con movimiento reducido ni Save-Data), botón Nieve y cuenta regresiva. Con Navidad llama a `initAdornosNavidad`. |
+| `temporada.js` | Guirnalda, nieve (solo sobre las fotos del inicio, la campaña y las portadas internas; no con movimiento reducido ni Save-Data), botón «Animaciones» (quita la nieve y pone `html[data-xmas-quieto]`, que pausa los adornos) y cuenta regresiva. Con Navidad llama a `initAdornosNavidad`. |
 | `navidad-adornos.js` | Adornos de Navidad (HU29): Papá Noel con renos, luces, gorritos, estrellas, esferas, lazos, reno, regalos y campana de la campaña, regalito en Donar. `adorno(nombre, clase)` crea un `<span aria-hidden>` con el dibujo. |
 | `navidad-svg.js` | Los dibujos SVG de la temporada (`SVG.santa`, `reno`, `regalo`, `esfera`, `gorro`, `campana`, `estrella`), compactos y sin texto. |
 | `animaciones.js` | Importa y arranca, en tareas separadas, `movimiento.js`, `portada.js` e `historias.js` (los que usan GSAP). |

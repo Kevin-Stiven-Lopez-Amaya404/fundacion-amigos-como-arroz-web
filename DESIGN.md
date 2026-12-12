@@ -300,14 +300,14 @@ Mismos tiempos y curvas que la referencia, recreados con código propio: salida 
 - Con movimiento reducido no corre nada de esto; en celulares todo se mueve, pero sin desenfoques ni pantallas fijas.
 
 ### Temporada de Navidad
-La guirnalda va sobre la píldora y el botón de nieve es un ícono más de la barra.
+La guirnalda va sobre la píldora y el botón «Animaciones» (copo de nieve) es un ícono más de la barra: detiene la nieve y todos los adornos (WCAG 2.2.2).
 - **Adornos (HU29):** dibujos SVG propios en rojo, dorado y verde de temporada, más el rosa y el amarillo del logo; nada de personajes de marcas.
-  - Papá Noel con trineo y tres renos cruza la foto del inicio en 7 s, detrás del texto (dentro de `.pantalla-fondo`), con estela de estrellas; vuelve a pasar al llegar a la campaña (solo ≥ 761 px).
+  - Papá Noel con trineo y tres renos cruza la foto del inicio en 7 s, detrás del texto (dentro de `.pantalla-fondo`), con estela de estrellas; otro cruza la campaña, también detrás del texto, cuando aparece en pantalla (solo ≥ 761 px).
   - Luces que parpadean arriba de las fotos de portada; gorrito y dos estrellas en cada etiqueta de sección (no dentro del `h2`: SplitText lo parte en letras).
   - Esferas que se mecen en Programas, Impacto e Informes (una en celular); lazo de regalo en cada cifra.
   - Campaña: reno que asoma, tres regalos que se abren y campana junto a la cuenta regresiva.
   - Cada botón Donar lleva un regalito sobre un círculo blanco que se agita con el mouse o el foco.
-  - Con movimiento reducido todo queda quieto (Papá Noel en la esquina de la foto); con ahorro de datos no hay Papá Noel.
+  - Con movimiento reducido todo queda quieto (Papá Noel en la esquina de la foto); con ahorro de datos no hay Papá Noel y lo demás va quieto. En celular, sin sombras ni brillos.
 
 ## Do's and Don'ts
 

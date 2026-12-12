@@ -185,6 +185,8 @@
 
   /* Campaña: reno que asoma desde abajo a la izquierda, regalos que se abren abajo a la derecha, campana */
   .xmas-campaign { overflow: hidden; }
+  /* El segundo Papá Noel cruza la campaña detrás del texto (la sección aísla el apilado: sigue sobre su fondo) */
+  .xmas-campaign .xmas-santa { z-index: -1; }
   .xmas-reno-asoma {
     position: absolute;
     bottom: 0;
@@ -210,6 +212,17 @@
   /* Fondo blanco: el regalo rojo no se ve sobre el botón rosa */
   .xmas-regalo-boton { display: inline-block; width: 1.5em; margin-left: 0.45em; padding: 0.15em; border-radius: 50%; background: #fff; vertical-align: -0.35em; transform-origin: 50% 90%; }
   a:hover > .xmas-regalo-boton, a:focus-visible > .xmas-regalo-boton { animation: xmas-agita 0.6s ease-in-out 2; }
+
+  /* Botón «Animaciones» apagado (o ahorro de datos): todo queda donde está */
+  html[data-xmas-quieto] :is(.xmas-adorno, .xmas-adorno *, .xmas-garland span),
+  html[data-xmas-quieto] :is(.xmas-adorno, .xmas-adorno *, .xmas-garland span)::before,
+  html[data-xmas-quieto] :is(.xmas-adorno, .xmas-adorno *, .xmas-garland span)::after { animation-play-state: paused !important; }
+
+  /* En celular, sin desenfoques (sombras y brillos cuestan en equipos modestos) */
+  @media (max-width: 759px) {
+    .xmas-santa { filter: none; }
+    .xmas-luces i, .xmas-garland span::after { box-shadow: none; }
+  }
 
   @keyframes xmas-asoma {
     0%, 100% { transform: translateY(18%) rotate(0deg); }

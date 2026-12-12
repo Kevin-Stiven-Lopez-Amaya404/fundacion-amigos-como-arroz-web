@@ -20,26 +20,32 @@ function volarSanta(santa) {
   santa.classList.add("xmas-santa--vuela");
 }
 
-// Papá Noel cruza la foto del inicio al cargar y, en pantallas grandes, otra vez al llegar a la campaña.
+function crearSanta(contenedor) {
+  const santa = adorno("santa", "xmas-santa");
+  santa.addEventListener("animationend", (evento) => {
+    if (evento.target === santa) santa.classList.remove("xmas-santa--vuela");
+  });
+  contenedor.append(santa);
+  return santa;
+}
+
+// Papá Noel cruza la foto del inicio al cargar y, en pantallas grandes, cruza también la campaña cuando aparece
+// en pantalla (ahí sí lo ve quien bajó; el inicio ya quedó arriba).
 function ponerSanta({ reduceMotion, isSmall }) {
   const fondo = document.querySelector(".hero > .pantalla-fondo");
   const ahorroDeDatos = Boolean(navigator.connection && navigator.connection.saveData);
   if (!fondo || ahorroDeDatos) return;
 
-  const santa = adorno("santa", "xmas-santa");
-  santa.addEventListener("animationend", (evento) => {
-    if (evento.target === santa) santa.classList.remove("xmas-santa--vuela");
-  });
-  fondo.append(santa);
+  const santa = crearSanta(fondo);
   if (reduceMotion.matches) return; // queda quieto en una esquina (CSS)
-
   window.setTimeout(() => volarSanta(santa), PRIMER_VUELO_MS);
 
   const campana = document.querySelector("#navidad");
   if (isSmall.matches || !campana || !("IntersectionObserver" in window)) return;
+  const santaCampana = crearSanta(campana);
   const observador = new IntersectionObserver((entradas) => {
     if (!entradas.some((entrada) => entrada.isIntersecting)) return;
-    volarSanta(santa);
+    volarSanta(santaCampana);
     observador.disconnect();
   }, { threshold: 0.3 });
   observador.observe(campana);

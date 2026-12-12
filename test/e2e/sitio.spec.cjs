@@ -270,15 +270,38 @@ test.describe("Navidad", () => {
     expect(await page.locator("a[data-analytics-event=\"clic_donar\"] .xmas-regalo-boton").count()).toBe(await donar.count());
   });
 
-  test("Papá Noel vuelve a pasar al llegar a la campaña (solo en pantallas grandes)", async ({ page }, info) => {
+  test("Papá Noel vuelve a pasar en la campaña, a la vista (solo en pantallas grandes)", async ({ page }, info) => {
     await ir(page, NAVIDAD);
-    const santa = page.locator(".hero .xmas-santa");
-    // Primer vuelo al cargar; luego se borra la marca para ver si el segundo la vuelve a poner.
-    await expect(santa).toHaveClass(/xmas-santa--vuela/);
-    await santa.evaluate((e) => e.classList.remove("xmas-santa--vuela"));
+    const santa = page.locator("#navidad .xmas-santa");
+    if (!info.project.name.endsWith("1440")) return expect(santa).toHaveCount(0);
     await page.locator("#navidad").scrollIntoViewIfNeeded();
-    await page.waitForTimeout(500);
-    if (info.project.name.endsWith("1440")) await expect(santa).toHaveClass(/xmas-santa--vuela/);
-    else await expect(santa).not.toHaveClass(/xmas-santa--vuela/);
+    await expect(santa).toHaveClass(/xmas-santa--vuela/);
+    await expect(santa).toBeInViewport();
+    // Vuela detrás del texto de la campaña (no lo tapa): por debajo del contenido en el apilado.
+    expect(Number(await santa.evaluate((e) => getComputedStyle(e).zIndex))).toBeLessThan(0);
+  });
+
+  test("el botón Animaciones detiene toda la decoración navideña", async ({ page }) => {
+    await ir(page, NAVIDAD);
+    const boton = page.locator(".xmas-snow-toggle");
+    // En celular vive en el menú cerrado (oculto): se comprueba su texto, que es su nombre.
+    await expect(boton).toHaveText("Animaciones");
+    await expect(boton).toHaveAttribute("aria-pressed", "true");
+    await boton.evaluate((b) => b.click());
+    await expect(boton).toHaveAttribute("aria-pressed", "false");
+    await expect(page.locator(".xmas-snow")).toHaveCount(0);
+    const enMovimiento = await page.evaluate(() =>
+      [...document.querySelectorAll(".xmas-adorno, .xmas-adorno *, .xmas-garland span")].flatMap((n) => [getComputedStyle(n), getComputedStyle(n, "::before"), getComputedStyle(n, "::after")])
+        .filter((s) => s.animationName !== "none" && s.animationPlayState !== "paused").length);
+    expect(enMovimiento).toBe(0);
+  });
+
+  test("en celular los adornos no llevan desenfoques", async ({ page }, info) => {
+    test.skip(!info.project.name.endsWith("390"), "solo celular");
+    await ir(page, NAVIDAD);
+    const desenfoques = await page.evaluate(() =>
+      [...document.querySelectorAll(".xmas-adorno, .xmas-adorno *, .xmas-garland span")].flatMap((n) => [getComputedStyle(n), getComputedStyle(n, "::after")])
+        .filter((s) => s.filter !== "none" || s.boxShadow !== "none").length);
+    expect(desenfoques).toBe(0);
   });
 });

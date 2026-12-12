@@ -101,7 +101,14 @@ export function initTemporada() {
     snowLayers = [];
   };
 
-  // Botón para pausar la nieve (WCAG 2.2.2: todo movimiento de más de 5 s debe poder detenerse).
+  // Detiene o reanuda los adornos animados (Papá Noel, luces, esferas…); el CSS los pausa con este atributo.
+  const setAdornosQuietos = (quietos) => {
+    if (quietos) document.documentElement.dataset.xmasQuieto = "";
+    else delete document.documentElement.dataset.xmasQuieto;
+  };
+
+  // Botón «Animaciones»: detiene la nieve y todos los adornos (WCAG 2.2.2: todo movimiento de más de 5 s debe
+  // poder detenerse). La preferencia se guarda con la clave de siempre.
   const buildSnowToggle = () => {
     const menu = document.querySelector(".site-header .nav-list");
     if (!menu || reduceMotion.matches || saveData || menu.querySelector(".xmas-snow-toggle")) return;
@@ -115,22 +122,25 @@ export function initTemporada() {
       '<path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9.2 3.6 12 5.8l2.8-2.2M9.2 20.4 12 18.2l2.8 2.2M3.6 10.4l2.9 1.6-2.9 1.6M20.4 10.4 17.5 12l2.9 1.6"/></svg>' +
       '<span class="xmas-snow-toggle-text"></span>';
 
-    // Botón de alternar: su nombre es «Nieve» y aria-pressed dice si está activa (el texto visible es el nombre).
-    button.querySelector(".xmas-snow-toggle-text").textContent = "Nieve";
+    // Botón de alternar: su nombre es «Animaciones» y aria-pressed dice si están activas (el texto visible es el nombre).
+    button.querySelector(".xmas-snow-toggle-text").textContent = "Animaciones";
     const render = (isOn) => button.setAttribute("aria-pressed", String(isOn));
 
+    // Estado propio (no la nieve): en páginas sin fotos donde cae nieve, el botón igual debe poder pausar.
+    let isOn = !("xmasQuieto" in document.documentElement.dataset);
     button.addEventListener("click", () => {
-      const isOn = !snowLayers.length;
+      isOn = !isOn;
       if (isOn) {
         buildSnow();
       } else {
         removeSnow();
       }
+      setAdornosQuietos(!isOn);
       saveSnowPreference(isOn);
       render(isOn);
     });
 
-    render(snowLayers.length > 0);
+    render(isOn);
     const item = document.createElement("li");
     item.className = "nav-item--nieve";
     item.append(button);
@@ -176,6 +186,8 @@ export function initTemporada() {
     // La nieve solo aparece si hay dónde poner su botón de pausa.
     const canPause = Boolean(document.querySelector(".site-header .nav-list"));
     if (canPause && readSnowPreference()) buildSnow();
+    // Sin botón que los detenga (ahorro de datos o sin barra) o con la preferencia apagada, los adornos van quietos.
+    if (saveData || !canPause || !readSnowPreference()) setAdornosQuietos(true);
     buildSnowToggle();
     updateCountdown();
 
