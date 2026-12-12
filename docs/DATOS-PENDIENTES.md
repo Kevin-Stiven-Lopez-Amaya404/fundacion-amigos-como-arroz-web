@@ -39,5 +39,4 @@ siguen disponibles (ver `GUIA-CONTENIDO.md`).
 | Fecha de corte y fuente de las cifras de impacto | Dirección o coordinación | `impacto.corte`, `impacto.fuente` e `impacto.informe` (ruta al PDF) | Línea «Cifras a …, según …» debajo de las cifras, con enlace al informe; el chat la menciona. |
 | Nombres, programas y citas de los testimonios (con autorización) | Comunicaciones | `testimonios[n].nombre`, `programa`, `cita` | Se muestran debajo de cada video. |
 | Subtítulos y transcripciones de los videos | Comunicaciones | `testimonios[n].subtitulos` (`.vtt` en `assets/videos/subtitulos/`) y `transcripcion` | Subtítulos en el reproductor y enlace «Leer la transcripción». |
-| Logo en alta resolución o en vector (SVG) | Comunicaciones | Reemplazar `assets/img/brand/logo-fundacion.jpg` y correr `npm run iconos` | Íconos nítidos en celulares y al instalar el sitio. Hoy el logo mide 160 × 160 px. |
 | Correo con dominio propio | Quien administre el dominio | `email` (por ejemplo `contacto@fundacionamigoscomoarroz.com`) | Cambia en todo el sitio, el chat y `security.txt`. |
