@@ -69,6 +69,9 @@ for (const pagina of PAGINAS) {
   test(`carga limpia con datos de ejemplo: ${pagina}`, async ({ page }) => {
     await revisarPagina(page, `${EJEMPLO}${pagina}?temporada=off`);
   });
+  test(`carga limpia con Navidad: ${pagina}`, async ({ page }) => {
+    await revisarPagina(page, `${pagina}${pagina.includes("?") ? "&" : "?"}temporada=navidad`);
+  });
 }
 
 test("menú: abre, guarda el foco y cierra con Escape", async ({ page, isMobile }, info) => {

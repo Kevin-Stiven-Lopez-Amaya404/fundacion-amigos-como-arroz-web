@@ -103,6 +103,13 @@ Variables de entorno en Vercel: `ANTHROPIC_API_KEY` (obligatoria para que respon
 Se enciende sola del 15 de noviembre al 6 de enero. Para forzarla o apagarla, cambia `mode` en
 `assets/js/seasonal.js` (`"auto"`, `"on"` u `"off"`). Vista previa: `?temporada=navidad` o `?temporada=off`.
 
+Además de la guirnalda, la nieve y la campaña, la temporada trae adornos animados: Papá Noel con sus renos cruza la
+foto del inicio (y otra vez al llegar a la campaña, en pantallas grandes); luces en las fotos de portada; gorrito y
+estrellas en las etiquetas de sección; esferas en Programas, Impacto e Informes; lazos en las cifras; un reno, tres
+regalos y una campana en la campaña, y un regalito en cada botón Donar. Los dibujos son SVG propios
+(`assets/js/modules/navidad-svg.js`), los pone `navidad-adornos.js` y se animan con CSS en `navidad.css`. Son
+decorativos (`aria-hidden`, sin clics) y con «reducir movimiento» se ven quietos.
+
 ## Correo con dominio propio
 
 El sitio lee el correo de `site.email`. Cuando exista, conviene cambiarlo por
