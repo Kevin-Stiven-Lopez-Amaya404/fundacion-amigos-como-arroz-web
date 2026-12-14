@@ -179,13 +179,31 @@ export function initTemporada() {
     });
   };
 
+  // Las animaciones de una sección que no está en pantalla se pausan (el CSS lee data-xmas-fuera): las de los
+  // dibujos SVG corren en el hilo principal y, sumadas, trababan el desplazamiento en celular.
+  const pausarFueraDePantalla = () => {
+    if (!("IntersectionObserver" in window)) return;
+    const observador = new IntersectionObserver((entradas) => entradas.forEach((entrada) => {
+      entrada.target.toggleAttribute("data-xmas-fuera", !entrada.isIntersecting);
+    }), { rootMargin: "100px 0px" });
+    document.querySelectorAll("main > .pantalla, main > section, .site-footer").forEach((zona) => observador.observe(zona));
+  };
+
   const init = () => {
     revealSeasonBlocks();
-    buildGarland();
-    if (season === "navidad") initAdornosNavidad({ reduceMotion, isSmall });
     // La nieve solo aparece si hay dónde poner su botón de pausa.
     const canPause = Boolean(document.querySelector(".site-header .nav-list"));
-    if (canPause && readSnowPreference()) buildSnow();
+    // Los adornos se crean cuando la página ya cargó y el navegador está libre: en celulares modestos crearlos
+    // durante la carga la dejaba trabada 3-4 s (Lighthouse, TBT).
+    const decorar = () => {
+      buildGarland();
+      if (season === "navidad") initAdornosNavidad({ reduceMotion, isSmall });
+      if (canPause && readSnowPreference() && !snowLayers.length) buildSnow();
+      pausarFueraDePantalla();
+    };
+    const cuandoEsteLibre = () => (window.requestIdleCallback ? requestIdleCallback(decorar, { timeout: 1500 }) : setTimeout(decorar, 300));
+    if (document.readyState === "complete") cuandoEsteLibre();
+    else window.addEventListener("load", cuandoEsteLibre, { once: true });
     // Sin botón que los detenga (ahorro de datos o sin barra) o con la preferencia apagada, los adornos van quietos.
     if (saveData || !canPause || !readSnowPreference()) setAdornosQuietos(true);
     buildSnowToggle();

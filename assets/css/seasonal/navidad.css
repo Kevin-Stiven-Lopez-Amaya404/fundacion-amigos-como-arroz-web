@@ -303,6 +303,9 @@
   html[data-season="navidad"] .site-footer { position: relative; }
   .xmas-pinos { position: absolute; bottom: calc(100% - 2px); left: var(--margen); width: clamp(130px, 16vw, 220px); }
 
+  /* Sección fuera de pantalla (temporada.js): sus adornos y su nieve no gastan procesador */
+  [data-xmas-fuera] :is(.xmas-adorno, .xmas-adorno *, .xmas-flake) { animation-play-state: paused !important; }
+
   /* Botón «Animaciones» apagado (o ahorro de datos): todo queda donde está */
   html[data-xmas-quieto] :is(.xmas-adorno, .xmas-adorno *, .xmas-garland span),
   html[data-xmas-quieto] :is(.xmas-adorno, .xmas-adorno *, .xmas-garland span)::before,
