@@ -141,18 +141,22 @@ function grupo(clase, nombre, claseHijo, cuantos) {
   return contenedor;
 }
 
-// Un adorno para cada sección que no tenía: árbol, acebo, velitas, copos, estrella de Belén, guirnalda, gorritos,
-// muñeco de nieve y pinos en el pie. El CSS los deja detrás del texto y fuera de los formularios.
+// Un adorno para cada sección que no tenía: árbol con regalos, acebo, velitas, copos, estrella de Belén, guirnalda y
+// campanas, regalos y gorritos, muñeco de nieve y pinos en el pie. El CSS los pone en el espacio libre junto a cada
+// título (no detrás de tarjetas, fotos ni la barra de abajo) y fuera de los formularios.
 function decorarSecciones(isSmall) {
-  document.querySelector("#fundacion")?.append(adorno("pino", "xmas-pino"));
+  // Arbolito con dos regalos al pie, junto al botón «Conocer programas».
+  const arbolito = grupo("xmas-arbolito", "regalo", "xmas-regalito", 2);
+  arbolito.prepend(adorno("pino", "xmas-pino"));
+  (document.querySelector("#fundacion .about-content") ?? document.querySelector("#fundacion"))?.append(arbolito);
 
   document.querySelector("#historia .historia-tarjeta")
     ?.append(adorno("acebo", "xmas-acebo"), adorno("acebo", "xmas-acebo xmas-acebo--abajo"));
 
   // Día de las Velitas (7 de diciembre): una fila de velas encendidas al pie de Testimonios.
-  document.querySelector("#testimonios")?.append(grupo("xmas-velas", "vela", "xmas-vela", isSmall.matches ? 3 : 7));
+  document.querySelector("#testimonios")?.append(grupo("xmas-velas", "vela", "xmas-vela", isSmall.matches ? 5 : 7));
 
-  document.querySelector("#actividades")?.append(grupo("xmas-copos", "copo", "xmas-copo", isSmall.matches ? 1 : 3));
+  document.querySelector("#actividades")?.append(grupo("xmas-copos", "copo", "xmas-copo", isSmall.matches ? 3 : 5));
 
   document.querySelector("#sede-espinal")?.append(adorno("belen", "xmas-belen"));
 
@@ -160,8 +164,9 @@ function decorarSecciones(isSmall) {
   const feston = document.createElement("span");
   feston.className = "xmas-adorno xmas-feston";
   feston.setAttribute("aria-hidden", "true");
-  document.querySelector("#momentos")?.append(feston);
+  document.querySelector("#momentos")?.append(feston, grupo("xmas-campanas", "campana", "xmas-campanita", 2));
 
+  document.querySelector("#equipo")?.append(grupo("xmas-regalos", "regalo", "xmas-regalito", 3));
   document.querySelectorAll("#equipo .team-card-modern").forEach((tarjeta) => tarjeta.append(adorno("gorro", "xmas-gorro-foto")));
 
   document.querySelector("#contacto")?.append(adorno("muneco", "xmas-muneco"));

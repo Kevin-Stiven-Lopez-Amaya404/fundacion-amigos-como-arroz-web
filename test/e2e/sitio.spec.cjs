@@ -250,13 +250,15 @@ test.describe("Navidad", () => {
     const titulos = await page.locator("h2").allTextContents();
     await ir(page, NAVIDAD);
     for (const selector of [
-      "#fundacion .xmas-pino",
+      "#fundacion .xmas-arbolito .xmas-pino",
       "#historia .xmas-acebo",
       "#testimonios .xmas-velas .xmas-vela",
       "#actividades .xmas-copos .xmas-copo",
       "#sede-espinal .xmas-belen",
       "#sede-espinal .xmas-luces",
       "#momentos .xmas-feston",
+      "#momentos .xmas-campanas .xmas-campanita",
+      "#equipo .xmas-regalos .xmas-regalito",
       "#equipo .team-card-modern .xmas-gorro-foto",
       "#contacto .xmas-muneco",
       ".site-footer .xmas-pinos"
