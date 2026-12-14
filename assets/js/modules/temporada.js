@@ -61,7 +61,7 @@ export function initTemporada() {
   // Nieve y destellos: solo transform/opacity (GPU), sin eventos de scroll. Solo cae en el inicio, en la
   // campaña de Navidad y en la portada de las páginas internas, detrás del texto; nunca sobre formularios.
   // Con «ahorro de datos» no se crea.
-  const SNOW_AREAS = ".hero > .pantalla-fondo, .pagina-portada > .pantalla-fondo, #navidad:not([hidden])";
+  const SNOW_AREAS = ".hero > .pantalla-fondo, .pagina-portada > .pantalla-fondo, #sede-espinal > .pantalla-fondo, #navidad:not([hidden])";
   const saveData = Boolean(navigator.connection && navigator.connection.saveData);
   let snowLayers = [];
 

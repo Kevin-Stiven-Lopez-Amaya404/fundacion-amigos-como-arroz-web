@@ -106,7 +106,9 @@ Se enciende sola del 15 de noviembre al 6 de enero. Para forzarla o apagarla, ca
 Además de la guirnalda, la nieve y la campaña, la temporada trae adornos animados: Papá Noel con sus renos cruza la
 foto del inicio (y, en pantallas grandes, cruza también la campaña cuando aparece); luces en las fotos de portada; gorrito y
 estrellas en las etiquetas de sección; esferas en Programas, Impacto e Informes; lazos en las cifras; un reno, tres
-regalos y una campana en la campaña, y un regalito en cada botón Donar. Los dibujos son SVG propios
+regalos y una campana en la campaña; un regalito en cada botón Donar; y un adorno en cada otra sección: árbol en
+Fundación, acebo en Historia, velitas en Testimonios, copos en Actividades, estrella de Belén con luces y nieve en Sede
+Espinal, guirnalda en Momentos, gorritos en Equipo, muñeco de nieve en Contacto y pinos nevados en el pie. Los dibujos son SVG propios
 (`assets/js/modules/navidad-svg.js`), los pone `navidad-adornos.js` y se animan con CSS en `navidad.css`. Son
 decorativos (`aria-hidden`, sin clics). El botón «Animaciones» de la barra detiene la nieve y todos los adornos (y
 se recuerda); con «reducir movimiento» o con ahorro de datos se ven quietos desde el inicio.

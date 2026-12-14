@@ -54,7 +54,7 @@ function ponerSanta({ reduceMotion, isSmall }) {
 // Tira de luces que parpadean en la parte de arriba de la foto del inicio y de las portadas internas.
 const COLORES_LUCES = ["#e0245e", "#d4a64a", "#2f7a52", "#f6c21c"];
 function colgarLuces() {
-  document.querySelectorAll(".hero > .pantalla-fondo, .pagina-portada > .pantalla-fondo").forEach((fondo) => {
+  document.querySelectorAll(".hero > .pantalla-fondo, .pagina-portada > .pantalla-fondo, #sede-espinal > .pantalla-fondo").forEach((fondo) => {
     const luces = document.createElement("span");
     luces.className = "xmas-adorno xmas-luces";
     luces.setAttribute("aria-hidden", "true");
@@ -132,6 +132,43 @@ function regalosEnBotones() {
   });
 }
 
+// Varios adornos iguales dentro de un span decorativo (filas y colgantes).
+function grupo(clase, nombre, claseHijo, cuantos) {
+  const contenedor = document.createElement("span");
+  contenedor.className = `xmas-adorno ${clase}`;
+  contenedor.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < cuantos; i += 1) contenedor.append(adorno(nombre, claseHijo));
+  return contenedor;
+}
+
+// Un adorno para cada sección que no tenía: árbol, acebo, velitas, copos, estrella de Belén, guirnalda, gorritos,
+// muñeco de nieve y pinos en el pie. El CSS los deja detrás del texto y fuera de los formularios.
+function decorarSecciones(isSmall) {
+  document.querySelector("#fundacion")?.append(adorno("pino", "xmas-pino"));
+
+  document.querySelector("#historia .historia-tarjeta")
+    ?.append(adorno("acebo", "xmas-acebo"), adorno("acebo", "xmas-acebo xmas-acebo--abajo"));
+
+  // Día de las Velitas (7 de diciembre): una fila de velas encendidas al pie de Testimonios.
+  document.querySelector("#testimonios")?.append(grupo("xmas-velas", "vela", "xmas-vela", isSmall.matches ? 3 : 7));
+
+  document.querySelector("#actividades")?.append(grupo("xmas-copos", "copo", "xmas-copo", isSmall.matches ? 1 : 3));
+
+  document.querySelector("#sede-espinal")?.append(adorno("belen", "xmas-belen"));
+
+  // Guirnalda de pino con esferas (dibujo de fondo en CSS) a lo ancho de Momentos.
+  const feston = document.createElement("span");
+  feston.className = "xmas-adorno xmas-feston";
+  feston.setAttribute("aria-hidden", "true");
+  document.querySelector("#momentos")?.append(feston);
+
+  document.querySelectorAll("#equipo .team-card-modern").forEach((tarjeta) => tarjeta.append(adorno("gorro", "xmas-gorro-foto")));
+
+  document.querySelector("#contacto")?.append(adorno("muneco", "xmas-muneco"));
+
+  document.querySelector(".site-footer")?.append(adorno("pinos", "xmas-pinos"));
+}
+
 export function initAdornosNavidad({ reduceMotion, isSmall }) {
   decorarCampana();
   regalosEnBotones();
@@ -140,4 +177,5 @@ export function initAdornosNavidad({ reduceMotion, isSmall }) {
   ponerGorrosYEstrellas();
   colgarEsferas(isSmall);
   ponerLazos();
+  decorarSecciones(isSmall);
 }

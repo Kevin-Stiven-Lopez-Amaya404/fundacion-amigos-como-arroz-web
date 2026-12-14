@@ -245,6 +245,40 @@ test.describe("Navidad", () => {
     expect(await page.locator(".eyebrow").allTextContents()).toEqual(textos);
   });
 
+  test("cada sección de la portada tiene su adorno, decorativo y sin cambiar los textos", async ({ page }) => {
+    await ir(page, "index.html?temporada=off");
+    const titulos = await page.locator("h2").allTextContents();
+    await ir(page, NAVIDAD);
+    for (const selector of [
+      "#fundacion .xmas-pino",
+      "#historia .xmas-acebo",
+      "#testimonios .xmas-velas .xmas-vela",
+      "#actividades .xmas-copos .xmas-copo",
+      "#sede-espinal .xmas-belen",
+      "#sede-espinal .xmas-luces",
+      "#momentos .xmas-feston",
+      "#equipo .team-card-modern .xmas-gorro-foto",
+      "#contacto .xmas-muneco",
+      ".site-footer .xmas-pinos"
+    ]) {
+      expect(await page.locator(selector).count(), selector).toBeGreaterThan(0);
+    }
+    expect(await page.locator("#equipo .xmas-gorro-foto").count()).toBe(await page.locator("#equipo .team-card-modern").count());
+    const interactivos = await page.locator(".xmas-adorno").evaluateAll((nodos) =>
+      nodos.filter((n) => n.getAttribute("aria-hidden") !== "true" || getComputedStyle(n).pointerEvents !== "none").length);
+    expect(interactivos).toBe(0);
+    expect(await page.locator("h2").allTextContents()).toEqual(titulos);
+  });
+
+  test("el muñeco de nieve no tapa el formulario de contacto", async ({ page }) => {
+    await ir(page, NAVIDAD);
+    const muneco = await page.locator("#contacto .xmas-muneco").boundingBox();
+    const campos = await page.locator("#contacto input, #contacto textarea, #contacto select, #contacto button").evaluateAll((nodos) =>
+      nodos.filter((n) => n.offsetParent).map((n) => n.getBoundingClientRect().toJSON()));
+    const cruza = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+    expect(campos.filter((c) => cruza(muneco, c))).toEqual([]);
+  });
+
   test("gorrito y luces en las páginas internas", async ({ page }) => {
     await ir(page, "programas/semilla.html?temporada=navidad");
     await expect(page.locator(".program-detail-kicker .xmas-gorro")).toHaveCount(await page.locator(".program-detail-kicker").count());
