@@ -161,7 +161,7 @@ test("carruseles: se mueven con las flechas y anuncian la posición", async ({ p
   await expect(carrusel).toHaveAttribute("aria-roledescription", "carrusel");
 });
 
-test("portada: la historia se ve sin pasar páginas y lleva a La fundación", async ({ page }) => {
+test("portada: la historia se ve sin pasar páginas y lleva a Quiénes somos", async ({ page }) => {
   await ir(page, "index.html?temporada=off");
   const historia = page.locator("#historia");
   for (const titulo of ["Un origen con propósito", "El legado que inspira", "Acompañar para transformar"]) {
@@ -179,11 +179,11 @@ test("portada: lo importante del año muestra la noticia más reciente y los mom
   await expect(ano.locator(".timeline-item")).toHaveCount(await ano.locator(".timeline-item--noticia").count() + 4);
 });
 
-test("La fundación: la historia completa y el equipo", async ({ page }) => {
+test("Quiénes somos: la historia completa y el equipo", async ({ page }) => {
   await ir(page, "fundacion.html?temporada=off");
   await expect(page.locator(".historia-completa h2")).toHaveCount(6);
   await expect(page.locator("#teamSlider .team-card-modern").first()).toBeVisible();
-  await expect(page.locator(".nav-link.active")).toHaveText("La fundación");
+  await expect(page.locator(".nav-link.active")).toHaveText("Quiénes somos");
 });
 
 test("videos: se cargan al pulsar el póster", async ({ page }) => {
