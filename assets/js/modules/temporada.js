@@ -3,8 +3,9 @@
 import { initAdornosNavidad } from "./navidad-adornos.js";
 
 const SEASON_CONFIG = {
-  // Copos simultáneos. En móvil se usa la versión reducida.
-  snowflakes: { desktop: 14, mobile: 6 }, // pocos y tenues: decoran sin tapar el texto
+  // Copos simultáneos. En móvil se usa la versión reducida. «fotos»: sobre las fotos de portada; «pagina»: en toda
+  // la página, detrás del contenido (se ven en los espacios claros y nunca tapan texto ni formularios).
+  snowflakes: { fotos: { desktop: 22, mobile: 10 }, pagina: { desktop: 26, mobile: 12 } },
   storageKey: "fac-nieve"
 };
 
@@ -45,20 +46,22 @@ export function initTemporada() {
   const saveData = Boolean(navigator.connection && navigator.connection.saveData);
   let snowLayers = [];
 
-  const buildSnowLayer = (area) => {
+  const buildSnowLayer = (area, enPagina = false) => {
     const snowLayer = document.createElement("div");
-    snowLayer.className = "xmas-snow";
+    snowLayer.className = enPagina ? "xmas-snow xmas-snow--pagina" : "xmas-snow";
     snowLayer.setAttribute("aria-hidden", "true");
 
-    const total = isSmall.matches ? SEASON_CONFIG.snowflakes.mobile : SEASON_CONFIG.snowflakes.desktop;
+    const cantidad = SEASON_CONFIG.snowflakes[enPagina ? "pagina" : "fotos"];
+    const total = isSmall.matches ? cantidad.mobile : cantidad.desktop;
     const fragment = document.createDocumentFragment();
 
     for (let index = 0; index < total; index += 1) {
       const flake = document.createElement("span");
-      const isSparkle = index % 4 === 0;
-      flake.className = isSparkle ? "xmas-flake xmas-flake--sparkle" : "xmas-flake";
+      // Copos de seis brazos; uno de cada cinco, punto suave (sobre las fotos, destello dorado)
+      const forma = index % 5 === 0 ? (enPagina ? "" : " xmas-flake--sparkle") : " xmas-flake--copo";
+      flake.className = "xmas-flake" + forma;
       flake.style.setProperty("--x", `${Math.round(Math.random() * 100)}vw`);
-      flake.style.setProperty("--size", `${(isSparkle ? 8 : 4) + Math.random() * 5}px`);
+      flake.style.setProperty("--size", `${(forma ? 10 : 5) + Math.random() * (forma ? 10 : 4)}px`);
       flake.style.setProperty("--duration", `${11 + Math.random() * 12}s`);
       flake.style.setProperty("--delay", `${-Math.random() * 20}s`);
       flake.style.setProperty("--drift", `${Math.round(Math.random() * 80 - 40)}px`);
@@ -73,7 +76,8 @@ export function initTemporada() {
 
   const buildSnow = () => {
     if (snowLayers.length || reduceMotion.matches || saveData) return;
-    snowLayers = Array.from(document.querySelectorAll(SNOW_AREAS), buildSnowLayer);
+    snowLayers = Array.from(document.querySelectorAll(SNOW_AREAS), (area) => buildSnowLayer(area));
+    snowLayers.push(buildSnowLayer(document.body, true));
   };
 
   const removeSnow = () => {
