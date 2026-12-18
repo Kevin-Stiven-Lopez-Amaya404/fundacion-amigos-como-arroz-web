@@ -133,7 +133,6 @@ La portada escribe `whatsapp` y `whatsappLabel` en `<script type="application/js
 | `contact-form.js` | Valida el formulario (teléfono y correo opcionales) y abre WhatsApp con el mensaje. |
 | `team-slider.js` | Carrusel del equipo. |
 | `lazy-videos.js` | Carga los videos al pulsar. |
-| `story-book.js` | Visor de la historia institucional: una página a la vez, con indicador segmentado. |
 | `chatbot.js` | Asistente: las preguntas rápidas responden al instante; lo que se escribe lo responde Claude por `/api/chat` y, si falla, una respuesta fija. |
 | `historias.js` | Indicador segmentado de arriba (un segmento por pantalla, se llena con ScrollTrigger) y botón Compartir de la barra. |
 

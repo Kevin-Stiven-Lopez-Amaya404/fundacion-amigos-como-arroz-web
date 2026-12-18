@@ -14,6 +14,7 @@ const PAGINAS = [
   "sede-espinal/",
   "donar.html",
   "voluntariado.html",
+  "fundacion.html",
   "aliados.html",
   "transparencia.html",
   "privacidad.html",
@@ -152,12 +153,37 @@ test("donar: copiar el medio de pago lo anuncia", async ({ page, context, browse
 });
 
 test("carruseles: se mueven con las flechas y anuncian la posición", async ({ page }) => {
-  await ir(page, "index.html?temporada=off");
+  await ir(page, "programas/index.html?temporada=off");
   const carrusel = page.locator(".extracurricular-carousel");
   await carrusel.focus();
   await page.keyboard.press("ArrowRight");
   await expect(page.locator(".extracurricular-carousel + .carrusel-controles [role=status]")).toContainText("2 de");
   await expect(carrusel).toHaveAttribute("aria-roledescription", "carrusel");
+});
+
+test("portada: la historia se ve sin pasar páginas y lleva a La fundación", async ({ page }) => {
+  await ir(page, "index.html?temporada=off");
+  const historia = page.locator("#historia");
+  for (const titulo of ["Un origen con propósito", "El legado que inspira", "Acompañar para transformar"]) {
+    await expect(historia.getByRole("heading", { name: titulo })).toBeAttached();
+  }
+  await expect(historia.getByRole("link", { name: "Conocer nuestra historia" })).toHaveAttribute("href", "fundacion.html");
+  // Cada tema en su página: el equipo y los informes ya no están en la portada.
+  await expect(page.locator("#equipo, #informes, #actividades")).toHaveCount(0);
+});
+
+test("portada: lo importante del año muestra la noticia más reciente y los momentos", async ({ page }) => {
+  await ir(page, "index.html?temporada=off");
+  const ano = page.locator("#este-ano");
+  await expect(ano.locator(".timeline-item--noticia h3 a").first()).toHaveAttribute("href", /^noticias\/.+\.html$/);
+  await expect(ano.locator(".timeline-item")).toHaveCount(await ano.locator(".timeline-item--noticia").count() + 4);
+});
+
+test("La fundación: la historia completa y el equipo", async ({ page }) => {
+  await ir(page, "fundacion.html?temporada=off");
+  await expect(page.locator(".historia-completa h2")).toHaveCount(6);
+  await expect(page.locator("#teamSlider .team-card-modern").first()).toBeVisible();
+  await expect(page.locator(".nav-link.active")).toHaveText("La fundación");
 });
 
 test("videos: se cargan al pulsar el póster", async ({ page }) => {

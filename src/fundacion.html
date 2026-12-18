@@ -1,0 +1,140 @@
+---
+layout: layouts/interna.njk
+title: "Nuestra historia | Fundación Amigos Como Arroz, Neiva y Espinal"
+description: "Desde 2007, la Fundación Amigos Como Arroz acompaña a niños, jóvenes y familias del Huila y el Tolima, inspirada en el legado de don Aníbal Roa Villamil."
+canonical: /fundacion.html
+nombre: "La fundación"
+---
+{#- La fundación: la historia completa (antes era un visor de 6 páginas en la portada) y el equipo. -#}
+    <section class="pagina-portada program-detail-hero">
+      <div class="pantalla-fondo pagina-foto" aria-hidden="true">
+        <img src="assets/img/opt/img-hero-hero-principal-960.webp" srcset="assets/img/opt/img-hero-hero-principal-480.webp 480w, assets/img/opt/img-hero-hero-principal-960.webp 960w, assets/img/opt/img-hero-hero-principal-1200.webp 1200w" sizes="100vw" alt="" width="1200" height="507" fetchpriority="high" decoding="async" />
+      </div>
+
+      <div class="container">
+        <span class="eyebrow">Nuestra historia</span>
+        <h1>Sembrando esperanza, cosechando futuro.</h1>
+        <p class="lead">{{ fechas.aniosFundacion }} años acompañando procesos educativos y sociales.</p>
+      </div>
+    </section>
+
+    <article class="texto-legal container historia-completa" aria-label="Historia de la fundación">
+      <h2>Un origen con propósito</h2>
+      <p>
+        La Fundación Amigos Como Arroz nació en septiembre de 2007 como una expresión
+        del compromiso social de la Organización Roa Florhuila con las comunidades de sus
+        zonas de influencia.
+      </p>
+      <p>
+        Su creación representó la materialización de una visión profundamente humana:
+        entender que el crecimiento empresarial también debe traducirse en oportunidades,
+        bienestar y transformación para las personas.
+      </p>
+
+      <h2>El legado que inspira</h2>
+      <p>
+        Esta obra social está inspirada en el legado de don Aníbal Roa Villamil (Q.E.P.D.)
+        y de su esposa, doña Clara Inés Solano de Roa.
+      </p>
+      <p>
+        Desde su liderazgo empresarial promovieron una filosofía basada en el trabajo, la
+        solidaridad, la responsabilidad social y el servicio a la comunidad.
+      </p>
+
+      <h2>Acompañar para transformar</h2>
+      <p>
+        Desde sus inicios, la fundación ha trabajado por el bienestar de niños, niñas,
+        adolescentes, jóvenes y familias en condición de vulnerabilidad.
+      </p>
+      <p>
+        A través de procesos educativos, formación integral, acompañamiento psicosocial,
+        fortalecimiento de valores, actividades culturales, deportivas y oportunidades de
+        acceso a la educación superior, ha contribuido a construir proyectos de vida con
+        mayor esperanza y dignidad.
+      </p>
+
+      <h2>Semilla, Siembra y Cosecha</h2>
+      <p>
+        Sus programas reflejan la esencia de su misión: Semilla promueve el desarrollo
+        integral y la ocupación productiva del tiempo libre.
+      </p>
+      <p>
+        Siembra abre caminos hacia la educación superior mediante becas y oportunidades
+        de formación; y Cosecha fortalece el liderazgo social de los jóvenes beneficiarios,
+        motivándolos a devolver a la comunidad parte de lo aprendido.
+      </p>
+
+      <h2>Una cosecha comunitaria</h2>
+      <p>
+        A lo largo de los años, la fundación ha trascendido la asistencia social para
+        consolidarse como un modelo de transformación comunitaria.
+      </p>
+      <p>
+        Cada beca otorgada, cada proceso formativo, cada familia acompañada y cada historia
+        de superación representan una cosecha del legado sembrado por sus fundadores.
+      </p>
+
+      <h2>La razón de ser</h2>
+      <blockquote>
+        Así como una semilla necesita cuidado para convertirse en fruto, cada niño y cada
+        joven necesitan oportunidades para alcanzar su máximo potencial. Esa ha sido, y
+        seguirá siendo, la razón de ser de la Fundación Amigos Como Arroz: sembrar esperanza
+        para cosechar futuro.
+      </blockquote>
+    </article>
+
+    <section class="pantalla pantalla--larga team-section" id="equipo" aria-labelledby="team-title">
+      <div class="encabezado">
+        <h2 id="team-title">El equipo de la misión.</h2>
+        <p class="lead">
+          Personas que lideran, coordinan y acompañan los procesos educativos,
+          sociales y comunitarios de la fundación.
+        </p>
+        <p class="eyebrow">Nuestro equipo</p>
+      </div>
+
+      <div class="team-slider-shell">
+        <div class="carrusel team-slider" id="teamSlider" role="region" tabindex="0" aria-label="Carrusel del equipo">
+          {#- Tarjetas desde site.equipo. Sin nombre, se muestra el cargo como título con estilo de etiqueta (no simula a una persona). #}
+          {%- for persona in site.equipo %}
+          <article class="historia team-card-modern">
+            <img
+              src="{{ persona.foto.src }}"
+              {%- if persona.foto.srcset %}
+              srcset="{{ persona.foto.srcset }}"
+              sizes="(max-width: 759px) 78vw, 440px"
+              {%- endif %}
+              alt="{{ persona.alt }}"
+              loading="lazy"
+              decoding="async"
+              width="{{ persona.foto.ancho }}"
+              height="{{ persona.foto.alto }}"
+            />
+            <div class="team-info-modern">
+              {%- if persona.nombre %}
+              <span class="team-chip">{{ persona.cargo }}</span>
+              <h3>{{ persona.nombre }}</h3>
+              {%- else %}
+              <h3 class="team-cargo">{{ persona.cargo }}</h3>
+              {%- endif %}
+              <p>{{ persona.descripcion }}</p>
+              <div class="team-meta">
+                {%- for etiqueta in persona.etiquetas %}
+                <span>{{ etiqueta }}</span>
+                {%- endfor %}
+              </div>
+            </div>
+          </article>
+          {%- endfor %}
+        </div>
+
+        <div class="team-pie">
+          <div class="team-slider-controls" role="group" aria-label="Controles del carrusel">
+            <button class="team-slider-btn" type="button" id="teamPrev" aria-label="Ver integrante anterior">&larr;</button>
+            <button class="team-slider-btn" type="button" id="teamNext" aria-label="Ver integrante siguiente">&rarr;</button>
+          </div>
+          <div class="team-dots" id="teamDots" role="group" aria-label="Indicadores del carrusel"></div>
+        </div>
+      </div>
+    </section>
+

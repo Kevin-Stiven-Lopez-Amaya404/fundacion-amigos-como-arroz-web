@@ -90,7 +90,6 @@ Lee `#site-data` (JSON que Eleventy escribe desde `site.json`): `SITE_DATA`, `CO
 | `carruseles.js` | Todos los carruseles: roles, flechas del teclado, Anterior/Siguiente, «N de T» en `role="status"`. |
 | `lazy-videos.js` | Carga cada video al pulsar su póster; subtítulos si hay `data-captions`; registra el evento. |
 | `encaje.js` | Fotos sin recortar con relleno desenfocado. |
-| `story-book.js` | Libro de la historia: una página a la vez, flechas del teclado, `aria-disabled` en los extremos. |
 | `chatbot.js` | Panel del chat como diálogo; lo escrito va a `/api/chat`; si falla, `respuestas.js`. |
 | `respuestas.js` | Respuestas fijas desde `#site-data` (sedes, FAQ, donar, RTE); sin dato claro, remite al equipo por WhatsApp con la pregunta. Sin DOM: tiene pruebas. |
 | `compartir.js` | Web Share API o copia del enlace, anunciada en `role="status"`. |

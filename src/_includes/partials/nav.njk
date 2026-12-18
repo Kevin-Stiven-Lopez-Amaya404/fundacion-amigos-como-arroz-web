@@ -16,14 +16,15 @@
 
       <ul class="nav-list" id="nav-list">
         {%- if portada %}
-        <li><a class="nav-link" href="#fundacion">Fundación</a></li>
+        <li><a class="nav-link" href="#historia">La fundación</a></li>
         <li><a class="nav-link" href="#programas">Programas</a></li>
         <li><a class="nav-link" href="#impacto">Impacto</a></li>
         <li><a class="nav-link" href="#sede-espinal">Sede Espinal</a></li>
-        <li><a class="nav-link" href="#informes">Informes</a></li>
+        <li><a class="nav-link" href="transparencia.html">Transparencia</a></li>
         <li><a class="nav-link" href="#contacto">Contacto</a></li>
         {%- else %}
         <li><a class="nav-link" href="{{ raiz or './' }}">Inicio</a></li>
+        <li><a class="nav-link{% if page.url == '/fundacion.html' %} active{% endif %}" href="{{ raiz }}fundacion.html">La fundación</a></li>
         <li><a class="nav-link{% if (page.url or '').startsWith('/programas/') %} active{% endif %}" href="{{ raiz }}programas/">Programas</a>
           {#- Los cuatro programas: en el panel del menú (celular y tableta); en escritorio se llega desde Programas. #}
           <ul class="nav-sub">

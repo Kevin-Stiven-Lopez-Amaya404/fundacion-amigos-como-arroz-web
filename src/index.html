@@ -129,6 +129,61 @@ canonical: /
       </div>
     </div>
 
+    <!-- Historia: lo esencial a la vista; el relato completo, el equipo y la misión están en fundacion.html -->
+    <section class="pantalla pantalla--larga foundation-story-section" id="historia" aria-labelledby="story-title">
+      <div class="encabezado encabezado--centro reveal">
+        <h2 id="story-title">Sembrando esperanza, cosechando futuro.</h2>
+        <p class="eyebrow">Nuestra historia</p>
+      </div>
+
+      <div class="historia-tarjeta reveal">
+      <figure class="historia-foto" aria-hidden="true">
+        <img
+          src="assets/img/opt/img-hero-hero-principal-960.webp"
+          srcset="assets/img/opt/img-hero-hero-principal-480.webp 480w, assets/img/opt/img-hero-hero-principal-960.webp 960w, assets/img/opt/img-hero-hero-principal-1200.webp 1200w"
+          sizes="(max-width: 899px) 100vw, 40vw"
+          alt=""
+          width="1200"
+          height="507"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+      <div class="historia-resumen">
+        <ol class="historia-hitos">
+          <li>
+            <span class="historia-hito-marca">2007</span>
+            <h3>Un origen con propósito</h3>
+            <p>
+              La Fundación Amigos Como Arroz nació en septiembre de 2007 como una expresión
+              del compromiso social de la Organización Roa Florhuila con las comunidades de sus
+              zonas de influencia.
+            </p>
+          </li>
+          <li>
+            <span class="historia-hito-marca">Sus fundadores</span>
+            <h3>El legado que inspira</h3>
+            <p>
+              Esta obra social está inspirada en el legado de don Aníbal Roa Villamil (Q.E.P.D.)
+              y de su esposa, doña Clara Inés Solano de Roa.
+            </p>
+          </li>
+          <li>
+            <span class="historia-hito-marca">Hoy</span>
+            <h3>Acompañar para transformar</h3>
+            <p>
+              Desde sus inicios, la fundación ha trabajado por el bienestar de niños, niñas,
+              adolescentes, jóvenes y familias en condición de vulnerabilidad.
+            </p>
+          </li>
+        </ol>
+        <div class="acciones">
+          <a class="btn btn-secondary" href="fundacion.html">Conocer nuestra historia</a>
+        </div>
+      </div>
+      </div>
+    </section>
+
     <!-- Fundación -->
     <section class="pantalla capitulo" id="fundacion" aria-labelledby="about-title">
       <figure class="marco-foto reveal">
@@ -177,118 +232,113 @@ canonical: /
       </div>
     </section>
 
-    <!-- Historia institucional: visor de historias, una página a la vez (assets/js/modules/story-book.js) -->
-    <section class="pantalla pantalla--larga foundation-story-section" id="historia" aria-labelledby="story-title">
-      <div class="encabezado encabezado--centro reveal">
-        <h2 id="story-title">Sembrando esperanza, cosechando futuro.</h2>
-        <p class="eyebrow">Nuestra historia</p>
+    {%- include "partials/quienes.njk" %}
+
+    <!-- Lo importante del año: las noticias más recientes (src/noticias/*.md) y los momentos del año -->
+    <section class="pantalla pantalla--larga timeline-section" id="este-ano" aria-labelledby="timeline-title">
+      <div class="encabezado reveal">
+        <h2 id="timeline-title">Lo importante del año.</h2>
+        <p class="lead">
+          Actividades, celebraciones, talleres, entregas y encuentros con la comunidad
+          que marcan nuestro año.
+        </p>
+        {%- if collections.noticias | length %}
+        <p><a href="noticias/">Ver todas las noticias</a></p>
+        {%- endif %}
+        <p class="eyebrow">Este año</p>
       </div>
 
-      <div class="historia-tarjeta reveal">
-      <figure class="historia-foto" aria-hidden="true">
-        <img
-          src="assets/img/opt/img-hero-hero-principal-960.webp"
-          srcset="assets/img/opt/img-hero-hero-principal-480.webp 480w, assets/img/opt/img-hero-hero-principal-960.webp 960w, assets/img/opt/img-hero-hero-principal-1200.webp 1200w"
-          sizes="(max-width: 899px) 100vw, 40vw"
-          alt=""
-          width="1200"
-          height="507"
-          loading="lazy"
-          decoding="async"
-        />
-      </figure>
-      <div class="story-book" data-story-book>
-        <div class="story-book-pages">
-          <article class="story-book-page" data-story-page>
-            <h3>Un origen con propósito</h3>
-            <p>
-              La Fundación Amigos Como Arroz nació en septiembre de 2007 como una expresión
-              del compromiso social de la Organización Roa Florhuila con las comunidades de sus
-              zonas de influencia.
-            </p>
-            <p>
-              Su creación representó la materialización de una visión profundamente humana:
-              entender que el crecimiento empresarial también debe traducirse en oportunidades,
-              bienestar y transformación para las personas.
-            </p>
-          </article>
+      <div class="carrusel timeline" role="region" tabindex="0" aria-label="Lo importante del año">
+        {#- Primero las dos noticias más recientes (slice copia la lista: no se invierte la colección compartida). #}
+        {%- for noticia in collections.noticias.slice(-2) | reverse %}
+        <article class="historia timeline-item timeline-item--noticia">
+          {%- if noticia.data.imagen %}
+          <img src="{{ noticia.data.imagen }}" alt="{{ noticia.data.alt }}" loading="lazy" decoding="async" />
+          {%- endif %}
+          <span class="timeline-date">Noticia · {{ noticia.date.toISOString().slice(0, 10) | fechaLarga }}</span>
+          <h3><a href="noticias/{{ noticia.page.fileSlug }}.html">{{ noticia.data.title }}</a></h3>
+          <p>{{ noticia.data.description }}</p>
+        </article>
+        {%- endfor %}
+        <article class="historia timeline-item">
+          <img
+            src="assets/img/opt/img-hero-hero-principal-480.webp"
+            srcset="assets/img/opt/img-hero-hero-principal-480.webp 480w, assets/img/opt/img-hero-hero-principal-960.webp 960w, assets/img/opt/img-hero-hero-principal-1200.webp 1200w"
+            sizes="(max-width: 759px) 78vw, 440px"
+            alt="Niños y niñas con uniforme blanco frente a un mural, en el inicio de actividades del año"
+            loading="lazy"
+            decoding="async"
+            width="1200"
+            height="507"
+          />
+          <span class="timeline-date">Febrero 2026</span>
+          <h3>Inicio comunitario</h3>
+          <p>
+            Apertura del año con actividades educativas, recreativas y culturales para motivar
+            la participación de niños, jóvenes y familias.
+          </p>
+        </article>
 
-          <article class="story-book-page" data-story-page>
-            <h3>El legado que inspira</h3>
-            <p>
-              Esta obra social está inspirada en el legado de don Aníbal Roa Villamil (Q.E.P.D.)
-              y de su esposa, doña Clara Inés Solano de Roa.
-            </p>
-            <p>
-              Desde su liderazgo empresarial promovieron una filosofía basada en el trabajo, la
-              solidaridad, la responsabilidad social y el servicio a la comunidad.
-            </p>
-          </article>
+        <article class="historia timeline-item">
+          <img
+            src="assets/img/opt/img-content-taller-educativo-480.webp"
+            srcset="assets/img/opt/img-content-taller-educativo-480.webp 480w, assets/img/opt/img-content-taller-educativo-960.webp 960w, assets/img/opt/img-content-taller-educativo-1200.webp 1200w"
+            sizes="(max-width: 759px) 78vw, 440px"
+            alt="Cinco adultos de la fundación posan sosteniendo una camiseta de fútbol"
+            loading="lazy"
+            decoding="async"
+            width="1200"
+            height="675"
+          />
+          <span class="timeline-date">Mayo 2026</span>
+          <h3>Formación y liderazgo</h3>
+          <p>
+            Espacios para fortalecer habilidades socioemocionales, trabajo en equipo,
+            comunicación y proyecto de vida.
+          </p>
+        </article>
 
-          <article class="story-book-page" data-story-page>
-            <h3>Acompañar para transformar</h3>
-            <p>
-              Desde sus inicios, la fundación ha trabajado por el bienestar de niños, niñas,
-              adolescentes, jóvenes y familias en condición de vulnerabilidad.
-            </p>
-            <p>
-              A través de procesos educativos, formación integral, acompañamiento psicosocial,
-              fortalecimiento de valores, actividades culturales, deportivas y oportunidades de
-              acceso a la educación superior, ha contribuido a construir proyectos de vida con
-              mayor esperanza y dignidad.
-            </p>
-          </article>
+        <article class="historia timeline-item">
+          <img
+            src="assets/img/opt/img-content-presentacion-cultural-480.webp"
+            srcset="assets/img/opt/img-content-presentacion-cultural-480.webp 480w, assets/img/opt/img-content-presentacion-cultural-960.webp 960w, assets/img/opt/img-content-presentacion-cultural-1200.webp 1200w"
+            sizes="(max-width: 759px) 78vw, 440px"
+            alt="Bailarinas con faldas típicas en una presentación cultural"
+            loading="lazy"
+            decoding="async"
+            width="1200"
+            height="431"
+          />
+          <span class="timeline-date">Junio 2026</span>
+          <h3>Cultura y familia</h3>
+          <p>
+            Un momento para celebrar el talento, la cultura y la unión familiar como parte
+            esencial del acompañamiento social.
+          </p>
+        </article>
 
-          <article class="story-book-page" data-story-page>
-            <h3>Semilla, Siembra y Cosecha</h3>
-            <p>
-              Sus programas reflejan la esencia de su misión: Semilla promueve el desarrollo
-              integral y la ocupación productiva del tiempo libre.
-            </p>
-            <p>
-              Siembra abre caminos hacia la educación superior mediante becas y oportunidades
-              de formación; y Cosecha fortalece el liderazgo social de los jóvenes beneficiarios,
-              motivándolos a devolver a la comunidad parte de lo aprendido.
-            </p>
-          </article>
-
-          <article class="story-book-page" data-story-page>
-            <h3>Una cosecha comunitaria</h3>
-            <p>
-              A lo largo de los años, la fundación ha trascendido la asistencia social para
-              consolidarse como un modelo de transformación comunitaria.
-            </p>
-            <p>
-              Cada beca otorgada, cada proceso formativo, cada familia acompañada y cada historia
-              de superación representan una cosecha del legado sembrado por sus fundadores.
-            </p>
-          </article>
-
-          <article class="story-book-page story-book-page--quote" data-story-page>
-            <h3>La razón de ser</h3>
-            <blockquote>
-              Así como una semilla necesita cuidado para convertirse en fruto, cada niño y cada
-              joven necesitan oportunidades para alcanzar su máximo potencial. Esa ha sido, y
-              seguirá siendo, la razón de ser de la Fundación Amigos Como Arroz: sembrar esperanza
-              para cosechar futuro.
-            </blockquote>
-          </article>
-        </div>
-
-        <div class="story-book-controls" role="group" aria-label="Controles del libro de historia">
-          <button class="story-book-btn" type="button" data-story-prev aria-label="Página anterior">
-            Anterior
-          </button>
-          <span class="story-book-status" data-story-status role="status">Página 1 de 6</span>
-          <button class="story-book-btn" type="button" data-story-next aria-label="Página siguiente">
-            Siguiente
-          </button>
-        </div>
-      </div>
+        <article class="historia timeline-item">
+          <img style="--encuadre: 50% 75%"
+            src="assets/img/opt/img-content-logro-cierre-480.webp"
+            srcset="assets/img/opt/img-content-logro-cierre-480.webp 480w, assets/img/opt/img-content-logro-cierre-720.webp 720w"
+            sizes="(max-width: 759px) 78vw, 440px"
+            alt="Familias en la salida de la Media Maratón Bambuquera Kids, en Neiva"
+            loading="lazy"
+            decoding="async"
+            width="720"
+            height="1280"
+          />
+          {#- Al compilar después de diciembre de 2026 deja de decir «próximamente» y pasa a pasado. #}
+          {%- set cierrePendiente = fechas.mesActual <= "2026-12" %}
+          <span class="timeline-date">Diciembre 2026{% if cierrePendiente %} · próximamente{% endif %}</span>
+          <h3>Cierre de año</h3>
+          <p>
+            {{ "Celebraremos" if cierrePendiente else "Celebramos" }} los aprendizajes, la permanencia, el liderazgo y el compromiso de los
+            participantes, voluntarios, familias y aliados.
+          </p>
+        </article>
       </div>
     </section>
-
-    {%- include "partials/quienes.njk" %}
 
     <!-- Programas: una pantalla por programa; el acompañamiento psicosocial los cruza a todos -->
     <section id="programas" aria-labelledby="programs-title">
@@ -785,100 +835,6 @@ canonical: /
       </div>
     </section>
 
-    <!-- Actividades extracurriculares -->
-    <section class="pantalla pantalla--larga" id="actividades" aria-labelledby="activities-title">
-      <div class="encabezado reveal">
-        <h2 id="activities-title">Talentos que crecen fuera del aula.</h2>
-        <p class="lead">
-          Espacios formativos donde el deporte, el arte, la tecnología y los idiomas fortalecen
-          disciplina, confianza y trabajo en equipo.
-        </p>
-        <p class="eyebrow">Actividades extracurriculares</p>
-      </div>
-
-      <div class="carrusel extracurricular-carousel" role="region" tabindex="0" aria-label="Galería de actividades extracurriculares">
-        <article class="historia activity-slide">
-          <img
-            src="assets/img/opt/semilla-futbol-kep4527-960.webp"
-            srcset="assets/img/opt/semilla-futbol-kep4527-480.webp 480w, assets/img/opt/semilla-futbol-kep4527-960.webp 960w, assets/img/opt/semilla-futbol-kep4527-1600.webp 1600w"
-            sizes="(max-width: 759px) 78vw, 440px"
-            alt="Niños participando en fútbol formativo"
-            width="1800"
-            height="1013"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="etiqueta">Deporte</span>
-          <h3>Fútbol formativo</h3>
-          <p>Disciplina, convivencia y liderazgo desde el juego.</p>
-        </article>
-
-        <article class="historia activity-slide">
-          <img
-            src="assets/img/opt/semilla-danza-whatsapp-image-2026-06-14-at-10-42-04-am-960.webp"
-            srcset="assets/img/opt/semilla-danza-whatsapp-image-2026-06-14-at-10-42-04-am-480.webp 480w, assets/img/opt/semilla-danza-whatsapp-image-2026-06-14-at-10-42-04-am-960.webp 960w, assets/img/opt/semilla-danza-whatsapp-image-2026-06-14-at-10-42-04-am-1600.webp 1600w"
-            sizes="(max-width: 759px) 78vw, 440px"
-            alt="Participantes en actividad de danza"
-            width="1800"
-            height="1350"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="etiqueta">Arte</span>
-          <h3>Danza</h3>
-          <p>Expresión corporal, alegría y seguridad personal.</p>
-        </article>
-
-        <article class="historia activity-slide">
-          <img
-            src="assets/img/opt/semilla-patinaje-kep4555-960.webp"
-            srcset="assets/img/opt/semilla-patinaje-kep4555-480.webp 480w, assets/img/opt/semilla-patinaje-kep4555-960.webp 960w, assets/img/opt/semilla-patinaje-kep4555-1600.webp 1600w"
-            sizes="(max-width: 759px) 78vw, 440px"
-            alt="Niños en práctica de patinaje"
-            width="1800"
-            height="1013"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="etiqueta">Movimiento</span>
-          <h3>Patinaje</h3>
-          <p>Coordinación, constancia y hábitos saludables.</p>
-        </article>
-
-        <article class="historia activity-slide">
-          <img
-            src="assets/img/opt/semilla-robotica-kep4489-960.webp"
-            srcset="assets/img/opt/semilla-robotica-kep4489-480.webp 480w, assets/img/opt/semilla-robotica-kep4489-960.webp 960w, assets/img/opt/semilla-robotica-kep4489-1600.webp 1600w"
-            sizes="(max-width: 759px) 78vw, 440px"
-            alt="Niños aprendiendo robótica"
-            width="1800"
-            height="1013"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="etiqueta">Tecnología</span>
-          <h3>Robótica</h3>
-          <p>Creatividad, pensamiento lógico y solución de problemas.</p>
-        </article>
-
-        <article class="historia activity-slide">
-          <img
-            src="assets/img/opt/semilla-ingles-kep4501-960.webp"
-            srcset="assets/img/opt/semilla-ingles-kep4501-480.webp 480w, assets/img/opt/semilla-ingles-kep4501-960.webp 960w, assets/img/opt/semilla-ingles-kep4501-1600.webp 1600w"
-            sizes="(max-width: 759px) 78vw, 440px"
-            alt="Niños en actividad de inglés"
-            width="1800"
-            height="1013"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="etiqueta">Idiomas</span>
-          <h3>Inglés</h3>
-          <p>Nuevas herramientas para comunicarse y soñar en grande.</p>
-        </article>
-      </div>
-    </section>
-
     <!-- Sede Espinal -->
     <section class="pantalla sede-espinal-section" id="sede-espinal" aria-labelledby="sede-espinal-title">
       <div class="pantalla-fondo" aria-hidden="true">
@@ -923,185 +879,7 @@ canonical: /
       </div>
     </section>
 
-    <!-- Mejores momentos del año -->
-    <section class="pantalla pantalla--larga timeline-section" id="momentos" aria-labelledby="timeline-title">
-      <div class="encabezado reveal">
-        <h2 id="timeline-title">Momentos que nos unen.</h2>
-        <p class="lead">
-          Actividades, celebraciones, talleres, entregas y encuentros con la comunidad
-          que marcan nuestro año.
-        </p>
-        <p class="eyebrow">Mejores momentos</p>
-      </div>
-
-      <div class="carrusel timeline" role="region" tabindex="0" aria-label="Línea de tiempo de mejores momentos del año">
-        <article class="historia timeline-item">
-          <img
-            src="assets/img/opt/img-hero-hero-principal-480.webp"
-            srcset="assets/img/opt/img-hero-hero-principal-480.webp 480w, assets/img/opt/img-hero-hero-principal-960.webp 960w, assets/img/opt/img-hero-hero-principal-1200.webp 1200w"
-            sizes="(max-width: 759px) 78vw, 440px"
-            alt="Niños y niñas con uniforme blanco frente a un mural, en el inicio de actividades del año"
-            loading="lazy"
-            decoding="async"
-            width="1200"
-            height="507"
-          />
-          <span class="timeline-date">Febrero 2026</span>
-          <h3>Inicio comunitario</h3>
-          <p>
-            Apertura del año con actividades educativas, recreativas y culturales para motivar
-            la participación de niños, jóvenes y familias.
-          </p>
-        </article>
-
-        <article class="historia timeline-item">
-          <img
-            src="assets/img/opt/img-content-taller-educativo-480.webp"
-            srcset="assets/img/opt/img-content-taller-educativo-480.webp 480w, assets/img/opt/img-content-taller-educativo-960.webp 960w, assets/img/opt/img-content-taller-educativo-1200.webp 1200w"
-            sizes="(max-width: 759px) 78vw, 440px"
-            alt="Cinco adultos de la fundación posan sosteniendo una camiseta de fútbol"
-            loading="lazy"
-            decoding="async"
-            width="1200"
-            height="675"
-          />
-          <span class="timeline-date">Mayo 2026</span>
-          <h3>Formación y liderazgo</h3>
-          <p>
-            Espacios para fortalecer habilidades socioemocionales, trabajo en equipo,
-            comunicación y proyecto de vida.
-          </p>
-        </article>
-
-        <article class="historia timeline-item">
-          <img
-            src="assets/img/opt/img-content-presentacion-cultural-480.webp"
-            srcset="assets/img/opt/img-content-presentacion-cultural-480.webp 480w, assets/img/opt/img-content-presentacion-cultural-960.webp 960w, assets/img/opt/img-content-presentacion-cultural-1200.webp 1200w"
-            sizes="(max-width: 759px) 78vw, 440px"
-            alt="Bailarinas con faldas típicas en una presentación cultural"
-            loading="lazy"
-            decoding="async"
-            width="1200"
-            height="431"
-          />
-          <span class="timeline-date">Junio 2026</span>
-          <h3>Cultura y familia</h3>
-          <p>
-            Un momento para celebrar el talento, la cultura y la unión familiar como parte
-            esencial del acompañamiento social.
-          </p>
-        </article>
-
-        <article class="historia timeline-item">
-          <img style="--encuadre: 50% 75%"
-            src="assets/img/opt/img-content-logro-cierre-480.webp"
-            srcset="assets/img/opt/img-content-logro-cierre-480.webp 480w, assets/img/opt/img-content-logro-cierre-720.webp 720w"
-            sizes="(max-width: 759px) 78vw, 440px"
-            alt="Familias en la salida de la Media Maratón Bambuquera Kids, en Neiva"
-            loading="lazy"
-            decoding="async"
-            width="720"
-            height="1280"
-          />
-          {#- Al compilar después de diciembre de 2026 deja de decir «próximamente» y pasa a pasado. #}
-          {%- set cierrePendiente = fechas.mesActual <= "2026-12" %}
-          <span class="timeline-date">Diciembre 2026{% if cierrePendiente %} · próximamente{% endif %}</span>
-          <h3>Cierre de año</h3>
-          <p>
-            {{ "Celebraremos" if cierrePendiente else "Celebramos" }} los aprendizajes, la permanencia, el liderazgo y el compromiso de los
-            participantes, voluntarios, familias y aliados.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Equipo -->
-    <section class="pantalla pantalla--larga team-section" id="equipo" aria-labelledby="team-title">
-      <div class="encabezado reveal">
-        <h2 id="team-title">El equipo de la misión.</h2>
-        <p class="lead">
-          Personas que lideran, coordinan y acompañan los procesos educativos,
-          sociales y comunitarios de la fundación.
-        </p>
-        <p class="eyebrow">Nuestro equipo</p>
-      </div>
-
-      <div class="team-slider-shell">
-        <div class="carrusel team-slider" id="teamSlider" role="region" tabindex="0" aria-label="Carrusel del equipo">
-          {#- Tarjetas desde site.equipo. Sin nombre, se muestra el cargo como título con estilo de etiqueta (no simula a una persona). #}
-          {%- for persona in site.equipo %}
-          <article class="historia team-card-modern">
-            <img
-              src="{{ persona.foto.src }}"
-              {%- if persona.foto.srcset %}
-              srcset="{{ persona.foto.srcset }}"
-              sizes="(max-width: 759px) 78vw, 440px"
-              {%- endif %}
-              alt="{{ persona.alt }}"
-              loading="lazy"
-              decoding="async"
-              width="{{ persona.foto.ancho }}"
-              height="{{ persona.foto.alto }}"
-            />
-            <div class="team-info-modern">
-              {%- if persona.nombre %}
-              <span class="team-chip">{{ persona.cargo }}</span>
-              <h3>{{ persona.nombre }}</h3>
-              {%- else %}
-              <h3 class="team-cargo">{{ persona.cargo }}</h3>
-              {%- endif %}
-              <p>{{ persona.descripcion }}</p>
-              <div class="team-meta">
-                {%- for etiqueta in persona.etiquetas %}
-                <span>{{ etiqueta }}</span>
-                {%- endfor %}
-              </div>
-            </div>
-          </article>
-          {%- endfor %}
-        </div>
-
-        <div class="team-pie">
-          <div class="team-slider-controls" role="group" aria-label="Controles del carrusel">
-            <button class="team-slider-btn" type="button" id="teamPrev" aria-label="Ver integrante anterior">&larr;</button>
-            <button class="team-slider-btn" type="button" id="teamNext" aria-label="Ver integrante siguiente">&rarr;</button>
-          </div>
-          <div class="team-dots" id="teamDots" role="group" aria-label="Indicadores del carrusel"></div>
-        </div>
-      </div>
-    </section>
-
     {%- include "partials/franja-aliados.njk" %}
-
-    <!-- Informes de gestión -->
-    <section class="pantalla pantalla--larga reports-section" id="informes" aria-labelledby="reports-title">
-      <div class="encabezado reveal">
-        <h2 id="reports-title">Informes y documentos.</h2>
-        <p class="lead">
-          Consulta los avances, resultados, aprendizajes y documentos
-          institucionales de la fundación.
-        </p>
-        <p class="eyebrow">Transparencia</p>
-      </div>
-
-      <div class="reports-hub reveal" role="group" aria-label="Listado de informes de gestión">
-        <div class="reports-summary">
-          <span class="reports-summary-label">Archivo institucional</span>
-          <h3>Informes institucionales.</h3>
-          <p>
-            Este espacio reúne gestión, resultados, respaldo legal y transparencia institucional.
-          </p>
-        </div>
-
-        <div class="reports-list">
-          {#- Los documentos salen de site.documentos (los mismos de transparencia.html) #}
-          {%- for doc in site.documentos %}
-          {%- include "partials/documento.njk" %}
-          {%- endfor %}
-          <p class="reports-mas"><a href="transparencia.html">Ver todos los documentos de transparencia</a></p>
-        </div>
-      </div>
-    </section>
 
     <!-- Contacto -->
     <section class="pantalla pantalla--larga contact" id="contacto" aria-labelledby="contact-title">
