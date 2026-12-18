@@ -11,7 +11,7 @@
   1. Estrella dorada en lugar del cuadrito de cada etiqueta «■ Nombre».
   2. Tira de luces arriba de las fotos de portada.
   3. Nieve suave en las fotos de portada y en la campaña.
-  4. Un momento propio: Papá Noel cruza una vez el inicio (escritorio); regalos que se abren en la campaña.
+  4. Un momento propio: regalos que se abren en la campaña.
   5. Pinos nevados sobre el pie.
 */
 @layer sections {
@@ -128,21 +128,6 @@
     animation-delay: calc(var(--i) * -0.41s);
   }
 
-  /* 4a. Papá Noel con sus renos: cruza la parte alta de la foto del inicio una vez (solo escritorio) */
-  .xmas-santa {
-    position: absolute;
-    top: 4%;
-    left: 0;
-    z-index: 1;
-    width: clamp(220px, 24vw, 340px);
-    transform: translateX(-110%);
-    filter: drop-shadow(0 6px 12px rgb(12 20 28 / 0.35));
-  }
-  .xmas-santa--vuela { animation: xmas-vuelo 8s cubic-bezier(0.37, 0, 0.63, 1) both; }
-  .xmas-santa--vuela .xmas-patas { transform-box: fill-box; transform-origin: 50% 0; animation: xmas-galope 0.45s ease-in-out infinite alternate; }
-  .xmas-santa--vuela .xmas-renos { animation: xmas-mece 0.9s ease-in-out infinite alternate; }
-  .xmas-santa--vuela .xmas-trineo { animation: xmas-mece 1.2s ease-in-out infinite alternate-reverse; }
-
   /* 4b. Campaña: tres regalos al pie de las esferas, que se abren por turnos */
   .xmas-regalos { display: flex; gap: 6px; align-items: flex-end; justify-content: center; margin-top: 4px; }
   .xmas-regalo-abre { width: clamp(30px, 3.4vw, 46px); }
@@ -180,19 +165,6 @@
   @keyframes xmas-respira {
     0%, 100% { opacity: 1; }
     50% { opacity: 0.6; }
-  }
-  @keyframes xmas-vuelo {
-    0% { transform: translate(-110%, 30%) rotate(4deg); }
-    50% { transform: translate(calc(50vw - 50%), -6%) rotate(-2deg); }
-    100% { transform: translate(110vw, 8%) rotate(-5deg); }
-  }
-  @keyframes xmas-galope {
-    from { transform: rotate(-10deg); }
-    to { transform: rotate(10deg); }
-  }
-  @keyframes xmas-mece {
-    from { transform: translateY(-2px); }
-    to { transform: translateY(2px); }
   }
   @keyframes xmas-fall {
     from { transform: translate3d(0, -5vh, 0) rotate(0deg); }

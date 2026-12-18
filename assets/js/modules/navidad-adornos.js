@@ -1,10 +1,8 @@
-// Adornos de Navidad (HU29), pocos y en los colores del logo: luces en las fotos de portada, Papá Noel que cruza el
-// inicio una vez, regalos en la campaña y pinos en el pie. La estrella de las etiquetas «■ Nombre» es solo CSS.
+// Adornos de Navidad (HU29), pocos y en los colores del logo: luces en las fotos de portada, regalos en la
+// campaña y pinos en el pie. La estrella de las etiquetas «■ Nombre» es solo CSS.
 // Solo los crea temporada.js con <html data-season="navidad">. Todos son decorativos (aria-hidden, sin clics) y
 // se animan con CSS (assets/css/seasonal/navidad.css): con «reducir movimiento» se ven quietos.
 import { SVG } from "./navidad-svg.js";
-
-const PRIMER_VUELO_MS = 1200; // después de que el inicio termina de aparecer
 
 export function adorno(nombre, clase) {
   const span = document.createElement("span");
@@ -12,21 +10,6 @@ export function adorno(nombre, clase) {
   span.setAttribute("aria-hidden", "true");
   span.innerHTML = SVG[nombre]; // cadena fija de navidad-svg.js, nunca datos externos
   return span;
-}
-
-// Papá Noel cruza una sola vez la parte de arriba de la foto del inicio, por encima de las caras. Solo en pantallas
-// grandes: en el celular la foto es angosta y el trineo pasaría sobre las personas. Al terminar el vuelo se retira.
-function ponerSanta({ reduceMotion, isSmall }) {
-  const fondo = document.querySelector(".hero > .pantalla-fondo");
-  const ahorroDeDatos = Boolean(navigator.connection && navigator.connection.saveData);
-  if (!fondo || ahorroDeDatos || isSmall.matches || reduceMotion.matches) return;
-
-  const santa = adorno("santa", "xmas-santa");
-  santa.addEventListener("animationend", (evento) => {
-    if (evento.target === santa) santa.remove();
-  });
-  fondo.append(santa);
-  window.setTimeout(() => santa.classList.add("xmas-santa--vuela"), PRIMER_VUELO_MS);
 }
 
 // Tira de luces en la parte de arriba de la foto del inicio y de las portadas internas.
@@ -69,8 +52,7 @@ function decorarCampana() {
   observador.observe(campana);
 }
 
-export function initAdornosNavidad({ reduceMotion, isSmall }) {
-  ponerSanta({ reduceMotion, isSmall });
+export function initAdornosNavidad({ isSmall }) {
   colgarLuces(isSmall);
   decorarCampana();
   // Pinos nevados sobre el borde del pie: el cierre de la página.

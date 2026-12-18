@@ -81,7 +81,7 @@ export function initTemporada() {
     snowLayers = [];
   };
 
-  // Detiene o reanuda los adornos animados (Papá Noel, luces, regalos…); el CSS los pausa con este atributo.
+  // Detiene o reanuda los adornos animados (luces, regalos…); el CSS los pausa con este atributo.
   const setAdornosQuietos = (quietos) => {
     if (quietos) document.documentElement.dataset.xmasQuieto = "";
     else delete document.documentElement.dataset.xmasQuieto;

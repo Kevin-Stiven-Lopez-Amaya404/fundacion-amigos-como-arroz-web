@@ -184,31 +184,6 @@ test.describe("Navidad", () => {
   test.use({ reducedMotion: "no-preference" });
   const NAVIDAD = "index.html?temporada=navidad";
 
-  test("Papá Noel cruza el inicio solo en pantallas grandes, decorativo y sin recibir clics", async ({ page }, info) => {
-    await ir(page, NAVIDAD);
-    const santa = page.locator(".hero .xmas-santa");
-    if (!info.project.name.endsWith("1440")) return expect(santa).toHaveCount(0);
-    await expect(santa).toHaveCount(1);
-    await expect(santa).toHaveAttribute("aria-hidden", "true");
-    expect(await santa.evaluate((e) => getComputedStyle(e).pointerEvents)).toBe("none");
-  });
-
-  test("Donar del inicio sigue recibiendo el clic mientras pasa Papá Noel", async ({ page }) => {
-    await ir(page, NAVIDAD);
-    const llega = () => {
-      const boton = document.querySelector(".hero-actions .btn-pink");
-      const r = boton.getBoundingClientRect();
-      return boton.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
-    };
-    // Durante la entrada del inicio (GSAP, ~3,5 s) el botón aún no recibe clics, con o sin Navidad: se espera a que
-    // los reciba y después se vigila mientras dura el vuelo (de 1,2 a 9,2 s).
-    await page.waitForFunction(llega, null, { timeout: 10000 });
-    for (const espera of [0, 1000, 1000]) {
-      await page.waitForTimeout(espera);
-      expect(await page.evaluate(llega)).toBe(true);
-    }
-  });
-
   test("la Navidad no crea desborde horizontal en 320 px", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     await ir(page, NAVIDAD);
@@ -218,11 +193,10 @@ test.describe("Navidad", () => {
     }
   });
 
-  test("con movimiento reducido no vuela Papá Noel y nada se anima", async ({ page }) => {
+  test("con movimiento reducido nada se anima", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await ir(page, NAVIDAD);
     await expect(page.locator(".hero .xmas-luces")).toHaveCount(1);
-    await expect(page.locator(".xmas-santa")).toHaveCount(0);
     const animados = await page.evaluate(() =>
       [...document.querySelectorAll(".xmas-adorno, .xmas-adorno *, .eyebrow")].flatMap((n) => [getComputedStyle(n), getComputedStyle(n, "::before")])
         .filter((s) => s.animationName !== "none").length);
@@ -249,7 +223,7 @@ test.describe("Navidad", () => {
     expect(sinEstrella).toBe(0);
     // Solo estos adornos: nada de calcomanías sueltas por sección.
     const clases = await page.locator(".xmas-adorno").evaluateAll((nodos) => [...new Set(nodos.map((n) => [...n.classList].find((c) => c !== "xmas-adorno")))].sort());
-    for (const clase of clases) expect(["xmas-luces", "xmas-pinos", "xmas-regalo-abre", "xmas-regalos", "xmas-santa"], clase).toContain(clase);
+    for (const clase of clases) expect(["xmas-luces", "xmas-pinos", "xmas-regalo-abre", "xmas-regalos"], clase).toContain(clase);
     const interactivos = await page.locator(".xmas-adorno").evaluateAll((nodos) =>
       nodos.filter((n) => n.getAttribute("aria-hidden") !== "true" || getComputedStyle(n).pointerEvents !== "none").length);
     expect(interactivos).toBe(0);
