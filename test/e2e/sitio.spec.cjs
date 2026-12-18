@@ -184,9 +184,10 @@ test.describe("Navidad", () => {
   test.use({ reducedMotion: "no-preference" });
   const NAVIDAD = "index.html?temporada=navidad";
 
-  test("Papá Noel está en el inicio, decorativo y sin recibir clics", async ({ page }) => {
+  test("Papá Noel cruza el inicio solo en pantallas grandes, decorativo y sin recibir clics", async ({ page }, info) => {
     await ir(page, NAVIDAD);
     const santa = page.locator(".hero .xmas-santa");
+    if (!info.project.name.endsWith("1440")) return expect(santa).toHaveCount(0);
     await expect(santa).toHaveCount(1);
     await expect(santa).toHaveAttribute("aria-hidden", "true");
     expect(await santa.evaluate((e) => getComputedStyle(e).pointerEvents)).toBe("none");
@@ -200,7 +201,7 @@ test.describe("Navidad", () => {
       return boton.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2));
     };
     // Durante la entrada del inicio (GSAP, ~3,5 s) el botón aún no recibe clics, con o sin Navidad: se espera a que
-    // los reciba y después se vigila mientras dura el vuelo (de 1,2 a 8,2 s).
+    // los reciba y después se vigila mientras dura el vuelo (de 1,2 a 9,2 s).
     await page.waitForFunction(llega, null, { timeout: 10000 });
     for (const espera of [0, 1000, 1000]) {
       await page.waitForTimeout(espera);
@@ -208,7 +209,7 @@ test.describe("Navidad", () => {
     }
   });
 
-  test("Papá Noel no crea desborde horizontal en 320 px", async ({ page }) => {
+  test("la Navidad no crea desborde horizontal en 320 px", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     await ir(page, NAVIDAD);
     for (const espera of [0, 2000]) {
@@ -217,13 +218,15 @@ test.describe("Navidad", () => {
     }
   });
 
-  test("con movimiento reducido Papá Noel se ve, quieto", async ({ page }) => {
+  test("con movimiento reducido no vuela Papá Noel y nada se anima", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await ir(page, NAVIDAD);
-    const santa = page.locator(".hero .xmas-santa");
-    await expect(santa).toBeVisible();
-    const animaciones = await santa.evaluate((e) => [e, ...e.querySelectorAll("*")].map((n) => getComputedStyle(n).animationName).filter((a) => a !== "none"));
-    expect(animaciones).toEqual([]);
+    await expect(page.locator(".hero .xmas-luces")).toHaveCount(1);
+    await expect(page.locator(".xmas-santa")).toHaveCount(0);
+    const animados = await page.evaluate(() =>
+      [...document.querySelectorAll(".xmas-adorno, .xmas-adorno *, .eyebrow")].flatMap((n) => [getComputedStyle(n), getComputedStyle(n, "::before")])
+        .filter((s) => s.animationName !== "none").length);
+    expect(animados).toBe(0);
   });
 
   test("sin temporada no hay ningún adorno", async ({ page }) => {
@@ -231,90 +234,49 @@ test.describe("Navidad", () => {
     expect(await page.locator(".xmas-adorno").count()).toBe(0);
   });
 
-  test("luces, gorritos, esferas y lazos en la portada sin cambiar los textos", async ({ page }, info) => {
+  test("un sistema corto: estrella en las etiquetas, luces, regalos de la campaña y pinos, sin cambiar textos", async ({ page }) => {
     await ir(page, "index.html?temporada=off");
     // textContent: la temporada misma muestra u oculta bloques; los adornos no deben sumar texto.
-    const textos = await page.locator(".eyebrow").allTextContents();
-    await ir(page, NAVIDAD);
-    await expect(page.locator(".hero .xmas-luces")).toHaveCount(1);
-    expect(await page.locator(".xmas-gorro").count()).toBe(await page.locator(".eyebrow:not(.hero-badge)").count());
-    await expect(page.locator("#impacto .xmas-esferas .xmas-ornament")).toHaveCount(info.project.name.endsWith("1440") ? 3 : 1);
-    const tarjetas = page.locator("#impacto .metric-card");
-    expect(await tarjetas.count()).toBeGreaterThan(0);
-    expect(await page.locator("#impacto .metric-card .xmas-lazo").count()).toBe(await tarjetas.count());
-    expect(await page.locator(".eyebrow").allTextContents()).toEqual(textos);
-  });
-
-  test("cada sección de la portada tiene su adorno, decorativo y sin cambiar los textos", async ({ page }) => {
-    await ir(page, "index.html?temporada=off");
+    const etiquetas = await page.locator(".eyebrow").allTextContents();
     const titulos = await page.locator("h2").allTextContents();
     await ir(page, NAVIDAD);
-    for (const selector of [
-      "#fundacion .xmas-arbolito .xmas-pino",
-      "#historia .xmas-acebo",
-      "#testimonios .xmas-velas .xmas-vela",
-      "#actividades .xmas-copos .xmas-copo",
-      "#sede-espinal .xmas-belen",
-      "#sede-espinal .xmas-luces",
-      "#momentos .xmas-feston",
-      "#momentos .xmas-campanas .xmas-campanita",
-      "#equipo .xmas-regalos .xmas-regalito",
-      "#equipo .team-card-modern .xmas-gorro-foto",
-      "#contacto .xmas-muneco",
-      ".site-footer .xmas-pinos"
-    ]) {
-      expect(await page.locator(selector).count(), selector).toBeGreaterThan(0);
-    }
-    expect(await page.locator("#equipo .xmas-gorro-foto").count()).toBe(await page.locator("#equipo .team-card-modern").count());
+    await expect(page.locator(".hero .xmas-luces")).toHaveCount(1);
+    await expect(page.locator("#sede-espinal .xmas-luces")).toHaveCount(1);
+    await expect(page.locator(".site-footer .xmas-pinos")).toHaveCount(1);
+    // La estrella es el ::before de cada etiqueta (no un adorno aparte).
+    const sinEstrella = await page.locator(".eyebrow:not(.hero-badge)").evaluateAll((nodos) =>
+      nodos.filter((n) => getComputedStyle(n, "::before").clipPath === "none").length);
+    expect(sinEstrella).toBe(0);
+    // Solo estos adornos: nada de calcomanías sueltas por sección.
+    const clases = await page.locator(".xmas-adorno").evaluateAll((nodos) => [...new Set(nodos.map((n) => [...n.classList].find((c) => c !== "xmas-adorno")))].sort());
+    for (const clase of clases) expect(["xmas-luces", "xmas-pinos", "xmas-regalo-abre", "xmas-regalos", "xmas-santa"], clase).toContain(clase);
     const interactivos = await page.locator(".xmas-adorno").evaluateAll((nodos) =>
       nodos.filter((n) => n.getAttribute("aria-hidden") !== "true" || getComputedStyle(n).pointerEvents !== "none").length);
     expect(interactivos).toBe(0);
+    expect(await page.locator(".eyebrow").allTextContents()).toEqual(etiquetas);
     expect(await page.locator("h2").allTextContents()).toEqual(titulos);
   });
 
-  test("el muñeco de nieve no tapa el formulario de contacto", async ({ page }) => {
-    await ir(page, NAVIDAD);
-    const muneco = await page.locator("#contacto .xmas-muneco").boundingBox();
-    const campos = await page.locator("#contacto input, #contacto textarea, #contacto select, #contacto button").evaluateAll((nodos) =>
-      nodos.filter((n) => n.offsetParent).map((n) => n.getBoundingClientRect().toJSON()));
-    const cruza = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
-    expect(campos.filter((c) => cruza(muneco, c))).toEqual([]);
-  });
-
-  test("gorrito y luces en las páginas internas", async ({ page }) => {
+  test("estrella y luces en las páginas internas", async ({ page }) => {
     await ir(page, "programas/semilla.html?temporada=navidad");
-    await expect(page.locator(".program-detail-kicker .xmas-gorro")).toHaveCount(await page.locator(".program-detail-kicker").count());
+    expect(await page.locator(".program-detail-kicker").first().evaluate((n) => getComputedStyle(n, "::before").clipPath)).not.toBe("none");
     await expect(page.locator(".pagina-portada .xmas-luces")).toHaveCount(1);
   });
 
-  test("la campaña tiene reno que asoma, tres regalos y campana", async ({ page }) => {
+  test("la campaña tiene tres regalos que se abren al verla", async ({ page }) => {
     await ir(page, NAVIDAD);
-    await expect(page.locator("#navidad .xmas-reno-asoma")).toHaveCount(1);
     await expect(page.locator("#navidad .xmas-regalo-abre")).toHaveCount(3);
-    await expect(page.locator("#navidad .xmas-campana")).toHaveCount(1);
     await page.locator("#navidad").scrollIntoViewIfNeeded();
-    await expect(page.locator("#navidad .xmas-reno-asoma")).toHaveClass(/xmas-visto/);
+    await expect(page.locator("#navidad .xmas-regalos")).toHaveClass(/xmas-visto/);
   });
 
-  test("cada Donar lleva su regalito sin cambiar su nombre", async ({ page }) => {
+  test("los botones Donar quedan limpios y con su nombre", async ({ page }) => {
     await ir(page, "index.html?temporada=off");
     const nombres = await page.locator("a[data-analytics-event=\"clic_donar\"]").evaluateAll((enlaces) => enlaces.map((a) => a.textContent.trim()));
     await ir(page, NAVIDAD);
     const donar = page.locator("a[data-analytics-event=\"clic_donar\"]");
-    const conTemporada = await donar.evaluateAll((enlaces) => enlaces.map((a) => a.textContent.trim()));
-    expect(conTemporada).toEqual(nombres);
-    expect(await page.locator("a[data-analytics-event=\"clic_donar\"] .xmas-regalo-boton").count()).toBe(await donar.count());
-  });
-
-  test("Papá Noel vuelve a pasar en la campaña, a la vista (solo en pantallas grandes)", async ({ page }, info) => {
-    await ir(page, NAVIDAD);
-    const santa = page.locator("#navidad .xmas-santa");
-    if (!info.project.name.endsWith("1440")) return expect(santa).toHaveCount(0);
-    await page.locator("#navidad").scrollIntoViewIfNeeded();
-    await expect(santa).toHaveClass(/xmas-santa--vuela/);
-    await expect(santa).toBeInViewport();
-    // Vuela detrás del texto de la campaña (no lo tapa): por debajo del contenido en el apilado.
-    expect(Number(await santa.evaluate((e) => getComputedStyle(e).zIndex))).toBeLessThan(0);
+    expect(await donar.evaluateAll((enlaces) => enlaces.map((a) => a.textContent.trim()))).toEqual(nombres);
+    await expect(donar.locator(".xmas-adorno")).toHaveCount(0);
   });
 
   test("el botón Animaciones detiene toda la decoración navideña", async ({ page }) => {
@@ -327,7 +289,7 @@ test.describe("Navidad", () => {
     await expect(boton).toHaveAttribute("aria-pressed", "false");
     await expect(page.locator(".xmas-snow")).toHaveCount(0);
     const enMovimiento = await page.evaluate(() =>
-      [...document.querySelectorAll(".xmas-adorno, .xmas-adorno *, .xmas-garland span")].flatMap((n) => [getComputedStyle(n), getComputedStyle(n, "::before"), getComputedStyle(n, "::after")])
+      [...document.querySelectorAll(".xmas-adorno, .xmas-adorno *, .xmas-ornament, .eyebrow, .program-detail-kicker")].flatMap((n) => [getComputedStyle(n), getComputedStyle(n, "::before"), getComputedStyle(n, "::after")])
         .filter((s) => s.animationName !== "none" && s.animationPlayState !== "paused").length);
     expect(enMovimiento).toBe(0);
   });
@@ -336,7 +298,7 @@ test.describe("Navidad", () => {
     test.skip(!info.project.name.endsWith("390"), "solo celular");
     await ir(page, NAVIDAD);
     const desenfoques = await page.evaluate(() =>
-      [...document.querySelectorAll(".xmas-adorno, .xmas-adorno *, .xmas-garland span")].flatMap((n) => [getComputedStyle(n), getComputedStyle(n, "::after")])
+      [...document.querySelectorAll(".xmas-adorno, .xmas-adorno *")].flatMap((n) => [getComputedStyle(n), getComputedStyle(n, "::after")])
         .filter((s) => s.filter !== "none" || s.boxShadow !== "none").length);
     expect(desenfoques).toBe(0);
   });

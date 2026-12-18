@@ -186,7 +186,7 @@ test("temporada: la Navidad va del 15 de noviembre al 6 de enero", () => {
 
 test("navidad: los dibujos son SVG decorativos y seguros", async () => {
   const { SVG } = await import("../assets/js/modules/navidad-svg.js");
-  const nombres = ["santa", "reno", "regalo", "esfera", "gorro", "campana", "estrella", "pino", "acebo", "vela", "copo", "belen", "muneco", "pinos"];
+  const nombres = ["santa", "regalo", "pinos"];
   assert.deepEqual(Object.keys(SVG).sort(), [...nombres].sort());
   for (const nombre of nombres) {
     const svg = SVG[nombre];

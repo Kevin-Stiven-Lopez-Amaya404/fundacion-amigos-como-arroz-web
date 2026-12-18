@@ -6,12 +6,33 @@
   Para eliminarla del todo: borra este archivo, seasonal.js, sus dos líneas en el <head>
   y los bloques con data-season-only="navidad".
   Va en la capa "sections" de sitio.css: se carga después, así que a igual especificidad gana.
+
+  Sistema (pocos elementos, siempre iguales, en los colores del logo):
+  1. Estrella dorada en lugar del cuadrito de cada etiqueta «■ Nombre».
+  2. Tira de luces arriba de las fotos de portada.
+  3. Nieve suave en las fotos de portada y en la campaña.
+  4. Un momento propio: Papá Noel cruza una vez el inicio (escritorio); regalos que se abren en la campaña.
+  5. Pinos nevados sobre el pie.
 */
 @layer sections {
   html[data-season="navidad"] {
-    --xmas-red: #b3203b;
-    --xmas-gold: #d4a64a;
+    --xmas-red: var(--rosa-boton);
+    --xmas-gold: #e9b01a;
     --xmas-green: #2f7a52;
+  }
+
+  /* 1. Estrella de cuatro puntas en vez del cuadrito, en todas las etiquetas (también las de fondo oscuro) */
+  html[data-season="navidad"] :is(.eyebrow:not(.hero-badge), .program-detail-kicker)::before {
+    width: 11px;
+    height: 11px;
+    background: var(--xmas-gold);
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    animation: xmas-brilla 3.6s ease-in-out infinite;
+  }
+
+  /* La etiqueta «Programa» de las tarjetas dibuja su cuadrito como fondo: ahí la estrella va como imagen (no se anima) */
+  html[data-season="navidad"] .program-card .pantalla-cuerpo::before {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0 6.2 3.8 10 5 6.2 6.2 5 10 3.8 6.2 0 5 3.8 3.8z' fill='%23e9b01a'/%3E%3C/svg%3E") left center / 11px 11px no-repeat;
   }
 
   /* La insignia de campaña reemplaza a la de ubicación en el inicio */
@@ -22,64 +43,40 @@
     align-items: center;
     gap: 8px;
     min-height: 40px;
-    padding: 0 14px;
-    border: 1px solid var(--xmas-gold);
+    padding: 8px 16px;
+    border: 1px solid rgb(233 176 26 / 0.7);
     border-radius: 999px;
-    color: #f3e2b8;
+    color: #f6e7bf;
     font-size: var(--t-etiqueta);
     font-weight: 600;
+    line-height: 1.25;
     text-decoration: none;
+    transition: background-color 200ms ease-out;
   }
-  /* La guirnalda sube ~22 px por encima de la barra: el inicio deja ese espacio extra para que no tape la pastilla */
-  html[data-season="navidad"] .hero { padding-bottom: calc(var(--marco) + var(--pie-libre) + 28px); }
+  .xmas-hero-pill svg { flex: none; color: var(--xmas-gold); }
+  .xmas-hero-pill:hover { background: rgb(233 176 26 / 0.14); }
   /* En celular el texto del inicio llena la pantalla y la barra quedaría encima: la pastilla sube al lugar de la insignia */
-  @media (max-width: 759px) { .xmas-hero-pill { order: -2; } }
-  .xmas-hero-pill:hover { background: rgb(212 166 74 / 0.16); }
-  .xmas-hero-pill svg { color: var(--xmas-gold); }
+  @media (max-width: 759px) { .xmas-hero-pill { order: -2; border-radius: 14px; } }
+
+  /* El sello del inicio baja un poco para dejar la tira de luces libre */
+  html[data-season="navidad"] .hero-sello { top: calc(var(--marco) + 52px); }
 
   /* Pantalla de campaña */
-  .xmas-campaign { background: radial-gradient(120% 80% at 80% 10%, rgb(179 32 59 / 0.08), transparent 60%), var(--vacio); }
+  .xmas-campaign { overflow: hidden; background: radial-gradient(120% 80% at 80% 10%, rgb(224 36 94 / 0.07), transparent 60%), var(--vacio); }
   .xmas-campaign h2 em { font-style: normal; color: var(--xmas-red); }
-  .xmas-campaign-visual { position: absolute; top: clamp(56px, 10vh, 110px); right: var(--margen); width: clamp(150px, 26vw, 300px); }
-  @media (max-width: 759px) { .xmas-campaign-visual { right: var(--margen); width: 140px; opacity: 0.8; } }
+  .xmas-campaign-visual { position: absolute; top: clamp(56px, 10vh, 110px); right: var(--margen); width: clamp(150px, 24vw, 280px); }
+  /* En celular el dibujo queda arriba, pequeño y detrás del texto */
+  @media (max-width: 759px) { .xmas-campaign-visual { top: 12px; width: 104px; opacity: 0.55; } }
   .xmas-countdown { font-family: var(--f-display); font-size: var(--t-destacado); font-weight: 700; text-transform: uppercase; color: var(--xmas-red); }
   .xmas-countdown:empty { display: none; }
-  .xmas-footer-note { margin-top: 6px; color: var(--xmas-red); font-size: var(--t-etiqueta); }
+  .xmas-footer-note { margin-top: 6px; color: var(--rosa-boton); font-size: var(--t-etiqueta); }
 
-  /* Adornos que se mecen */
+  /* Esferas del dibujo de la campaña: se mecen despacio */
   .xmas-ornament { transform-origin: 50% 0; animation: xmas-sway 6s ease-in-out infinite; }
   .xmas-ornament:nth-of-type(2) { animation-delay: -2s; animation-duration: 7s; }
   .xmas-ornament:nth-of-type(3) { animation-delay: -4s; animation-duration: 5.5s; }
 
-  /* Guirnalda sobre la barra flotante */
-  .xmas-garland {
-    position: absolute;
-    inset: auto 12px calc(100% - 6px);
-    height: 22px;
-    display: flex;
-    overflow: hidden;
-    pointer-events: none;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='22'%3E%3Cpath d='M0 1 Q23 15 46 1' fill='none' stroke='%23d4a64a' stroke-width='1.2' stroke-opacity='.6'/%3E%3C/svg%3E") 0 0 / 46px 22px repeat-x;
-  }
-  .xmas-garland span { --bulb: var(--xmas-red); position: relative; flex: 0 0 46px; height: 22px; }
-  .xmas-garland span::after {
-    content: "";
-    position: absolute;
-    top: 8px;
-    left: 50%;
-    width: 7px;
-    height: 11px;
-    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
-    background: var(--bulb);
-    box-shadow: 0 0 10px 2px color-mix(in srgb, var(--bulb) 60%, transparent);
-    transform: translateX(-50%);
-    animation: xmas-twinkle 2.8s ease-in-out infinite;
-    animation-delay: calc(var(--i) * -0.37s);
-  }
-  .xmas-garland span:nth-child(3n + 2) { --bulb: var(--xmas-gold); }
-  .xmas-garland span:nth-child(3n + 3) { --bulb: var(--xmas-green); }
-
-  /* Nieve: dentro del inicio, la campaña y las portadas internas, sobre la foto y detrás del texto */
+  /* 3. Nieve: dentro del inicio, la campaña y las portadas internas, sobre la foto y detrás del texto */
   .xmas-snow { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; contain: strict; }
   .xmas-flake {
     position: absolute;
@@ -89,277 +86,105 @@
     height: var(--size);
     border-radius: 50%;
     opacity: var(--alpha);
-    /* Núcleo blanco con borde azul suave: se ve sobre el fondo claro y sobre las fotos */
-    background: radial-gradient(circle, #fff 0 38%, #c3d3e3 58%, transparent 72%);
+    background: radial-gradient(circle, #fff 0 38%, rgb(255 255 255 / 0.5) 58%, transparent 72%);
     animation: xmas-fall var(--duration) linear infinite;
     animation-delay: var(--delay);
     will-change: transform;
   }
-  .xmas-flake--sparkle { border-radius: 0; background: var(--xmas-gold); clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+  .xmas-flake--sparkle { border-radius: 0; background: var(--xmas-gold); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+  /* Sobre el fondo claro de la campaña los copos blancos se verían grises: ahí solo caen destellos dorados y rosas */
+  .xmas-campaign .xmas-flake { background: rgb(233 176 26 / 0.55); }
+  .xmas-campaign .xmas-flake:nth-child(3n) { background: rgb(224 36 94 / 0.35); }
 
-  /* Botón para pausar la nieve (lo crea seasonal.js). Va en el menú de la barra, junto a Compartir, y toma su
+  /* Botón para pausar la nieve (lo crea temporada.js). Va en el menú de la barra, junto a Compartir, y toma su
      estilo (.nav-compartir): ícono en escritorio, fila con texto en el menú del celular. */
   .nav-item--nieve .xmas-snow-toggle { border-top: 0; margin-top: 0; }
   .xmas-snow-toggle[aria-pressed="false"] { color: var(--texto-3); }
 
-
-  /* ===== Adornos de HU29 (los crea assets/js/modules/navidad-adornos.js) ===== */
+  /* ===== Adornos dibujados (los crea assets/js/modules/navidad-adornos.js) ===== */
   .xmas-adorno { pointer-events: none; }
   .xmas-adorno svg { display: block; width: 100%; height: auto; overflow: visible; }
 
-  /* Papá Noel con sus renos: dentro de la foto del inicio (que recorta lo que sale), fuera de vista hasta que vuela */
-  .xmas-santa {
-    position: absolute;
-    top: clamp(12px, 9%, 90px);
-    left: 0;
-    z-index: 1;
-    width: clamp(180px, 32vw, 460px);
-    transform: translateX(-110%);
-    filter: drop-shadow(0 4px 10px rgb(12 20 28 / 0.35));
-  }
-  /* Estela de estrellitas detrás del trineo */
-  .xmas-santa::before {
-    content: "";
-    position: absolute;
-    top: 58%;
-    right: 100%;
-    width: 45%;
-    height: 10px;
-    background: radial-gradient(circle, var(--sol) 0 1.6px, transparent 2.2px) 0 50% / 14px 10px repeat-x;
-    mask-image: linear-gradient(90deg, transparent, #000);
-    opacity: 0;
-  }
-  .xmas-santa--vuela { animation: xmas-vuelo 7s cubic-bezier(0.45, 0.05, 0.55, 0.95) both; }
-  .xmas-santa--vuela::before { animation: xmas-twinkle 0.8s ease-in-out infinite; opacity: 0.9; }
-  .xmas-santa--vuela .xmas-patas { transform-box: fill-box; transform-origin: 50% 0; animation: xmas-galope 0.45s ease-in-out infinite alternate; }
-  .xmas-santa--vuela .xmas-renos { animation: xmas-mece 0.9s ease-in-out infinite alternate; }
-  .xmas-santa--vuela .xmas-trineo { animation: xmas-mece 1.2s ease-in-out infinite alternate-reverse; }
-
-  /* Luces: un cable curvo con bombillos de colores que parpadean, arriba de la foto */
+  /* 2. Luces: un cable fino con bombillos que respiran, arriba de la foto */
   .xmas-luces {
     position: absolute;
     inset: 0 0 auto;
     z-index: 1;
     display: flex;
     justify-content: space-around;
-    height: 34px;
-    padding-inline: 2%;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='30' preserveAspectRatio='none'%3E%3Cpath d='M0 2 Q40 26 80 2' fill='none' stroke='%232b3a2f' stroke-width='1.6'/%3E%3C/svg%3E") 0 0 / calc(100% / 9) 30px repeat-x;
+    height: 30px;
+    padding-inline: 1.5%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='26' preserveAspectRatio='none'%3E%3Cpath d='M0 2 Q40 22 80 2' fill='none' stroke='%23233229' stroke-opacity='.8' stroke-width='1.2'/%3E%3C/svg%3E") 0 0 / calc(100% / 10) 26px repeat-x;
   }
   .xmas-luces i {
     position: relative;
-    top: calc(14px + 8px * sin(var(--i) * 1.75rad));
-    width: 9px;
-    height: 14px;
+    top: calc(11px + 6px * sin(var(--i) * 1.75rad));
+    width: 7px;
+    height: 11px;
     border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
     background: var(--color);
-    box-shadow: 0 0 12px 3px color-mix(in srgb, var(--color) 65%, transparent);
-    animation: xmas-twinkle 1.8s ease-in-out infinite;
-    animation-delay: calc(var(--i) * -0.29s);
+    box-shadow: 0 2px 10px 1px color-mix(in srgb, var(--color) 55%, transparent);
+    animation: xmas-respira 3.2s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -0.41s);
   }
-  @media (max-width: 759px) { .xmas-luces i:nth-child(odd) { display: none; } }
 
-  /* Gorrito y estrellas en las etiquetas «■ Nombre» */
-  .xmas-gorro, .xmas-estrella { display: inline-block; flex: none; }
-  .xmas-gorro { width: 1.5em; margin-left: 2px; transform-origin: 20% 90%; animation: xmas-sway 3.5s ease-in-out infinite; }
-  .xmas-estrella { width: 0.9em; animation: xmas-brilla 2.4s ease-in-out infinite; }
-  .xmas-estrella + .xmas-estrella { width: 0.6em; animation-delay: -1.2s; }
-
-  /* Esferas colgando, arriba a la derecha de la sección */
-  .xmas-esferas {
+  /* 4a. Papá Noel con sus renos: cruza la parte alta de la foto del inicio una vez (solo escritorio) */
+  .xmas-santa {
     position: absolute;
-    top: 0;
-    right: var(--margen);
-    z-index: 0;
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
+    top: 4%;
+    left: 0;
+    z-index: 1;
+    width: clamp(220px, 24vw, 340px);
+    transform: translateX(-110%);
+    filter: drop-shadow(0 6px 12px rgb(12 20 28 / 0.35));
   }
-  .xmas-esferas .xmas-ornament { width: clamp(26px, 3vw, 40px); }
-  .xmas-esferas .xmas-ornament:nth-child(2) { width: clamp(20px, 2.4vw, 32px); margin-top: -14px; animation-delay: -2s; animation-duration: 7s; }
-  .xmas-esferas .xmas-ornament:nth-child(3) { width: clamp(30px, 3.4vw, 46px); margin-top: -26px; animation-delay: -4s; animation-duration: 5.5s; }
+  .xmas-santa--vuela { animation: xmas-vuelo 8s cubic-bezier(0.37, 0, 0.63, 1) both; }
+  .xmas-santa--vuela .xmas-patas { transform-box: fill-box; transform-origin: 50% 0; animation: xmas-galope 0.45s ease-in-out infinite alternate; }
+  .xmas-santa--vuela .xmas-renos { animation: xmas-mece 0.9s ease-in-out infinite alternate; }
+  .xmas-santa--vuela .xmas-trineo { animation: xmas-mece 1.2s ease-in-out infinite alternate-reverse; }
 
-  /* Lazo de regalo en las cifras */
-  html[data-season="navidad"] #impacto .metric-card { position: relative; }
-  .xmas-lazo { position: absolute; top: -10px; right: 8px; width: 28px; transform: rotate(12deg); }
-
-  /* Campaña: reno que asoma desde abajo a la izquierda, regalos que se abren abajo a la derecha, campana */
-  .xmas-campaign { overflow: hidden; }
-  /* El segundo Papá Noel cruza la campaña detrás del texto (la sección aísla el apilado: sigue sobre su fondo) */
-  .xmas-campaign .xmas-santa { z-index: -1; }
-  .xmas-reno-asoma {
-    position: absolute;
-    bottom: 0;
-    left: var(--margen);
-    width: clamp(70px, 9vw, 120px);
-    transform: translateY(105%);
-    transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1) 200ms;
-  }
-  .xmas-reno-asoma.xmas-visto { transform: translateY(18%); animation: xmas-asoma 4s ease-in-out 1.2s infinite; }
-  .xmas-regalos { position: absolute; right: var(--margen); bottom: 12px; display: flex; gap: 6px; align-items: flex-end; }
-  .xmas-regalo-abre { width: clamp(34px, 4vw, 52px); }
-  .xmas-regalo-abre:nth-child(2) { width: clamp(44px, 5vw, 66px); }
+  /* 4b. Campaña: tres regalos al pie de las esferas, que se abren por turnos */
+  .xmas-regalos { display: flex; gap: 6px; align-items: flex-end; justify-content: center; margin-top: 4px; }
+  .xmas-regalo-abre { width: clamp(30px, 3.4vw, 46px); }
+  .xmas-regalo-abre:nth-child(2) { width: clamp(38px, 4.4vw, 58px); }
   .xmas-regalo-abre .xmas-tapa { transform-box: fill-box; transform-origin: 0 100%; }
-  .xmas-regalos.xmas-visto .xmas-tapa { animation: xmas-abre 3.6s ease-in-out infinite; }
-  .xmas-regalos.xmas-visto .xmas-regalo-abre:nth-child(2) .xmas-tapa { animation-delay: -1.2s; }
-  .xmas-regalos.xmas-visto .xmas-regalo-abre:nth-child(3) .xmas-tapa { animation-delay: -2.4s; }
-  .xmas-campana { display: block; width: 34px; transform-origin: 50% 10%; animation: xmas-campanea 2.2s ease-in-out infinite; }
-  .xmas-campana .xmas-badajo { transform-box: view-box; transform-origin: 16px 8px; animation: xmas-campanea 2.2s ease-in-out -0.2s infinite; }
-  /* La campana solo cuando hay cuenta regresiva */
-  .xmas-campana:has(+ .xmas-countdown:empty) { display: none; }
+  .xmas-regalos.xmas-visto .xmas-tapa { animation: xmas-abre 4.2s ease-in-out infinite; }
+  .xmas-regalos.xmas-visto .xmas-regalo-abre:nth-child(2) .xmas-tapa { animation-delay: -1.4s; }
+  .xmas-regalos.xmas-visto .xmas-regalo-abre:nth-child(3) .xmas-tapa { animation-delay: -2.8s; }
 
-  /* Regalito en los botones Donar */
-  /* Fondo blanco: el regalo rojo no se ve sobre el botón rosa */
-  .xmas-regalo-boton { display: inline-block; width: 1.5em; margin-left: 0.45em; padding: 0.15em; border-radius: 50%; background: #fff; vertical-align: -0.35em; transform-origin: 50% 90%; }
-  a:hover > .xmas-regalo-boton, a:focus-visible > .xmas-regalo-boton { animation: xmas-agita 0.6s ease-in-out 2; }
-
-  /* ===== Un adorno por sección (decorarSecciones en navidad-adornos.js). Detrás del texto (z-index -1: cada
-     .pantalla aísla su apilado) y en los márgenes, lejos de botones y formularios. ===== */
-
-  /* Escenas junto al título: arriba a la derecha de la sección, en el espacio libre que deja el encabezado
-     (50rem). Con menos de 1200px ese espacio no existe y la escena baja de tamaño y sube al margen de arriba. */
-  :is(.xmas-velas, .xmas-campanas, .xmas-regalos, .xmas-muneco) {
-    position: absolute;
-    top: clamp(14px, 3vw, 34px);
-    right: var(--margen);
-    z-index: -1;
-    display: flex;
-    align-items: flex-end;
-    height: clamp(72px, 9vw, 96px);
-  }
-  :is(.xmas-velas, .xmas-campanas, .xmas-regalos, .xmas-muneco) svg { width: auto; height: 100%; }
-  @media (min-width: 1200px) {
-    :is(.xmas-velas, .xmas-campanas, .xmas-regalos, .xmas-muneco) { top: 120px; height: 190px; }
-  }
-
-  /* Fundación: arbolito con dos regalos al pie, a la derecha del botón «Conocer programas» */
-  html[data-season="navidad"] #fundacion .about-content { position: relative; }
-  .xmas-arbolito { position: absolute; right: 0; bottom: 0; z-index: -1; display: flex; align-items: flex-end; height: clamp(84px, 10vw, 150px); }
-  .xmas-arbolito > span { height: 100%; }
-  .xmas-arbolito svg { width: auto; height: 100%; }
-  .xmas-arbolito .xmas-regalito { height: 30%; margin-left: -6%; }
-  .xmas-arbolito .xmas-regalito + .xmas-regalito { height: 22%; }
-  .xmas-pino .xmas-luz { animation: xmas-twinkle 1.6s ease-in-out infinite; }
-  .xmas-pino .xmas-luz:nth-of-type(2) { animation-delay: -0.55s; }
-  .xmas-pino .xmas-luz:nth-of-type(3) { animation-delay: -1.1s; }
-  .xmas-pino .xmas-punta { transform-box: fill-box; transform-origin: center; animation: xmas-brilla 2.4s ease-in-out infinite; }
-
-  /* Historia: ramitas de acebo en las dos esquinas de arriba de la tarjeta */
-  html[data-season="navidad"] .historia-tarjeta { position: relative; }
-  .xmas-acebo { position: absolute; top: 6px; left: 6px; z-index: 1; width: clamp(48px, 5vw, 76px); transform: rotate(-14deg); }
-  .xmas-acebo--abajo { left: auto; right: 6px; transform: scaleX(-1) rotate(-14deg); }
-
-  /* Testimonios: velitas encendidas de alturas distintas (Día de las Velitas), con un halo cálido detrás */
-  .xmas-velas { gap: clamp(6px, 1vw, 16px); }
-  .xmas-vela { height: 100%; color: var(--xmas-red); }
-  .xmas-vela:nth-child(3n + 2) { height: 78%; color: var(--xmas-gold); }
-  .xmas-vela:nth-child(3n + 3) { height: 88%; color: var(--xmas-green); }
-  .xmas-vela .xmas-llama { transform-box: fill-box; transform-origin: 50% 100%; animation: xmas-llama 1.3s ease-in-out infinite alternate; }
-  .xmas-vela:nth-child(2n) .xmas-llama { animation-duration: 1.1s; animation-delay: -0.4s; }
-  .xmas-vela:nth-child(3n) .xmas-llama { animation-duration: 1.5s; animation-delay: -0.8s; }
-  @media (min-width: 760px) {
-    .xmas-velas { background: radial-gradient(closest-side, rgb(246 194 28 / 0.22), transparent) 50% 20% / 100% 70% no-repeat; }
-    .xmas-vela .xmas-llama { filter: drop-shadow(0 0 5px rgb(246 194 28 / 0.9)); }
-  }
-
-  /* Actividades: copos de cristal que cuelgan del borde de arriba y giran despacio */
-  .xmas-copos { position: absolute; top: 0; right: var(--margen); z-index: -1; display: flex; gap: clamp(8px, 1.6vw, 22px); align-items: flex-start; }
-  .xmas-copo { width: clamp(30px, 3.6vw, 56px); transform-origin: 50% 0; animation: xmas-sway 6.5s ease-in-out infinite; }
-  .xmas-copo:nth-child(2n) { width: clamp(24px, 2.8vw, 42px); animation-delay: -2.2s; }
-  .xmas-copo:nth-child(3n) { margin-top: -14px; animation-delay: -4.1s; }
-  @media (min-width: 1200px) { .xmas-copo:nth-child(odd) { width: 72px; } .xmas-copo:nth-child(4n + 1) { margin-top: 40px; } }
-  .xmas-copo .xmas-cristal { transform-box: fill-box; transform-origin: center; animation: xmas-gira 16s linear infinite; }
-
-  /* Sede Espinal: la estrella de Belén en el lado derecho, sobre la parte oscura (no sobre las caras de la foto) */
-  .xmas-belen { position: absolute; top: 52%; right: var(--margen); z-index: 1; width: clamp(44px, 5vw, 80px); }
-  .xmas-belen .xmas-destello { transform-box: fill-box; transform-origin: center; animation: xmas-destello 3s ease-in-out infinite; }
-  @media (min-width: 760px) { .xmas-belen svg { filter: drop-shadow(0 0 12px rgb(246 194 28 / 0.6)); } }
-  @media (max-width: 899px) { .xmas-belen { display: none; } }
-
-  /* Momentos: guirnalda de pino con esferas a lo ancho de arriba y dos campanas que repican junto al título */
-  .xmas-feston {
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: -1;
-    height: 34px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='34'%3E%3Cpath d='M0 3 Q60 30 120 3' fill='none' stroke='%232f7a52' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M0 3 Q60 30 120 3' fill='none' stroke='%23256544' stroke-width='3' stroke-dasharray='2 5'/%3E%3Ccircle cx='60' cy='22' r='5' fill='%23b3203b'/%3E%3Ccircle cx='28' cy='16' r='3.6' fill='%23d4a64a'/%3E%3Ccircle cx='92' cy='16' r='3.6' fill='%23d4a64a'/%3E%3C/svg%3E") 0 0 / 120px 34px repeat-x;
-  }
-  .xmas-campanas { top: clamp(40px, 5vw, 50px); height: clamp(60px, 7vw, 80px); }
-  @media (min-width: 1200px) { .xmas-campanas { top: 120px; height: 150px; } }
-  .xmas-campanita { height: 100%; transform-origin: 50% 0; animation: xmas-campanea 1.6s ease-in-out infinite; }
-  .xmas-campanita + .xmas-campanita { height: 82%; margin-left: -8%; animation-delay: -0.8s; }
-
-  /* Equipo: tres regalos junto al título y un gorrito de Papá Noel en la esquina de cada foto (no sobre la cara) */
-  .xmas-regalos { gap: 4px; }
-  .xmas-regalito { height: 100%; }
-  .xmas-regalos .xmas-regalito:nth-child(2) { height: 72%; }
-  .xmas-regalos .xmas-regalito:nth-child(3) { height: 56%; }
-  .xmas-gorro-foto { position: absolute; top: 10px; left: 10px; z-index: 2; width: clamp(40px, 4vw, 58px); transform: rotate(-16deg); transform-origin: 20% 90%; animation: xmas-sway 4s ease-in-out infinite; }
-
-  /* Contacto: muñeco de nieve que saluda junto al título (el formulario queda mucho más abajo) */
-  .xmas-muneco .xmas-saludo { transform-box: view-box; transform-origin: 72px 70px; animation: xmas-saludo 1.4s ease-in-out infinite alternate; }
-
-  /* Pie: pinos nevados sobre el borde de arriba, a la izquierda (el muñeco de Contacto queda a la derecha) */
+  /* 5. Pie: pinos nevados sobre el borde de arriba, a la izquierda */
   html[data-season="navidad"] .site-footer { position: relative; }
-  .xmas-pinos { position: absolute; bottom: calc(100% - 2px); left: var(--margen); width: clamp(130px, 16vw, 220px); }
+  .xmas-pinos { position: absolute; bottom: calc(100% - 2px); left: var(--margen); width: clamp(120px, 14vw, 200px); }
 
   /* Sección fuera de pantalla (temporada.js): sus adornos y su nieve no gastan procesador */
-  [data-xmas-fuera] :is(.xmas-adorno, .xmas-adorno *, .xmas-flake) { animation-play-state: paused !important; }
+  [data-xmas-fuera] :is(.xmas-adorno, .xmas-adorno *, .xmas-flake, .xmas-ornament) { animation-play-state: paused !important; }
 
   /* Botón «Animaciones» apagado (o ahorro de datos): todo queda donde está */
-  html[data-xmas-quieto] :is(.xmas-adorno, .xmas-adorno *, .xmas-garland span),
-  html[data-xmas-quieto] :is(.xmas-adorno, .xmas-adorno *, .xmas-garland span)::before,
-  html[data-xmas-quieto] :is(.xmas-adorno, .xmas-adorno *, .xmas-garland span)::after { animation-play-state: paused !important; }
+  html[data-xmas-quieto] :is(.xmas-adorno, .xmas-adorno *, .xmas-ornament),
+  html[data-xmas-quieto] :is(.eyebrow, .program-detail-kicker)::before { animation-play-state: paused !important; }
 
-  /* En celular, sin desenfoques (sombras y brillos cuestan en equipos modestos) */
+  /* En celular, sin desenfoques ni parpadeo (sombras y brillos cuestan en equipos modestos) */
   @media (max-width: 759px) {
-    .xmas-santa { filter: none; }
-    .xmas-luces i, .xmas-garland span::after { box-shadow: none; }
+    .xmas-luces { height: 24px; }
+    .xmas-luces i { top: calc(8px + 4px * sin(var(--i) * 1.75rad)); width: 6px; height: 9px; box-shadow: none; animation: none; }
   }
 
-  @keyframes xmas-asoma {
-    0%, 100% { transform: translateY(18%) rotate(0deg); }
-    50% { transform: translateY(12%) rotate(-5deg); }
-  }
   @keyframes xmas-abre {
-    0%, 55%, 100% { transform: translateY(0) rotate(0deg); }
-    70%, 85% { transform: translateY(-9px) rotate(-18deg); }
+    0%, 60%, 100% { transform: translateY(0) rotate(0deg); }
+    72%, 86% { transform: translateY(-7px) rotate(-16deg); }
   }
-  @keyframes xmas-campanea {
-    0%, 100% { transform: rotate(-12deg); }
-    50% { transform: rotate(12deg); }
-  }
-  @keyframes xmas-agita {
-    0%, 100% { transform: rotate(0deg) scale(1); }
-    25% { transform: rotate(-16deg) scale(1.15); }
-    75% { transform: rotate(16deg) scale(1.15); }
-  }
-
-  @keyframes xmas-llama {
-    from { transform: scale(1, 1) rotate(-3deg); opacity: 1; }
-    to { transform: scale(0.88, 1.12) rotate(3deg); opacity: 0.85; }
-  }
-  @keyframes xmas-gira {
-    to { transform: rotate(360deg); }
-  }
-  @keyframes xmas-destello {
-    0%, 100% { transform: scale(1); opacity: 0.6; }
-    50% { transform: scale(1.8); opacity: 1; }
-  }
-  @keyframes xmas-saludo {
-    from { transform: rotate(-12deg); }
-    to { transform: rotate(14deg); }
-  }
-
   @keyframes xmas-brilla {
-    0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
-    50% { opacity: 0.45; transform: scale(0.75) rotate(20deg); }
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(0.82); }
   }
-
+  @keyframes xmas-respira {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
   @keyframes xmas-vuelo {
-    0% { transform: translate(-110%, 40%) rotate(5deg); }
-    50% { transform: translate(calc(50vw - 50%), -8%) rotate(-3deg); }
-    100% { transform: translate(110vw, 12%) rotate(-7deg); }
+    0% { transform: translate(-110%, 30%) rotate(4deg); }
+    50% { transform: translate(calc(50vw - 50%), -6%) rotate(-2deg); }
+    100% { transform: translate(110vw, 8%) rotate(-5deg); }
   }
   @keyframes xmas-galope {
     from { transform: rotate(-10deg); }
@@ -369,7 +194,6 @@
     from { transform: translateY(-2px); }
     to { transform: translateY(2px); }
   }
-
   @keyframes xmas-fall {
     from { transform: translate3d(0, -5vh, 0) rotate(0deg); }
     to { transform: translate3d(var(--drift), calc(100svh + 48px), 0) rotate(200deg); }
@@ -378,20 +202,14 @@
     0%, 100% { transform: rotate(-3deg); }
     50% { transform: rotate(3deg); }
   }
-  @keyframes xmas-twinkle {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.55; }
-  }
 
   @media (prefers-reduced-motion: reduce) {
-    .xmas-snow, .xmas-garland span::after, .xmas-ornament { animation: none; }
     .xmas-snow { display: none; }
-    /* Sin movimiento: Papá Noel se queda quieto en la esquina de la foto */
-    .xmas-santa { left: auto; right: 4%; width: clamp(140px, 24vw, 300px); transform: none; }
-    .xmas-adorno, .xmas-adorno *, .xmas-adorno::before, .xmas-adorno::after { animation: none !important; }
-    .xmas-reno-asoma { transform: translateY(18%); transition: none; }
+    .xmas-ornament,
+    .xmas-adorno, .xmas-adorno *,
+    :is(.eyebrow, .program-detail-kicker)::before { animation: none !important; }
   }
   @media print {
-    .xmas-snow, .xmas-garland, .xmas-snow-toggle { display: none; }
+    .xmas-snow, .xmas-luces, .xmas-snow-toggle { display: none; }
   }
 }

@@ -1,4 +1,4 @@
-// Decoración de la temporada (guirnalda, nieve, botón para pausarla y cuenta regresiva). La temporada la decide
+// Decoración de la temporada (nieve, botón para pausarla y cuenta regresiva). La temporada la decide
 // seasonal.js en el <head> (atributo data-season); este módulo llega diferido con main.js e interna.js.
 import { initAdornosNavidad } from "./navidad-adornos.js";
 
@@ -36,26 +36,6 @@ export function initTemporada() {
     document.querySelectorAll(`[data-season-only="${season}"]`).forEach((element) => {
       element.hidden = false;
     });
-  };
-
-  // Guirnalda de luces bajo la barra superior. Decorativa: aria-hidden.
-  const buildGarland = () => {
-    const header = document.querySelector(".site-header");
-    if (!header || header.querySelector(".xmas-garland")) return;
-
-    const garland = document.createElement("div");
-    garland.className = "xmas-garland";
-    garland.setAttribute("aria-hidden", "true");
-
-    const bulbs = Math.min(70, Math.ceil(window.screen.width / 46) + 1);
-    const fragment = document.createDocumentFragment();
-    for (let index = 0; index < bulbs; index += 1) {
-      const bulb = document.createElement("span");
-      bulb.style.setProperty("--i", String(index));
-      fragment.appendChild(bulb);
-    }
-    garland.appendChild(fragment);
-    header.appendChild(garland);
   };
 
   // Nieve y destellos: solo transform/opacity (GPU), sin eventos de scroll. Solo cae en el inicio, en la
@@ -101,7 +81,7 @@ export function initTemporada() {
     snowLayers = [];
   };
 
-  // Detiene o reanuda los adornos animados (Papá Noel, luces, esferas…); el CSS los pausa con este atributo.
+  // Detiene o reanuda los adornos animados (Papá Noel, luces, regalos…); el CSS los pausa con este atributo.
   const setAdornosQuietos = (quietos) => {
     if (quietos) document.documentElement.dataset.xmasQuieto = "";
     else delete document.documentElement.dataset.xmasQuieto;
@@ -196,7 +176,6 @@ export function initTemporada() {
     // Los adornos se crean cuando la página ya cargó y el navegador está libre: en celulares modestos crearlos
     // durante la carga la dejaba trabada 3-4 s (Lighthouse, TBT).
     const decorar = () => {
-      buildGarland();
       if (season === "navidad") initAdornosNavidad({ reduceMotion, isSmall });
       if (canPause && readSnowPreference() && !snowLayers.length) buildSnow();
       pausarFueraDePantalla();
