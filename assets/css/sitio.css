@@ -794,7 +794,8 @@
   .story-book-btn:hover:not(:disabled) { border-color: var(--texto); background: color-mix(in srgb, var(--texto) 6%, transparent); }
   .story-book-btn:disabled, .story-book-btn[aria-disabled="true"], .team-slider-btn[aria-disabled="true"] { opacity: 0.35; cursor: default; }
   /* Botones Anterior y Siguiente de los carruseles (los crea carruseles.js) */
-  .carrusel-controles { display: flex; gap: var(--e-2); margin-top: var(--e-3); padding-inline: var(--margen); }
+  /* Sin margen propio: el carrusel ya vive dentro del margen de la sección (con él, las flechas quedaban corridas) */
+  .carrusel-controles { display: flex; gap: var(--e-2); margin-top: var(--e-3); }
 
   /* Sede Espinal: foto a sangre con la palabra gigante */
   .sede-espinal-section { justify-items: center; align-content: space-between; gap: var(--e-7); padding-top: clamp(36px, 6vh, 72px); text-align: center; }
@@ -912,10 +913,10 @@
   .reports-summary h3 { font-size: var(--t-h3); }
   .reports-summary p { color: var(--texto-2); }
   .reports-list { border-top: 1px solid var(--linea); }
-  .report-row { display: grid; grid-template-columns: auto 1fr; gap: var(--e-2) var(--e-6); align-items: center; padding: 24px 0; border-bottom: 1px solid var(--linea); }
-  @media (min-width: 900px) { .report-row { grid-template-columns: 11rem 1fr auto; } }
-  .report-year { grid-row: span 2; font-family: var(--f-display); font-size: var(--t-h2); font-weight: 700; line-height: 0.9; color: var(--cifra); }
-  @media (min-width: 900px) { .report-year { grid-row: auto; } }
+  .report-row { display: grid; grid-template-columns: 1fr; gap: var(--e-3) var(--e-6); align-items: center; padding: 24px 0; border-bottom: 1px solid var(--linea); }
+  /* 13rem: el año en Unbounded a tamaño h2 mide ~200px y con 11rem se salía de su columna */
+  @media (min-width: 900px) { .report-row { grid-template-columns: 13rem 1fr 22rem; } }
+  .report-year { font-family: var(--f-display); font-size: var(--t-h2); font-weight: 700; line-height: 0.9; color: var(--cifra); }
   /* Documentos sin año (Formulario 5245): etiqueta pequeña, no un número que parezca un año */
   .report-year--document { align-self: start; padding-top: 6px; font-family: var(--f-mono); font-size: var(--t-etiqueta); font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--texto-3); }
   .report-content { display: grid; gap: var(--e-1); }
@@ -923,9 +924,8 @@
   .report-content p { color: var(--texto-2); font-size: var(--t-cuerpo); }
   .report-status { font-family: var(--f-mono); font-size: var(--t-nota); letter-spacing: 0.1em; text-transform: uppercase; color: var(--texto-3); }
   .report-row--latest .report-status { color: var(--rosa-claro); }
-  .report-actions { display: flex; flex-wrap: wrap; gap: var(--e-2); grid-column: 2; }
-  @media (min-width: 900px) { .report-actions { grid-column: auto; } }
-  .report-link { display: inline-flex; align-items: center; gap: var(--e-2); min-height: 44px; padding: 0 16px; border: 1px solid var(--linea-fuerte); border-radius: var(--radio-s); font-family: var(--f-mono); font-size: var(--t-nota); letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; }
+  .report-actions { display: flex; flex-wrap: wrap; gap: var(--e-2); }
+  .report-link { display: inline-flex; align-items: center; gap: var(--e-2); min-height: 44px; padding: 0 16px; border: 1px solid var(--linea-fuerte); border-radius: var(--radio-s); font-family: var(--f-mono); font-size: var(--t-nota); letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
   .report-link:hover { border-color: var(--texto); }
   .report-link--secondary { border-color: transparent; text-decoration: underline; }
 
@@ -987,7 +987,8 @@
   .como-participar h3 { font-size: var(--t-h3); }
   .como-participar ol { display: grid; gap: var(--e-6); width: 100%; counter-reset: paso; }
   @media (min-width: 900px) { .como-participar ol { grid-template-columns: repeat(3, 1fr); } }
-  .como-participar li { display: grid; gap: var(--e-2); counter-increment: paso; }
+  /* align-content: start: sin esto los pasos con menos texto estiran sus filas y su título queda más abajo que el del paso 1 */
+  .como-participar li { display: grid; align-content: start; gap: var(--e-2); counter-increment: paso; }
   .como-participar li::before { content: counter(paso); display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--rosa-boton); color: #fff; font-weight: 700; }
   .como-participar strong { font-size: var(--t-destacado); font-weight: 600; }
   .como-participar span { color: var(--texto-2); }
@@ -1021,7 +1022,7 @@
   .footer-contacto { display: grid; gap: 2px; }
   .footer-contacto a { display: inline-flex; align-items: center; min-height: 32px; font-size: var(--t-etiqueta); overflow-wrap: anywhere; }
   .footer-links { flex-direction: column; align-items: flex-start; }
-  .footer-copy { font-family: var(--f-mono); font-size: var(--t-nota); letter-spacing: 0.06em; text-transform: uppercase; color: var(--texto-3); }
+  .footer-copy { font-family: var(--f-mono); font-size: var(--t-nota); letter-spacing: 0.02em; line-height: 1.6; color: var(--texto-3); }
   .footer-links { display: flex; flex-wrap: wrap; gap: var(--e-1) var(--e-4); }
   .footer-links a { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--f-mono); font-size: var(--t-nota); letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; }
   .footer-links a:hover { text-decoration: underline; }
@@ -1099,7 +1100,8 @@
   }
   .pagina-portada > .pantalla-fondo::after { background: linear-gradient(180deg, rgb(12 20 28 / 0.25) 0%, rgb(12 20 28 / 0) 30%); }
   @media (min-width: 900px) { .pagina-portada > .pantalla-fondo::after { background: linear-gradient(90deg, rgb(12 20 28 / 0.9) 0%, rgb(12 20 28 / 0.6) 42%, rgb(12 20 28 / 0) 70%), linear-gradient(180deg, rgb(12 20 28 / 0.2) 0%, rgb(12 20 28 / 0) 30%, rgb(12 20 28 / 0.85) 100%); } }
-  .pagina-portada .program-detail-card, .pagina-portada .sede-detail-copy, .program-detail-hero.pagina-portada > .container { min-height: calc(100svh - var(--pie-libre) - 40px); justify-content: flex-end; }
+  /* Solo escritorio: en celular la foto va arriba y el texto sigue sin hueco (antes esta regla anulaba la de celular) */
+  @media (min-width: 900px) { .pagina-portada .program-detail-card, .pagina-portada .sede-detail-copy, .program-detail-hero.pagina-portada > .container { min-height: calc(100svh - var(--pie-libre) - 40px); justify-content: flex-end; } }
   .pagina-portada .sede-detail-photo { display: none; }
   @media (min-width: 900px) {
     .pagina-portada > .pantalla-fondo img { position: absolute; inset: 0; }
