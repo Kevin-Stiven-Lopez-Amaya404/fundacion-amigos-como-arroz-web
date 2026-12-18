@@ -12,6 +12,7 @@ import { initCopiar } from "./modules/copiar.js";
 import { initTemporada } from "./modules/temporada.js";
 import { initTeamSlider } from "./modules/team-slider.js";
 import { initCarruseles } from "./modules/carruseles.js";
+import { initLazyVideos } from "./modules/lazy-videos.js";
 
 initMenu();
 initCompartir();
@@ -22,4 +23,5 @@ initCopiar();
 initTemporada();
 initTeamSlider();
 initCarruseles();
+initLazyVideos();
 document.documentElement.dataset.listo = ""; // la interacción ya arrancó (para las pruebas)
