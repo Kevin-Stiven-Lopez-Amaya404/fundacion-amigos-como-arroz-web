@@ -147,7 +147,7 @@
       "alt": "Moira Quintero, directora de la Fundación Amigos Como Arroz"
     },
     {
-      "nombre": "",
+      "nombre": "Laura Daniela Tovar",
       "cargo": "Coordinación de programas",
       "descripcion": "Coordina las actividades educativas, la planeación y el seguimiento de cada programa.",
       "etiquetas": [
@@ -157,11 +157,10 @@
       "foto": {
         "src": "assets/img/opt/img-team-laura-373.webp",
         "srcset": "",
-        "ancho": 720,
-        "alto": 900
+        "ancho": 373,
+        "alto": 440
       },
-      "alt": "Persona responsable de la coordinación de programas de la fundación",
-      "pendiente": "Falta el nombre de quien coordina los programas."
+      "alt": "Laura Daniela Tovar, coordinadora de programas de la Fundación Amigos Como Arroz"
     },
     {
       "nombre": "Andrés Cabrera",
