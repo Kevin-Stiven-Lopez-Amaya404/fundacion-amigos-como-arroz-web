@@ -186,6 +186,23 @@ test("Quiénes somos: la historia completa y el equipo", async ({ page }) => {
   await expect(page.locator(".nav-link.active")).toHaveText("Quiénes somos");
 });
 
+test("entrada: el video del homenaje arranca y «Entrar a la página» lleva al inicio", async ({ browser }, info) => {
+  test.skip(info.project.use.viewport.width < 900, "la entrada solo sale en computador");
+  // Contexto propio: sin la marca de entrada «vista» que ponen las demás pruebas.
+  const contexto = await browser.newContext({ baseURL: info.project.use.baseURL, viewport: info.project.use.viewport, reducedMotion: "no-preference" });
+  const page = await contexto.newPage();
+  await ir(page, "index.html?temporada=off");
+  const entrada = page.locator("#entrada");
+  await expect(entrada).toHaveAttribute("role", "dialog");
+  await expect(entrada.locator("video")).toHaveAttribute("src", /evento-homenaje-roa\.mp4$/);
+  await expect(page.getByRole("button", { name: "Entrar a la página" })).toBeFocused();
+  await page.getByRole("button", { name: "Activar sonido" }).click();
+  await expect(page.getByRole("button", { name: "Silenciar" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Entrar a la página" }).click();
+  await expect(entrada).toHaveCount(0);
+  await contexto.close();
+});
+
 test("videos: se cargan al pulsar el póster", async ({ page }) => {
   await ir(page, "index.html?temporada=off");
   const boton = page.locator(".local-video-loader").first();

@@ -643,17 +643,18 @@
 
 /* ---------- Secciones ---------- */
 @layer sections {
-  /* Entrada: «AMIGOS (Entrar) COMO ARROZ» sobre un brillo que gira */
+  /* Entrada: el video del homenaje en el centro, con el nombre arriba y «Entrar a la página» debajo */
   .entrada { display: none; }
   .con-entrada .entrada {
     position: fixed;
     inset: 0;
     z-index: 5000;
     display: grid;
-    grid-template: "logo logo logo" 1fr "izq boton der" auto "lema lema lema" 1fr / 1fr auto 1fr;
+    grid-template: "logo" auto "titulo" auto "video" minmax(0, 1fr) "acciones" auto "lema" auto / 1fr;
+    justify-items: center;
     align-items: center;
-    gap: clamp(16px, 3vw, 44px);
-    padding: 28px var(--margen);
+    gap: clamp(10px, 2vh, 22px);
+    padding: clamp(18px, 3vh, 32px) var(--margen);
     overflow: hidden;
     background: var(--vacio);
     transition: opacity 700ms var(--ease-out), visibility 0s linear 700ms;
@@ -670,40 +671,14 @@
       radial-gradient(ellipse 60% 45% at 38% 42%, rgb(246 194 28 / 0.14) 0, transparent 70%),
       radial-gradient(ellipse 60% 45% at 64% 60%, rgb(224 36 94 / 0.2) 0, transparent 70%);
   }
-  .entrada-logo { grid-area: logo; justify-self: center; align-self: start; width: 52px; height: 52px; border-radius: 12px; background: #fff; }
-  .entrada-titulo { display: contents; }
-  .entrada-titulo span { font-family: var(--f-display); font-size: var(--t-display-2); font-weight: 700; line-height: 1; text-transform: uppercase; white-space: nowrap; }
-  .entrada-titulo span:first-child { grid-area: izq; justify-self: end; }
-  .entrada-titulo span:last-child { grid-area: der; justify-self: start; }
-  .entrada-boton {
-    grid-area: boton;
-    position: relative;
-    display: grid;
-    place-items: center;
-    width: clamp(104px, 11vw, 140px);
-    aspect-ratio: 1;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    background: radial-gradient(circle at 50% 35%, #ff4f86, var(--rosa-boton) 60%, #8e1239);
-    box-shadow: 0 0 0 6px color-mix(in srgb, var(--texto) 8%, transparent), 0 0 0 7px color-mix(in srgb, var(--texto) 25%, transparent), 0 18px 50px -10px rgb(224 36 94 / 0.7), inset 0 2px 6px color-mix(in srgb, var(--texto) 35%, transparent);
-    color: #fff;
-    font-family: var(--f-mono);
-    font-size: var(--t-etiqueta);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    transition: transform 160ms var(--ease-out);
-  }
-  .entrada-boton::before { content: ""; position: absolute; inset: -10px; z-index: -1; border-radius: 50%; background: rgb(224 36 94 / 0.35); }
-  .entrada-boton:active { transform: scale(0.95); }
-  .entrada-lema { grid-area: lema; align-self: end; justify-self: center; font-family: var(--f-mono); font-size: var(--t-nota); letter-spacing: 0.1em; text-transform: uppercase; color: var(--texto-2); text-align: center; }
-  @media (max-width: 640px) {
-    .con-entrada .entrada { grid-template: "logo" 1fr "izq" auto "boton" auto "der" auto "lema" 1fr / 1fr; justify-items: center; }
-    .entrada-titulo span:first-child, .entrada-titulo span:last-child { justify-self: center; }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .entrada-boton::before { animation: latido 2.4s var(--ease-out) infinite; }
-  }
+  .entrada-logo { grid-area: logo; width: 52px; height: 52px; border-radius: 12px; background: #fff; }
+  .entrada-titulo { grid-area: titulo; display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.35em; font-family: var(--f-display); font-size: clamp(26px, 3vw, 44px); font-weight: 700; line-height: 1; text-transform: uppercase; }
+  .entrada-video { grid-area: video; display: grid; gap: var(--e-2); justify-items: center; width: min(100%, 1040px, calc((100svh - 330px) * 16 / 9)); }
+  .entrada-video-marco { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radio); background: #0b1218; box-shadow: 0 30px 80px -30px rgb(12 20 28 / 0.55), 0 0 0 1px var(--linea); }
+  .entrada-video video { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .entrada-video figcaption { font-family: var(--f-mono); font-size: var(--t-nota); letter-spacing: 0.1em; text-transform: uppercase; color: var(--texto-2); }
+  .entrada-acciones { grid-area: acciones; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--e-3); }
+  .entrada-lema { grid-area: lema; font-family: var(--f-mono); font-size: var(--t-nota); letter-spacing: 0.1em; text-transform: uppercase; color: var(--texto-2); text-align: center; }
 
   /* Inicio: foto enmarcada dentro de la pantalla */
   .hero { align-content: end; padding: calc(var(--marco) + clamp(80px, 14vh, 150px)) calc(var(--marco) + var(--margen)) calc(var(--marco) + var(--pie-libre)); }
@@ -1273,10 +1248,6 @@
     .ciclo-fijo::after { animation: deriva-sol 26s var(--ease-vaiven) infinite; }
     .ciclo-cursor { animation: parpadeo 0.9s step-end infinite; }
   }
-  @keyframes latido {
-    0% { transform: scale(0.9); opacity: 0.9; }
-    100% { transform: scale(1.5); opacity: 0; }
-  }
 }
 
 /* ---------- Movimiento (solo con JS): mismos tiempos que la referencia; el resto vive en modules/movimiento.js ---------- */
@@ -1299,8 +1270,8 @@
     /* Inicio: el texto espera oculto a que GSAP lo haga entrar (la clase intro la pone el <head>).
        Si el JS no llegara a correr, aparece igual a los 4 s. */
     .intro .hero-content > *, .intro .hero-sello, .intro .siguiente { visibility: hidden; animation: aparecer-seguro 0s 4s forwards; }
-    /* La entrada no bloquea: portada.js la cierra a los 1,2 s (o al primer gesto); si el JS fallara, se va a los 3 s. */
-    .con-entrada .entrada { animation: retirar-entrada 0s 3s forwards; }
+    /* Si el JS fallara, la entrada se retira sola a los 3 s (con el JS, entrada.js marca data-activa y la maneja). */
+    .con-entrada .entrada:not([data-activa]) { animation: retirar-entrada 0s 3s forwards; }
   }
   @keyframes aparecer-seguro { to { visibility: visible; } }
   @keyframes retirar-entrada { to { visibility: hidden; opacity: 0; } }
