@@ -33,7 +33,7 @@ Sitio estático (Eleventy) publicado en Vercel. El contacto real ocurre por What
 ## Brand Commitments
 
 - **Se conserva todo el contenido** (confirmado por el usuario): todos los textos, todas las imágenes, el logo y toda la información de los programas, "esa información es muy valiosa". El rediseño cambia presentación y organización, no lo que se dice.
-- Logo: `assets/img/brand/logo-fundacion.jpg` (sin redibujar).
+- Logo: `assets/img/brand/logo-fundacion.png`, el oficial en alta resolución (9269 × 10342 px, fondo transparente; sin redibujar). `npm run iconos` saca de él los íconos, el favicon y el logo de la barra y el pie.
 - Sin decidir: si los colores del logo (rosa, naranja, amarillo) son obligatorios como paleta, y qué haría sentir equivocado el resultado (no respondido).
 
 ## Evidence on Hand

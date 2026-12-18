@@ -38,7 +38,7 @@ const RECURSOS = [
   "assets/fonts",
   "assets/videos/*.mp4",
   "assets/videos/subtitulos/*.vtt",
-  "informes/*.pdf",
+  "informes/!(*-ALTA-CALIDAD).pdf", // las versiones en alta calidad se quedan en el repositorio
   "robots.txt",
   "site.webmanifest",
   "favicon.ico"

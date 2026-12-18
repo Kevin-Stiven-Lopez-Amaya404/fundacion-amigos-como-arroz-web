@@ -34,10 +34,7 @@ siguen disponibles (ver `GUIA-CONTENIDO.md`).
 | Preguntas frecuentes de las familias | Coordinación de programas | `faq`: `[{ "pregunta", "respuesta", "programa" }]` (`programa` opcional, por ejemplo `"semilla.html"`) | Sección con `<details>` en la portada y en cada programa, JSON-LD `FAQPage` y respuestas del chat. |
 | Convocatorias | Coordinación de programas | `convocatorias`: `[{ "programa", "titulo", "abre", "cierra", "requisitos", "enlace" }]` (fechas `AAAA-MM-DD`) | Aviso en la portada y en el programa mientras esté abierta (se oculta sola al compilar después del cierre). |
 | Detalles del voluntariado | Coordinación | `voluntariado.perfiles`, `voluntariado.compromiso`, `voluntariado.pasos` | Bloques en `voluntariado.html`. |
-| Nombre de quien coordina los programas | Dirección | `equipo[1].nombre` (y borrar `pendiente`) | La tarjeta muestra el nombre como el resto del equipo. |
-| Rol de Caren González | Dirección | `equipo[3].cargo` (hoy dice «Voluntariado»; su texto habla de gestión sostenible y sus etiquetas de redes y apoyo) | La etiqueta de su tarjeta y el chat. |
 | Fecha de corte y fuente de las cifras de impacto | Dirección o coordinación | `impacto.corte`, `impacto.fuente` e `impacto.informe` (ruta al PDF) | Línea «Cifras a …, según …» debajo de las cifras, con enlace al informe; el chat la menciona. |
 | Nombres, programas y citas de los testimonios (con autorización) | Comunicaciones | `testimonios[n].nombre`, `programa`, `cita` | Se muestran debajo de cada video. |
 | Subtítulos y transcripciones de los videos | Comunicaciones | `testimonios[n].subtitulos` (`.vtt` en `assets/videos/subtitulos/`) y `transcripcion` | Subtítulos en el reproductor y enlace «Leer la transcripción». |
-| Logo en alta resolución o en vector (SVG) | Comunicaciones | Reemplazar `assets/img/brand/logo-fundacion.jpg` y correr `npm run iconos` | Íconos nítidos en celulares y al instalar el sitio. Hoy el logo mide 160 × 160 px. |
 | Correo con dominio propio | Quien administre el dominio | `email` (por ejemplo `contacto@fundacionamigoscomoarroz.com`) | Cambia en todo el sitio, el chat y `security.txt`. |

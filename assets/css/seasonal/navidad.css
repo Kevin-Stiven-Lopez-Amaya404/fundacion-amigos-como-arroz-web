@@ -6,12 +6,33 @@
   Para eliminarla del todo: borra este archivo, seasonal.js, sus dos líneas en el <head>
   y los bloques con data-season-only="navidad".
   Va en la capa "sections" de sitio.css: se carga después, así que a igual especificidad gana.
+
+  Sistema (pocos elementos, siempre iguales, en los colores del logo):
+  1. Estrella dorada en lugar del cuadrito de cada etiqueta «■ Nombre».
+  2. Tira de luces arriba de las fotos de portada.
+  3. Nieve suave en las fotos de portada y en la campaña.
+  4. Un momento propio: regalos que se abren en la campaña.
+  5. Pinos nevados sobre el pie.
 */
 @layer sections {
   html[data-season="navidad"] {
-    --xmas-red: #b3203b;
-    --xmas-gold: #d4a64a;
+    --xmas-red: var(--rosa-boton);
+    --xmas-gold: #e9b01a;
     --xmas-green: #2f7a52;
+  }
+
+  /* 1. Estrella de cuatro puntas en vez del cuadrito, en todas las etiquetas (también las de fondo oscuro) */
+  html[data-season="navidad"] :is(.eyebrow:not(.hero-badge), .program-detail-kicker)::before {
+    width: 11px;
+    height: 11px;
+    background: var(--xmas-gold);
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    animation: xmas-brilla 3.6s ease-in-out infinite;
+  }
+
+  /* La etiqueta «Programa» de las tarjetas dibuja su cuadrito como fondo: ahí la estrella va como imagen (no se anima) */
+  html[data-season="navidad"] .program-card .pantalla-cuerpo::before {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0 6.2 3.8 10 5 6.2 6.2 5 10 3.8 6.2 0 5 3.8 3.8z' fill='%23e9b01a'/%3E%3C/svg%3E") left center / 11px 11px no-repeat;
   }
 
   /* La insignia de campaña reemplaza a la de ubicación en el inicio */
@@ -22,64 +43,40 @@
     align-items: center;
     gap: 8px;
     min-height: 40px;
-    padding: 0 14px;
-    border: 1px solid var(--xmas-gold);
+    padding: 8px 16px;
+    border: 1px solid rgb(233 176 26 / 0.7);
     border-radius: 999px;
-    color: #f3e2b8;
+    color: #f6e7bf;
     font-size: var(--t-etiqueta);
     font-weight: 600;
+    line-height: 1.25;
     text-decoration: none;
+    transition: background-color 200ms ease-out;
   }
-  /* La guirnalda sube ~22 px por encima de la barra: el inicio deja ese espacio extra para que no tape la pastilla */
-  html[data-season="navidad"] .hero { padding-bottom: calc(var(--marco) + var(--pie-libre) + 28px); }
+  .xmas-hero-pill svg { flex: none; color: var(--xmas-gold); }
+  .xmas-hero-pill:hover { background: rgb(233 176 26 / 0.14); }
   /* En celular el texto del inicio llena la pantalla y la barra quedaría encima: la pastilla sube al lugar de la insignia */
-  @media (max-width: 759px) { .xmas-hero-pill { order: -2; } }
-  .xmas-hero-pill:hover { background: rgb(212 166 74 / 0.16); }
-  .xmas-hero-pill svg { color: var(--xmas-gold); }
+  @media (max-width: 759px) { .xmas-hero-pill { order: -2; border-radius: 14px; } }
+
+  /* El sello del inicio baja un poco para dejar la tira de luces libre */
+  html[data-season="navidad"] .hero-sello { top: calc(var(--marco) + 52px); }
 
   /* Pantalla de campaña */
-  .xmas-campaign { background: radial-gradient(120% 80% at 80% 10%, rgb(179 32 59 / 0.08), transparent 60%), var(--vacio); }
+  .xmas-campaign { overflow: hidden; background: radial-gradient(120% 80% at 80% 10%, rgb(224 36 94 / 0.07), transparent 60%), var(--vacio); }
   .xmas-campaign h2 em { font-style: normal; color: var(--xmas-red); }
-  .xmas-campaign-visual { position: absolute; top: clamp(56px, 10vh, 110px); right: var(--margen); width: clamp(150px, 26vw, 300px); }
-  @media (max-width: 759px) { .xmas-campaign-visual { right: var(--margen); width: 140px; opacity: 0.8; } }
+  .xmas-campaign-visual { position: absolute; top: clamp(56px, 10vh, 110px); right: var(--margen); width: clamp(150px, 24vw, 280px); }
+  /* En celular el dibujo queda arriba, pequeño y detrás del texto */
+  @media (max-width: 759px) { .xmas-campaign-visual { top: 12px; width: 104px; opacity: 0.55; } }
   .xmas-countdown { font-family: var(--f-display); font-size: var(--t-destacado); font-weight: 700; text-transform: uppercase; color: var(--xmas-red); }
   .xmas-countdown:empty { display: none; }
-  .xmas-footer-note { margin-top: 6px; color: var(--xmas-red); font-size: var(--t-etiqueta); }
+  .xmas-footer-note { margin-top: 6px; color: var(--rosa-boton); font-size: var(--t-etiqueta); }
 
-  /* Adornos que se mecen */
+  /* Esferas del dibujo de la campaña: se mecen despacio */
   .xmas-ornament { transform-origin: 50% 0; animation: xmas-sway 6s ease-in-out infinite; }
   .xmas-ornament:nth-of-type(2) { animation-delay: -2s; animation-duration: 7s; }
   .xmas-ornament:nth-of-type(3) { animation-delay: -4s; animation-duration: 5.5s; }
 
-  /* Guirnalda sobre la barra flotante */
-  .xmas-garland {
-    position: absolute;
-    inset: auto 12px calc(100% - 6px);
-    height: 22px;
-    display: flex;
-    overflow: hidden;
-    pointer-events: none;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='22'%3E%3Cpath d='M0 1 Q23 15 46 1' fill='none' stroke='%23d4a64a' stroke-width='1.2' stroke-opacity='.6'/%3E%3C/svg%3E") 0 0 / 46px 22px repeat-x;
-  }
-  .xmas-garland span { --bulb: var(--xmas-red); position: relative; flex: 0 0 46px; height: 22px; }
-  .xmas-garland span::after {
-    content: "";
-    position: absolute;
-    top: 8px;
-    left: 50%;
-    width: 7px;
-    height: 11px;
-    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
-    background: var(--bulb);
-    box-shadow: 0 0 10px 2px color-mix(in srgb, var(--bulb) 60%, transparent);
-    transform: translateX(-50%);
-    animation: xmas-twinkle 2.8s ease-in-out infinite;
-    animation-delay: calc(var(--i) * -0.37s);
-  }
-  .xmas-garland span:nth-child(3n + 2) { --bulb: var(--xmas-gold); }
-  .xmas-garland span:nth-child(3n + 3) { --bulb: var(--xmas-green); }
-
-  /* Nieve: dentro del inicio, la campaña y las portadas internas, sobre la foto y detrás del texto */
+  /* 3. Nieve: dentro del inicio, la campaña y las portadas internas, sobre la foto y detrás del texto */
   .xmas-snow { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; contain: strict; }
   .xmas-flake {
     position: absolute;
@@ -89,20 +86,96 @@
     height: var(--size);
     border-radius: 50%;
     opacity: var(--alpha);
-    /* Núcleo blanco con borde azul suave: se ve sobre el fondo claro y sobre las fotos */
-    background: radial-gradient(circle, #fff 0 38%, #c3d3e3 58%, transparent 72%);
+    background: radial-gradient(circle, #fff 0 38%, rgb(255 255 255 / 0.5) 58%, transparent 72%);
     animation: xmas-fall var(--duration) linear infinite;
     animation-delay: var(--delay);
     will-change: transform;
   }
-  .xmas-flake--sparkle { border-radius: 0; background: var(--xmas-gold); clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+  /* Copo de seis brazos: la silueta es una máscara; el color lo pone el fondo (blanco sobre fotos) */
+  .xmas-flake--copo { border-radius: 0; background: #fff; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9.2 3.6 12 5.8l2.8-2.2M9.2 20.4 12 18.2l2.8 2.2M3.6 10.4l2.9 1.6-2.9 1.6M20.4 10.4 17.5 12l2.9 1.6M5.2 4.6l.6 3.4M18.8 19.4l-.6-3.4M18.8 4.6l-.6 3.4M5.2 19.4l.6-3.4'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9.2 3.6 12 5.8l2.8-2.2M9.2 20.4 12 18.2l2.8 2.2M3.6 10.4l2.9 1.6-2.9 1.6M20.4 10.4 17.5 12l2.9 1.6M5.2 4.6l.6 3.4M18.8 19.4l-.6-3.4M18.8 4.6l-.6 3.4M5.2 19.4l.6-3.4'/%3E%3C/svg%3E") center / contain no-repeat; filter: drop-shadow(0 0 1px rgb(12 20 28 / 0.25)); }
+  /* Nieve de la página: fija, detrás del contenido (body aísla su contexto para que quede sobre su fondo);
+     azul hielo para que se vea sobre el blanco cálido */
+  body { isolation: isolate; }
+  .xmas-snow--pagina { position: fixed; z-index: -1; }
+  .xmas-snow--pagina .xmas-flake { background: #6f9fcf; filter: none; opacity: calc(var(--alpha) + 0.2); }
+  .xmas-snow--pagina .xmas-flake:nth-child(4n) { background: #a6c6e6; }
+  /* Sobre las fotos: encima de la foto (el fondo ya es su propia capa, así que sigue detrás del texto) */
+  .pantalla-fondo > .xmas-snow { z-index: 1; }
+  .xmas-flake--sparkle { border-radius: 0; background: var(--xmas-gold); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+  /* Sobre el fondo claro de la campaña los copos blancos se verían grises: ahí solo caen destellos dorados y rosas */
+  .xmas-campaign .xmas-flake { background: rgb(233 176 26 / 0.55); }
+  .xmas-campaign .xmas-flake:nth-child(3n) { background: rgb(224 36 94 / 0.35); }
 
-  /* Botón para pausar la nieve (lo crea seasonal.js). Va en el menú de la barra, junto a Compartir, y toma su
+  /* Botón para pausar la nieve (lo crea temporada.js). Va en el menú de la barra, junto a Compartir, y toma su
      estilo (.nav-compartir): ícono en escritorio, fila con texto en el menú del celular. */
   .nav-item--nieve .xmas-snow-toggle { border-top: 0; margin-top: 0; }
   .xmas-snow-toggle[aria-pressed="false"] { color: var(--texto-3); }
 
+  /* ===== Adornos dibujados (los crea assets/js/modules/navidad-adornos.js) ===== */
+  .xmas-adorno { pointer-events: none; }
+  .xmas-adorno svg { display: block; width: 100%; height: auto; overflow: visible; }
 
+  /* 2. Luces: un cable fino con bombillos que respiran, arriba de la foto */
+  .xmas-luces {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    display: flex;
+    justify-content: space-around;
+    height: 30px;
+    padding-inline: 1.5%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='26' preserveAspectRatio='none'%3E%3Cpath d='M0 2 Q40 22 80 2' fill='none' stroke='%23233229' stroke-opacity='.8' stroke-width='1.2'/%3E%3C/svg%3E") 0 0 / calc(100% / 10) 26px repeat-x;
+  }
+  .xmas-luces i {
+    position: relative;
+    top: calc(11px + 6px * sin(var(--i) * 1.75rad));
+    width: 7px;
+    height: 11px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    background: var(--color);
+    box-shadow: 0 2px 10px 1px color-mix(in srgb, var(--color) 55%, transparent);
+    animation: xmas-respira 3.2s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -0.41s);
+  }
+
+  /* 4b. Campaña: tres regalos al pie de las esferas, que se abren por turnos */
+  .xmas-regalos { display: flex; gap: 6px; align-items: flex-end; justify-content: center; margin-top: 4px; }
+  .xmas-regalo-abre { width: clamp(30px, 3.4vw, 46px); }
+  .xmas-regalo-abre:nth-child(2) { width: clamp(38px, 4.4vw, 58px); }
+  .xmas-regalo-abre .xmas-tapa { transform-box: fill-box; transform-origin: 0 100%; }
+  .xmas-regalos.xmas-visto .xmas-tapa { animation: xmas-abre 4.2s ease-in-out infinite; }
+  .xmas-regalos.xmas-visto .xmas-regalo-abre:nth-child(2) .xmas-tapa { animation-delay: -1.4s; }
+  .xmas-regalos.xmas-visto .xmas-regalo-abre:nth-child(3) .xmas-tapa { animation-delay: -2.8s; }
+
+  /* 5. Pie: pinos nevados sobre el borde de arriba, a la izquierda */
+  html[data-season="navidad"] .site-footer { position: relative; }
+  .xmas-pinos { position: absolute; bottom: calc(100% - 2px); left: var(--margen); width: clamp(120px, 14vw, 200px); }
+
+  /* Sección fuera de pantalla (temporada.js): sus adornos y su nieve no gastan procesador */
+  [data-xmas-fuera] :is(.xmas-adorno, .xmas-adorno *, .xmas-flake, .xmas-ornament) { animation-play-state: paused !important; }
+
+  /* Botón «Animaciones» apagado (o ahorro de datos): todo queda donde está */
+  html[data-xmas-quieto] :is(.xmas-adorno, .xmas-adorno *, .xmas-ornament),
+  html[data-xmas-quieto] :is(.eyebrow, .program-detail-kicker)::before { animation-play-state: paused !important; }
+
+  /* En celular, sin desenfoques ni parpadeo (sombras y brillos cuestan en equipos modestos) */
+  @media (max-width: 759px) {
+    .xmas-luces { height: 24px; }
+    .xmas-luces i { top: calc(8px + 4px * sin(var(--i) * 1.75rad)); width: 6px; height: 9px; box-shadow: none; animation: none; }
+  }
+
+  @keyframes xmas-abre {
+    0%, 60%, 100% { transform: translateY(0) rotate(0deg); }
+    72%, 86% { transform: translateY(-7px) rotate(-16deg); }
+  }
+  @keyframes xmas-brilla {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(0.82); }
+  }
+  @keyframes xmas-respira {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
   @keyframes xmas-fall {
     from { transform: translate3d(0, -5vh, 0) rotate(0deg); }
     to { transform: translate3d(var(--drift), calc(100svh + 48px), 0) rotate(200deg); }
@@ -111,16 +184,14 @@
     0%, 100% { transform: rotate(-3deg); }
     50% { transform: rotate(3deg); }
   }
-  @keyframes xmas-twinkle {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.55; }
-  }
 
   @media (prefers-reduced-motion: reduce) {
-    .xmas-snow, .xmas-garland span::after, .xmas-ornament { animation: none; }
     .xmas-snow { display: none; }
+    .xmas-ornament,
+    .xmas-adorno, .xmas-adorno *,
+    :is(.eyebrow, .program-detail-kicker)::before { animation: none !important; }
   }
   @media print {
-    .xmas-snow, .xmas-garland, .xmas-snow-toggle { display: none; }
+    .xmas-snow, .xmas-luces, .xmas-snow-toggle { display: none; }
   }
 }

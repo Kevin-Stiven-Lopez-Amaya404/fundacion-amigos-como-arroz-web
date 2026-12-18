@@ -6,7 +6,7 @@
       <a class="brand" href="{{ '#inicio' if portada else raiz or './' }}" aria-label="Fundación Amigos Como Arroz, inicio">
         <img
           class="logo-mark"
-          src="{{ raiz }}assets/img/opt/img-brand-logo-fundacion-160.webp"
+          src="{{ raiz }}assets/img/opt/img-brand-logo-oficial-160.webp"
           width="160"
           height="160"
           alt="Logo Fundación Amigos Como Arroz"
@@ -16,14 +16,15 @@
 
       <ul class="nav-list" id="nav-list">
         {%- if portada %}
-        <li><a class="nav-link" href="#fundacion">Fundación</a></li>
+        <li><a class="nav-link" href="#historia">Quiénes somos</a></li>
         <li><a class="nav-link" href="#programas">Programas</a></li>
         <li><a class="nav-link" href="#impacto">Impacto</a></li>
         <li><a class="nav-link" href="#sede-espinal">Sede Espinal</a></li>
-        <li><a class="nav-link" href="#informes">Informes</a></li>
+        <li><a class="nav-link" href="transparencia.html">Transparencia</a></li>
         <li><a class="nav-link" href="#contacto">Contacto</a></li>
         {%- else %}
         <li><a class="nav-link" href="{{ raiz or './' }}">Inicio</a></li>
+        <li><a class="nav-link{% if page.url == '/fundacion.html' %} active{% endif %}" href="{{ raiz }}fundacion.html">Quiénes somos</a></li>
         <li><a class="nav-link{% if (page.url or '').startsWith('/programas/') %} active{% endif %}" href="{{ raiz }}programas/">Programas</a>
           {#- Los cuatro programas: en el panel del menú (celular y tableta); en escritorio se llega desde Programas. #}
           <ul class="nav-sub">

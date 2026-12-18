@@ -90,14 +90,15 @@ Lee `#site-data` (JSON que Eleventy escribe desde `site.json`): `SITE_DATA`, `CO
 | `carruseles.js` | Todos los carruseles: roles, flechas del teclado, Anterior/Siguiente, «N de T» en `role="status"`. |
 | `lazy-videos.js` | Carga cada video al pulsar su póster; subtítulos si hay `data-captions`; registra el evento. |
 | `encaje.js` | Fotos sin recortar con relleno desenfocado. |
-| `story-book.js` | Libro de la historia: una página a la vez, flechas del teclado, `aria-disabled` en los extremos. |
 | `chatbot.js` | Panel del chat como diálogo; lo escrito va a `/api/chat`; si falla, `respuestas.js`. |
 | `respuestas.js` | Respuestas fijas desde `#site-data` (sedes, FAQ, donar, RTE); sin dato claro, remite al equipo por WhatsApp con la pregunta. Sin DOM: tiene pruebas. |
 | `compartir.js` | Web Share API o copia del enlace, anunciada en `role="status"`. |
 | `eventos.js` | `registrarEvento()` y registro de los clics con `data-analytics-*` (solo si GA está cargado). |
 | `cookies.js` | Aviso de cookies y carga de GA4 solo con permiso; «Preferencias de cookies» del pie. |
 | `copiar.js` | Botones «Copiar número» de Donar, con anuncio en `role="status"`. |
-| `temporada.js` | Guirnalda, nieve (solo sobre las fotos del inicio, la campaña y las portadas internas; no con movimiento reducido ni Save-Data), botón Nieve y cuenta regresiva. |
+| `temporada.js` | Guirnalda, nieve con copos de seis brazos: sobre las fotos del inicio, Sede Espinal, la campaña y las portadas internas, y una capa fija en toda la página detrás del contenido (HU29), nunca sobre el texto; no con movimiento reducido ni Save-Data), botón «Animaciones» (quita la nieve y pone `html[data-xmas-quieto]`, que pausa los adornos) y cuenta regresiva. Con Navidad llama a `initAdornosNavidad`. Los adornos se crean después de la carga (`requestIdleCallback`) y las secciones fuera de pantalla llevan `data-xmas-fuera`, que pausa sus animaciones: así la Navidad no traba los celulares. |
+| `navidad-adornos.js` | Adornos de Navidad (HU29): Papá Noel con renos, luces, gorritos, estrellas, esferas, lazos, reno, regalos y campana de la campaña, regalito en Donar y `decorarSecciones` (un adorno por cada otra sección y pinos en el pie). `adorno(nombre, clase)` crea un `<span aria-hidden>` con el dibujo. |
+| `navidad-svg.js` | Los dibujos SVG de la temporada (`SVG.santa`, `reno`, `regalo`, `esfera`, `gorro`, `campana`, `estrella`, `pino`, `acebo`, `vela`, `copo`, `belen`, `muneco`, `pinos`), compactos y sin texto. |
 | `animaciones.js` | Importa y arranca, en tareas separadas, `movimiento.js`, `portada.js` e `historias.js` (los que usan GSAP). |
 | `movimiento.js` | Movimiento de la portada dentro de `gsap.matchMedia()` (nada con movimiento reducido). Ver `DESIGN.md`. |
 | `portada.js` | Secuencia de palabras `.ciclo` y punto que sigue al cursor. |
@@ -119,7 +120,7 @@ Lee `#site-data` (JSON que Eleventy escribe desde `site.json`): `SITE_DATA`, `CO
   originales nuevos. El relleno del inicio es una imagen ya desenfocada (`…-relleno-480.webp`).
 - **Íconos y compartir:** `npm run iconos` y `npm run compartir` (sharp).
 - **Videos:** comprimidos en `assets/videos/`; originales en `assets/videos/originales/` (no se publican).
-- **PDF:** versión web en la URL de siempre y original como `…-ALTA-CALIDAD.pdf`.
+- **PDF:** se publica la versión web (botón «Descargar PDF»); el original `…-ALTA-CALIDAD.pdf` se queda en el repositorio.
 
 ## 7. Pruebas y calidad
 
