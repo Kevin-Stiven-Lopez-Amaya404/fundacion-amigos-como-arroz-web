@@ -139,15 +139,15 @@
         "+ alianzas"
       ],
       "foto": {
-        "src": "assets/img/opt/img-team-directora-480.webp",
-        "srcset": "assets/img/opt/img-team-directora-480.webp 480w, assets/img/opt/img-team-directora-919.webp 919w",
-        "ancho": 720,
-        "alto": 817
+        "src": "assets/img/opt/img-team-directora-2026-480.webp",
+        "srcset": "assets/img/opt/img-team-directora-2026-480.webp 480w, assets/img/opt/img-team-directora-2026-960.webp 960w, assets/img/opt/img-team-directora-2026-1046.webp 1046w",
+        "ancho": 1046,
+        "alto": 1107
       },
       "alt": "Moira Quintero, directora de la Fundación Amigos Como Arroz"
     },
     {
-      "nombre": "",
+      "nombre": "Laura Daniela Tovar",
       "cargo": "Coordinación de programas",
       "descripcion": "Coordina las actividades educativas, la planeación y el seguimiento de cada programa.",
       "etiquetas": [
@@ -157,11 +157,10 @@
       "foto": {
         "src": "assets/img/opt/img-team-laura-373.webp",
         "srcset": "",
-        "ancho": 720,
-        "alto": 900
+        "ancho": 373,
+        "alto": 440
       },
-      "alt": "Persona responsable de la coordinación de programas de la fundación",
-      "pendiente": "Falta el nombre de quien coordina los programas."
+      "alt": "Laura Daniela Tovar, coordinadora de programas de la Fundación Amigos Como Arroz"
     },
     {
       "nombre": "Andrés Cabrera",
@@ -180,21 +179,20 @@
       "alt": "Andrés Cabrera, del equipo de acompañamiento psicosocial de la fundación"
     },
     {
-      "nombre": "Caren González",
-      "cargo": "Voluntariado",
+      "nombre": "Karol Rodriguez",
+      "cargo": "Apoyo y gestión",
       "descripcion": "Comprometida con una gestión sostenible que transforme recursos en impacto social.",
       "etiquetas": [
         "Redes",
         "Apoyo"
       ],
       "foto": {
-        "src": "assets/img/opt/img-team-karen-480.webp",
-        "srcset": "assets/img/opt/img-team-karen-480.webp 480w, assets/img/opt/img-team-karen-720.webp 720w",
-        "ancho": 720,
-        "alto": 900
+        "src": "assets/img/opt/img-team-voluntariado-480.webp",
+        "srcset": "assets/img/opt/img-team-voluntariado-480.webp 480w, assets/img/opt/img-team-voluntariado-960.webp 960w, assets/img/opt/img-team-voluntariado-1086.webp 1086w",
+        "ancho": 1086,
+        "alto": 1448
       },
-      "alt": "Caren González, integrante del equipo de la fundación",
-      "pendiente": "Confirmar su rol: la etiqueta dice «Voluntariado», pero el texto habla de gestión sostenible y las etiquetas de redes y apoyo."
+      "alt": "Karol Rodriguez, de apoyo y gestión en la Fundación Amigos Como Arroz"
     }
   ],
   "documentos": [
@@ -206,8 +204,7 @@
       "titulo": "Informe de gestión 2025",
       "descripcion": "Resultados, alianzas, programas e impacto social del año 2025.",
       "archivo": "informes/INFORME-GESTION-FUNDACION-AMIGOS-COMO-ARROZ-2025.pdf",
-      "destacado": true,
-      "archivoAlta": "informes/INFORME-GESTION-FUNDACION-AMIGOS-COMO-ARROZ-2025-ALTA-CALIDAD.pdf"
+      "destacado": true
     },
     {
       "etiqueta": "2024",
@@ -216,8 +213,7 @@
       "estado": "Histórico",
       "titulo": "Informe de gestión 2024",
       "descripcion": "Actividades, beneficiarios, proyectos y gestión institucional del periodo.",
-      "archivo": "informes/INFORME-GESTION-FUNDACION-AMIGOS-COMO-ARROZ-2024.pdf",
-      "archivoAlta": "informes/INFORME-GESTION-FUNDACION-AMIGOS-COMO-ARROZ-2024-ALTA-CALIDAD.pdf"
+      "archivo": "informes/INFORME-GESTION-FUNDACION-AMIGOS-COMO-ARROZ-2024.pdf"
     },
     {
       "etiqueta": "Legal",

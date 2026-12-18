@@ -14,7 +14,7 @@
   },
   "voluntariado": { "perfiles": [ "EJEMPLO docentes de refuerzo", "EJEMPLO entrenadores" ], "compromiso": "EJEMPLO cuatro horas a la semana durante seis meses.", "pasos": [ "EJEMPLO escríbenos", "EJEMPLO entrevista", "EJEMPLO inducción" ] },
   "alianzas": { "tipos": [ { "nombre": "EJEMPLO Patrocinio", "descripcion": "EJEMPLO apoyo a un programa completo." } ] },
-  "aliados": [ { "nombre": "EJEMPLO Aliado", "logo": "assets/img/opt/img-brand-logo-fundacion-160.webp", "url": "https://example.com" } ],
+  "aliados": [ { "nombre": "EJEMPLO Aliado", "logo": "assets/img/opt/img-brand-logo-oficial-160.webp", "url": "https://example.com" } ],
   "impacto": { "corte": "EJEMPLO diciembre de 2025", "fuente": "EJEMPLO Informe de gestión 2025", "informe": "informes/INFORME-GESTION-FUNDACION-AMIGOS-COMO-ARROZ-2025.pdf" },
   "institucional": { "mision": "EJEMPLO misión.", "vision": "EJEMPLO visión.", "valores": [ "EJEMPLO respeto", "EJEMPLO servicio" ], "junta": [ { "nombre": "EJEMPLO Persona", "cargo": "EJEMPLO cargo" } ] },
   "faq": [

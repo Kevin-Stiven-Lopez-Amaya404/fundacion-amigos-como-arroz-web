@@ -99,7 +99,7 @@ Cada persona es un bloque en `equipo`. Si no hay nombre (`"nombre": ""`), la tar
 
 ```json
 { "nombre": "Moira Quintero", "cargo": "Directora", "descripcion": "…", "etiquetas": ["Dirección general", "+ alianzas"],
-  "foto": { "src": "assets/img/opt/img-team-directora-480.webp", "srcset": "…", "ancho": 720, "alto": 817 },
+  "foto": { "src": "assets/img/opt/img-team-directora-2026-480.webp", "srcset": "…", "ancho": 1046, "alto": 1107 },
   "alt": "Moira Quintero, directora de la Fundación Amigos Como Arroz" }
 ```
 

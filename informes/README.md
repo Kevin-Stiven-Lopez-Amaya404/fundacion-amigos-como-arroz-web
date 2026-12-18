@@ -8,8 +8,8 @@ uno con su año, su tipo y su peso (se calcula solo al compilar).
 
 Los informes pesados tienen dos archivos:
 
-- `INFORME-…-2025.pdf`: la versión para la web (más liviana), la que se abre con «Ver» y «Descargar PDF».
-- `INFORME-…-2025-ALTA-CALIDAD.pdf`: el original, enlazado como «Versión en alta calidad» (campo `archivoAlta`).
+- `INFORME-…-2025.pdf`: la versión para la web (más liviana), la única que se publica: el botón «Descargar PDF».
+- `INFORME-…-2025-ALTA-CALIDAD.pdf`: el original. Se queda en el repositorio y no se publica (lo excluye `eleventy.config.mjs`).
 
 Para crear la versión web de un PDF nuevo (con Ghostscript instalado):
 

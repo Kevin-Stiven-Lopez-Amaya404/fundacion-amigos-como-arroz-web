@@ -183,3 +183,16 @@ test("temporada: la Navidad va del 15 de noviembre al 6 de enero", () => {
   assert.equal(temporadaEn("2026-12-10T12:00:00", "?temporada=off"), null);
   assert.equal(temporadaEn("2026-07-10T12:00:00", "?temporada=navidad"), "navidad");
 });
+
+test("navidad: los dibujos son SVG decorativos y seguros", async () => {
+  const { SVG } = await import("../assets/js/modules/navidad-svg.js");
+  const nombres = ["regalo", "pinos"];
+  assert.deepEqual(Object.keys(SVG).sort(), [...nombres].sort());
+  for (const nombre of nombres) {
+    const svg = SVG[nombre];
+    assert.match(svg, /^<svg [^>]*viewBox="[^"]+"/, `${nombre}: empieza con <svg viewBox>`);
+    assert.match(svg, /aria-hidden="true"/, `${nombre}: aria-hidden`);
+    assert.match(svg, /focusable="false"/, `${nombre}: focusable=false`);
+    assert.doesNotMatch(svg, /<script|\son[a-z]+=|<text|href=/i, `${nombre}: sin scripts, eventos, texto ni enlaces`);
+  }
+});

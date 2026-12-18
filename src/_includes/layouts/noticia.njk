@@ -7,6 +7,8 @@ migas:
 ---
 {#- Plantilla de una noticia (src/noticias/*.md). -#}
 {%- set fechaIso = page.date.toISOString().slice(0, 10) %}
+{#- raiz la define interna.njk, que se arma después de esta plantilla: aquí hay que calcularla. #}
+{%- set raiz = page.url | raiz %}
     <script type="application/ld+json">{{ {
       "@context": "https://schema.org",
       "@type": "NewsArticle",

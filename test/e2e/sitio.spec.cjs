@@ -14,6 +14,7 @@ const PAGINAS = [
   "sede-espinal/",
   "donar.html",
   "voluntariado.html",
+  "fundacion.html",
   "aliados.html",
   "transparencia.html",
   "privacidad.html",
@@ -68,6 +69,9 @@ for (const pagina of PAGINAS) {
   });
   test(`carga limpia con datos de ejemplo: ${pagina}`, async ({ page }) => {
     await revisarPagina(page, `${EJEMPLO}${pagina}?temporada=off`);
+  });
+  test(`carga limpia con Navidad: ${pagina}`, async ({ page }) => {
+    await revisarPagina(page, `${pagina}${pagina.includes("?") ? "&" : "?"}temporada=navidad`);
   });
 }
 
@@ -149,12 +153,54 @@ test("donar: copiar el medio de pago lo anuncia", async ({ page, context, browse
 });
 
 test("carruseles: se mueven con las flechas y anuncian la posición", async ({ page }) => {
-  await ir(page, "index.html?temporada=off");
+  await ir(page, "programas/index.html?temporada=off");
   const carrusel = page.locator(".extracurricular-carousel");
   await carrusel.focus();
   await page.keyboard.press("ArrowRight");
   await expect(page.locator(".extracurricular-carousel + .carrusel-controles [role=status]")).toContainText("2 de");
   await expect(carrusel).toHaveAttribute("aria-roledescription", "carrusel");
+});
+
+test("portada: la historia se ve sin pasar páginas y lleva a Quiénes somos", async ({ page }) => {
+  await ir(page, "index.html?temporada=off");
+  const historia = page.locator("#historia");
+  for (const titulo of ["Un origen con propósito", "El legado que inspira", "Acompañar para transformar"]) {
+    await expect(historia.getByRole("heading", { name: titulo })).toBeAttached();
+  }
+  await expect(historia.getByRole("link", { name: "Conocer nuestra historia" })).toHaveAttribute("href", "fundacion.html");
+  // Cada tema en su página: el equipo y los informes ya no están en la portada.
+  await expect(page.locator("#equipo, #informes, #actividades")).toHaveCount(0);
+});
+
+test("portada: lo importante del año muestra la noticia más reciente y los momentos", async ({ page }) => {
+  await ir(page, "index.html?temporada=off");
+  const ano = page.locator("#este-ano");
+  await expect(ano.locator(".timeline-item--noticia h3 a").first()).toHaveAttribute("href", /^noticias\/.+\.html$/);
+  await expect(ano.locator(".timeline-item")).toHaveCount(await ano.locator(".timeline-item--noticia").count() + 4);
+});
+
+test("Quiénes somos: la historia completa y el equipo", async ({ page }) => {
+  await ir(page, "fundacion.html?temporada=off");
+  await expect(page.locator(".historia-completa h2")).toHaveCount(6);
+  await expect(page.locator("#teamSlider .team-card-modern").first()).toBeVisible();
+  await expect(page.locator(".nav-link.active")).toHaveText("Quiénes somos");
+});
+
+test("entrada: el video del homenaje arranca y «Entrar a la página» lleva al inicio", async ({ browser }, info) => {
+  test.skip(info.project.use.viewport.width < 900, "la entrada solo sale en computador");
+  // Contexto propio: sin la marca de entrada «vista» que ponen las demás pruebas.
+  const contexto = await browser.newContext({ baseURL: info.project.use.baseURL, viewport: info.project.use.viewport, reducedMotion: "no-preference" });
+  const page = await contexto.newPage();
+  await ir(page, "index.html?temporada=off");
+  const entrada = page.locator("#entrada");
+  await expect(entrada).toHaveAttribute("role", "dialog");
+  await expect(entrada.locator("video")).toHaveAttribute("src", /evento-homenaje-roa\.mp4$/);
+  await expect(page.getByRole("button", { name: "Entrar a la página" })).toBeFocused();
+  await page.getByRole("button", { name: "Activar sonido" }).click();
+  await expect(page.getByRole("button", { name: "Silenciar" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "Entrar a la página" }).click();
+  await expect(entrada).toHaveCount(0);
+  await contexto.close();
 });
 
 test("videos: se cargan al pulsar el póster", async ({ page }) => {
@@ -174,4 +220,103 @@ test("datos vacíos no dejan secciones vacías; con ejemplo aparecen", async ({ 
   for (const selector of [".faq", ".convocatorias", "#quienes-somos", ".franja-aliados", ".metrics-fuente"]) {
     await expect(page.locator(selector).first(), selector).toBeAttached();
   }
+});
+
+// Navidad (HU29): adornos de temporada. Con movimiento (la configuración general usa «reduce»).
+test.describe("Navidad", () => {
+  test.use({ reducedMotion: "no-preference" });
+  const NAVIDAD = "index.html?temporada=navidad";
+
+  test("la Navidad no crea desborde horizontal en 320 px", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await ir(page, NAVIDAD);
+    for (const espera of [0, 2000]) {
+      await page.waitForTimeout(espera);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+    }
+  });
+
+  test("con movimiento reducido nada se anima", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await ir(page, NAVIDAD);
+    await expect(page.locator(".hero .xmas-luces")).toHaveCount(1);
+    const animados = await page.evaluate(() =>
+      [...document.querySelectorAll(".xmas-adorno, .xmas-adorno *, .eyebrow")].flatMap((n) => [getComputedStyle(n), getComputedStyle(n, "::before")])
+        .filter((s) => s.animationName !== "none").length);
+    expect(animados).toBe(0);
+  });
+
+  test("sin temporada no hay ningún adorno", async ({ page }) => {
+    await ir(page, "index.html?temporada=off");
+    expect(await page.locator(".xmas-adorno").count()).toBe(0);
+  });
+
+  test("un sistema corto: estrella en las etiquetas, luces, regalos de la campaña y pinos, sin cambiar textos", async ({ page }) => {
+    await ir(page, "index.html?temporada=off");
+    // textContent: la temporada misma muestra u oculta bloques; los adornos no deben sumar texto.
+    const etiquetas = await page.locator(".eyebrow").allTextContents();
+    const titulos = await page.locator("h2").allTextContents();
+    await ir(page, NAVIDAD);
+    await expect(page.locator(".hero .xmas-luces")).toHaveCount(1);
+    await expect(page.locator("#sede-espinal .xmas-luces")).toHaveCount(1);
+    await expect(page.locator(".site-footer .xmas-pinos")).toHaveCount(1);
+    // La estrella es el ::before de cada etiqueta (no un adorno aparte).
+    const sinEstrella = await page.locator(".eyebrow:not(.hero-badge)").evaluateAll((nodos) =>
+      nodos.filter((n) => getComputedStyle(n, "::before").clipPath === "none").length);
+    expect(sinEstrella).toBe(0);
+    // Solo estos adornos: nada de calcomanías sueltas por sección.
+    const clases = await page.locator(".xmas-adorno").evaluateAll((nodos) => [...new Set(nodos.map((n) => [...n.classList].find((c) => c !== "xmas-adorno")))].sort());
+    for (const clase of clases) expect(["xmas-luces", "xmas-pinos", "xmas-regalo-abre", "xmas-regalos"], clase).toContain(clase);
+    const interactivos = await page.locator(".xmas-adorno").evaluateAll((nodos) =>
+      nodos.filter((n) => n.getAttribute("aria-hidden") !== "true" || getComputedStyle(n).pointerEvents !== "none").length);
+    expect(interactivos).toBe(0);
+    expect(await page.locator(".eyebrow").allTextContents()).toEqual(etiquetas);
+    expect(await page.locator("h2").allTextContents()).toEqual(titulos);
+  });
+
+  test("estrella y luces en las páginas internas", async ({ page }) => {
+    await ir(page, "programas/semilla.html?temporada=navidad");
+    expect(await page.locator(".program-detail-kicker").first().evaluate((n) => getComputedStyle(n, "::before").clipPath)).not.toBe("none");
+    await expect(page.locator(".pagina-portada .xmas-luces")).toHaveCount(1);
+  });
+
+  test("la campaña tiene tres regalos que se abren al verla", async ({ page }) => {
+    await ir(page, NAVIDAD);
+    await expect(page.locator("#navidad .xmas-regalo-abre")).toHaveCount(3);
+    await page.locator("#navidad").scrollIntoViewIfNeeded();
+    await expect(page.locator("#navidad .xmas-regalos")).toHaveClass(/xmas-visto/);
+  });
+
+  test("los botones Donar quedan limpios y con su nombre", async ({ page }) => {
+    await ir(page, "index.html?temporada=off");
+    const nombres = await page.locator("a[data-analytics-event=\"clic_donar\"]").evaluateAll((enlaces) => enlaces.map((a) => a.textContent.trim()));
+    await ir(page, NAVIDAD);
+    const donar = page.locator("a[data-analytics-event=\"clic_donar\"]");
+    expect(await donar.evaluateAll((enlaces) => enlaces.map((a) => a.textContent.trim()))).toEqual(nombres);
+    await expect(donar.locator(".xmas-adorno")).toHaveCount(0);
+  });
+
+  test("el botón Animaciones detiene toda la decoración navideña", async ({ page }) => {
+    await ir(page, NAVIDAD);
+    const boton = page.locator(".xmas-snow-toggle");
+    // En celular vive en el menú cerrado (oculto): se comprueba su texto, que es su nombre.
+    await expect(boton).toHaveText("Animaciones");
+    await expect(boton).toHaveAttribute("aria-pressed", "true");
+    await boton.evaluate((b) => b.click());
+    await expect(boton).toHaveAttribute("aria-pressed", "false");
+    await expect(page.locator(".xmas-snow")).toHaveCount(0);
+    const enMovimiento = await page.evaluate(() =>
+      [...document.querySelectorAll(".xmas-adorno, .xmas-adorno *, .xmas-ornament, .eyebrow, .program-detail-kicker")].flatMap((n) => [getComputedStyle(n), getComputedStyle(n, "::before"), getComputedStyle(n, "::after")])
+        .filter((s) => s.animationName !== "none" && s.animationPlayState !== "paused").length);
+    expect(enMovimiento).toBe(0);
+  });
+
+  test("en celular los adornos no llevan desenfoques", async ({ page }, info) => {
+    test.skip(!info.project.name.endsWith("390"), "solo celular");
+    await ir(page, NAVIDAD);
+    const desenfoques = await page.evaluate(() =>
+      [...document.querySelectorAll(".xmas-adorno, .xmas-adorno *")].flatMap((n) => [getComputedStyle(n), getComputedStyle(n, "::after")])
+        .filter((s) => s.filter !== "none" || s.boxShadow !== "none").length);
+    expect(desenfoques).toBe(0);
+  });
 });
