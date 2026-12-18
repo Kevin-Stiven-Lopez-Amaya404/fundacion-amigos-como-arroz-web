@@ -53,6 +53,10 @@ export function initEntrada() {
   }, opciones);
   video.addEventListener("volumechange", pintarSonido, opciones);
   video.addEventListener("ended", cerrar, opciones);
+  // Como en el cine: la imagen sale desde negro y una línea fina abajo avanza con el video.
+  video.addEventListener("playing", () => entrada.classList.add("en-curso"), { ...opciones, once: true });
+  const progreso = entrada.querySelector(".entrada-progreso");
+  video.addEventListener("timeupdate", () => video.duration && progreso.style.setProperty("--avance", String(video.currentTime / video.duration)), opciones);
   entrar.addEventListener("click", cerrar, opciones);
   window.addEventListener("wheel", cerrar, { ...opciones, passive: true });
   document.addEventListener("keydown", (evento) => evento.key === "Escape" && cerrar(), opciones);
@@ -61,7 +65,7 @@ export function initEntrada() {
 
   video.poster = video.dataset.poster;
   video.src = video.dataset.src;
-  video.play().catch(() => {}); // si el navegador no deja, queda el póster con sus controles
+  video.play().catch(() => entrada.classList.add("en-curso")); // si el navegador no deja, queda el póster y el botón
 
   entrar.focus({ preventScroll: true });
   soltarFoco = atraparFoco(entrada, entrar);

@@ -24,24 +24,22 @@ canonical: /
 <body>
   <a class="skip-link" href="#main">Saltar al contenido principal</a>
 
-  <!-- Entrada: el video del homenaje a los señores Roa y un botón para pasar a la página. Solo en computador, una vez
+  <!-- Entrada: el video del homenaje a los señores Roa a pantalla completa, como una película, con un botón para pasar a la página. Solo en computador, una vez
        por sesión y nunca si se llega con un enlace a una sección (arranque.js lo decide; entrada.js lo maneja). El video
        y su póster van en data-*: no se descargan si la entrada no sale. -->
   <div class="entrada" id="entrada" role="dialog" aria-modal="true" aria-labelledby="entrada-video-titulo">
-    <div class="entrada-fondo" aria-hidden="true"></div>
-    <img class="entrada-logo" src="assets/img/opt/img-brand-logo-oficial-160.webp" width="160" height="160" alt="" decoding="async" />
-    <p class="entrada-titulo" aria-hidden="true"><span>Amigos</span> <span>Como Arroz</span></p>
-    <figure class="entrada-video">
-      <div class="entrada-video-marco">
-        <video data-src="assets/videos/evento-homenaje-roa.mp4" data-poster="assets/img/opt/videos-evento-homenaje-roa-poster-768.webp" muted playsinline controls preload="none" aria-labelledby="entrada-video-titulo"></video>
+    <video class="entrada-video" data-src="assets/videos/evento-homenaje-roa.mp4" data-poster="assets/img/opt/videos-evento-homenaje-roa-poster-768.webp" muted playsinline preload="none" aria-labelledby="entrada-video-titulo"></video>
+    <div class="entrada-capa">
+      <img class="entrada-logo" src="assets/img/opt/img-brand-logo-oficial-160.webp" width="160" height="160" alt="" decoding="async" />
+      <div class="entrada-pie">
+        <p class="entrada-credito"><span>Fundación Amigos Como Arroz</span> <strong id="entrada-video-titulo">Homenaje a los señores Roa</strong></p>
+        <div class="entrada-acciones">
+          <button class="entrada-sonido" type="button" data-sonido aria-pressed="false">Activar sonido</button>
+          <button class="btn btn-pink" type="button" data-entrar>Entrar a la página <span aria-hidden="true">&rarr;</span></button>
+        </div>
       </div>
-      <figcaption id="entrada-video-titulo">Homenaje a los señores Roa</figcaption>
-    </figure>
-    <div class="entrada-acciones">
-      <button class="btn btn-pink" type="button" data-entrar>Entrar a la página <span aria-hidden="true">&rarr;</span></button>
-      <button class="btn btn-secondary" type="button" data-sonido aria-pressed="false">Activar sonido</button>
     </div>
-    <p class="entrada-lema">[ Sembrando esperanza, cosechando futuro ]</p>
+    <span class="entrada-progreso" aria-hidden="true"></span>
   </div>
 
   <!-- Indicador segmentado: un segmento por pantalla (lo arma assets/js/modules/historias.js) -->
