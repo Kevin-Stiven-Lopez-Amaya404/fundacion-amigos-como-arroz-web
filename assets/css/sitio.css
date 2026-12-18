@@ -643,42 +643,33 @@
 
 /* ---------- Secciones ---------- */
 @layer sections {
-  /* Entrada: el video del homenaje a pantalla completa, como una película; encima solo el logo, el crédito y los botones */
+  /* Entrada: el video del homenaje a pantalla completa, como una película. Se ve entero (sin recortar nombres ni
+     bordes) y nada lo tapa: el crédito y los botones van en una franja negra debajo, como en el cine. */
   .entrada { display: none; }
   .con-entrada .entrada {
     position: fixed;
     inset: 0;
     z-index: 5000;
-    display: block;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
     overflow: hidden;
     background: #000;
     color: #fff;
     transition: opacity 700ms var(--ease-out), visibility 0s linear 700ms;
   }
   .entrada.saliendo { opacity: 0; visibility: hidden; }
-  .entrada-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.6s var(--ease-out); }
+  .entrada-video { width: 100%; height: 100%; min-height: 0; object-fit: contain; opacity: 0; transition: opacity 1.6s var(--ease-out); }
   .entrada.en-curso .entrada-video { opacity: 1; }
-  /* Sombra suave arriba y abajo para que el logo y los botones se lean sobre cualquier cuadro del video */
-  .entrada-capa {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: clamp(20px, 3.5vw, 48px);
-    background: linear-gradient(to bottom, rgb(0 0 0 / 0.55), transparent 22%, transparent 62%, rgb(0 0 0 / 0.75));
-    pointer-events: none;
-  }
-  .entrada-capa > * { pointer-events: auto; }
-  .entrada-logo { width: 52px; height: 52px; border-radius: 12px; background: #fff; }
-  .entrada-pie { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--e-4) var(--e-6); }
-  .entrada-credito { display: grid; gap: 6px; }
-  .entrada-credito span { font-family: var(--f-mono); font-size: var(--t-nota); letter-spacing: 0.14em; text-transform: uppercase; color: rgb(255 255 255 / 0.75); }
-  .entrada-credito strong { font-family: var(--f-display); font-size: clamp(24px, 2.6vw, 40px); font-weight: 700; line-height: 1.05; }
+  .entrada-capa { position: relative; padding: clamp(14px, 2vh, 22px) clamp(20px, 3.5vw, 48px); border-top: 1px solid rgb(255 255 255 / 0.08); }
+  .entrada-pie { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e-3) var(--e-6); }
+  .entrada-credito { display: grid; gap: 4px; }
+  .entrada-credito span { font-family: var(--f-mono); font-size: var(--t-nota); letter-spacing: 0.14em; text-transform: uppercase; color: rgb(255 255 255 / 0.7); }
+  .entrada-credito strong { font-family: var(--f-display); font-size: clamp(20px, 2vw, 30px); font-weight: 700; line-height: 1.05; }
   .entrada-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: var(--e-3); }
-  .entrada-sonido { min-height: 48px; padding: 0 20px; border: 1px solid rgb(255 255 255 / 0.55); border-radius: 999px; background: rgb(0 0 0 / 0.25); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+  .entrada-sonido { min-height: 48px; padding: 0 20px; border: 1px solid rgb(255 255 255 / 0.55); border-radius: 999px; background: none; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
   .entrada-sonido:hover { border-color: #fff; background: rgb(255 255 255 / 0.12); }
-  .entrada-progreso { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: var(--rosa); transform: scaleX(var(--avance, 0)); transform-origin: left; }
+  /* Línea fina que avanza con el video, entre la imagen y la franja */
+  .entrada-progreso { position: absolute; left: 0; top: -1px; width: 100%; height: 2px; background: var(--rosa); transform: scaleX(var(--avance, 0)); transform-origin: left; }
 
   /* Inicio: foto enmarcada dentro de la pantalla */
   .hero { align-content: end; padding: calc(var(--marco) + clamp(80px, 14vh, 150px)) calc(var(--marco) + var(--margen)) calc(var(--marco) + var(--pie-libre)); }
