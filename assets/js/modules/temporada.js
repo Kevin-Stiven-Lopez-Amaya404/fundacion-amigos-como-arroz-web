@@ -18,7 +18,8 @@ export function initTemporada() {
 
   const readSnowPreference = () => {
     try {
-      return window.localStorage.getItem(SEASON_CONFIG.storageKey) !== "off";
+      // Por visita (sessionStorage): quien apagó la nieve la vuelve a ver al entrar otra vez.
+      return window.sessionStorage.getItem(SEASON_CONFIG.storageKey) !== "off";
     } catch (error) {
       return true;
     }
@@ -26,7 +27,7 @@ export function initTemporada() {
 
   const saveSnowPreference = (isOn) => {
     try {
-      window.localStorage.setItem(SEASON_CONFIG.storageKey, isOn ? "on" : "off");
+      window.sessionStorage.setItem(SEASON_CONFIG.storageKey, isOn ? "on" : "off");
     } catch (error) {
       /* Almacenamiento no disponible: la preferencia dura solo esta visita. */
     }
@@ -181,10 +182,11 @@ export function initTemporada() {
     // durante la carga la dejaba trabada 3-4 s (Lighthouse, TBT).
     const decorar = () => {
       if (season === "navidad") initAdornosNavidad({ reduceMotion, isSmall });
-      if (canPause && readSnowPreference() && !snowLayers.length) buildSnow();
       pausarFueraDePantalla();
     };
     const cuandoEsteLibre = () => (window.requestIdleCallback ? requestIdleCallback(decorar, { timeout: 1500 }) : setTimeout(decorar, 300));
+    // La nieve (unas decenas de puntos con CSS) sale apenas abre la página, sin esperar videos ni fotos.
+    if (canPause && readSnowPreference()) buildSnow();
     if (document.readyState === "complete") cuandoEsteLibre();
     else window.addEventListener("load", cuandoEsteLibre, { once: true });
     // Sin botón que los detenga (ahorro de datos o sin barra) o con la preferencia apagada, los adornos van quietos.
