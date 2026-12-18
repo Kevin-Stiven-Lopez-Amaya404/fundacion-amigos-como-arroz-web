@@ -205,8 +205,7 @@
       "titulo": "Informe de gestión 2025",
       "descripcion": "Resultados, alianzas, programas e impacto social del año 2025.",
       "archivo": "informes/INFORME-GESTION-FUNDACION-AMIGOS-COMO-ARROZ-2025.pdf",
-      "destacado": true,
-      "archivoAlta": "informes/INFORME-GESTION-FUNDACION-AMIGOS-COMO-ARROZ-2025-ALTA-CALIDAD.pdf"
+      "destacado": true
     },
     {
       "etiqueta": "2024",
@@ -215,8 +214,7 @@
       "estado": "Histórico",
       "titulo": "Informe de gestión 2024",
       "descripcion": "Actividades, beneficiarios, proyectos y gestión institucional del periodo.",
-      "archivo": "informes/INFORME-GESTION-FUNDACION-AMIGOS-COMO-ARROZ-2024.pdf",
-      "archivoAlta": "informes/INFORME-GESTION-FUNDACION-AMIGOS-COMO-ARROZ-2024-ALTA-CALIDAD.pdf"
+      "archivo": "informes/INFORME-GESTION-FUNDACION-AMIGOS-COMO-ARROZ-2024.pdf"
     },
     {
       "etiqueta": "Legal",

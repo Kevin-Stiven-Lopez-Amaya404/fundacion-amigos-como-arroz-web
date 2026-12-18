@@ -55,7 +55,7 @@ assets/
   img/opt/                      Fotos WebP que usa el sitio · img/iconos/ · img/compartir/ (1200 × 630)
   img/{brand,hero,content,team}/ · semilla/ · siembra/ · cosecha/ · psicologia/   Originales (no se publican)
   videos/                       Videos comprimidos · videos/originales/ (no se publican) · videos/subtitulos/
-informes/                       PDF de transparencia (versión web y versión en alta calidad)
+informes/                       PDF de transparencia (se publica la versión web; los originales en alta calidad no)
 test/                           Pruebas unitarias (node:test) y de navegador (test/e2e, Playwright)
 ```
 

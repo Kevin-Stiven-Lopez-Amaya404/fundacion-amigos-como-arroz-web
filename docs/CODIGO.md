@@ -120,7 +120,7 @@ Lee `#site-data` (JSON que Eleventy escribe desde `site.json`): `SITE_DATA`, `CO
   originales nuevos. El relleno del inicio es una imagen ya desenfocada (`…-relleno-480.webp`).
 - **Íconos y compartir:** `npm run iconos` y `npm run compartir` (sharp).
 - **Videos:** comprimidos en `assets/videos/`; originales en `assets/videos/originales/` (no se publican).
-- **PDF:** versión web en la URL de siempre y original como `…-ALTA-CALIDAD.pdf`.
+- **PDF:** se publica la versión web (botón «Descargar PDF»); el original `…-ALTA-CALIDAD.pdf` se queda en el repositorio.
 
 ## 7. Pruebas y calidad
 
