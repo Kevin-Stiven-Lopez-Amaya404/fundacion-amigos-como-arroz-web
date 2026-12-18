@@ -49,6 +49,20 @@ async function revisarPagina(page, url) {
   // La entrada del inicio (GSAP) termina después de 1,2 s; en máquinas lentas axe medía los botones a medio aparecer.
   await page.waitForFunction(() => [...document.querySelectorAll(".hero-actions")].every((e) => getComputedStyle(e).opacity === "1"), null, { timeout: 10000 });
   const desborde = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  // Ningún título parte una palabra en dos líneas (en celular «oportunidades.» quedaba «oportunidade / s.»).
+  const partidas = await page.evaluate(() => [...document.querySelectorAll("main h1, main h2")].flatMap((h) => {
+    const r = document.createRange();
+    return [...h.textContent.matchAll(/\S{5,}/g)].filter((m) => {
+      const tw = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+      for (let n, i = 0; (n = tw.nextNode()); i += n.data.length) {
+        if (m.index >= i && m.index + m[0].length <= i + n.data.length) {
+          r.setStart(n, m.index - i); r.setEnd(n, m.index - i + m[0].length);
+          return new Set([...r.getClientRects()].filter((x) => x.width).map((x) => Math.round(x.top))).size > 1;
+        }
+      }
+      return false;
+    }).map((m) => m[0]);
+  }));
   // El contraste se mide sobre el estado final: sin transiciones a medio camino (con varias pruebas en paralelo,
   // WebKit a veces medía un texto todavía semitransparente).
   await page.addStyleTag({ content: "*, *::before, *::after { transition: none !important; animation: none !important; }" });
@@ -60,6 +74,7 @@ async function revisarPagina(page, url) {
   expect(errores, "errores de consola").toEqual([]);
   expect(fallos, "respuestas 4xx o 5xx").toEqual([]);
   expect(desborde, "desborde horizontal").toBeLessThanOrEqual(0);
+  expect(partidas, "palabras partidas en títulos").toEqual([]);
   expect(graves, "axe: errores serios o críticos").toEqual([]);
 }
 
@@ -309,6 +324,20 @@ test.describe("Navidad", () => {
       [...document.querySelectorAll(".xmas-adorno, .xmas-adorno *, .xmas-ornament, .eyebrow, .program-detail-kicker")].flatMap((n) => [getComputedStyle(n), getComputedStyle(n, "::before"), getComputedStyle(n, "::after")])
         .filter((s) => s.animationName !== "none" && s.animationPlayState !== "paused").length);
     expect(enMovimiento).toBe(0);
+  });
+
+  test("los copitos salen al entrar, sin pulsar nada, aunque antes se hayan apagado", async ({ page, browser }, info) => {
+    await page.goto(NAVIDAD, { waitUntil: "domcontentloaded" });
+    await expect(page.locator(".xmas-snow--pagina")).toHaveCount(1, { timeout: 3000 });
+    await page.locator(".xmas-snow-toggle").evaluate((b) => b.click());
+    await expect(page.locator(".xmas-snow")).toHaveCount(0);
+    // Una visita nueva (otra pestaña) vuelve a traer la nieve.
+    const otra = await browser.newContext({ baseURL: info.project.use.baseURL, viewport: info.project.use.viewport, reducedMotion: "no-preference" });
+    const nueva = await otra.newPage();
+    await nueva.addInitScript(() => sessionStorage.setItem("entrada", "1"));
+    await nueva.goto(NAVIDAD, { waitUntil: "domcontentloaded" });
+    await expect(nueva.locator(".xmas-snow--pagina")).toHaveCount(1, { timeout: 3000 });
+    await otra.close();
   });
 
   test("en celular los adornos no llevan desenfoques", async ({ page }, info) => {

@@ -366,6 +366,8 @@
   }
   .historias a span { background: linear-gradient(90deg, var(--rosa), var(--sol)); transform: scaleX(var(--p, 0)); transform-origin: left; }
   .historias a:focus-visible { outline-offset: 1px; }
+  /* En pantallas táctiles los tramos (12 px, pegados al borde) se tocaban sin querer: solo indicador */
+  @media (pointer: coarse) { .historias a { pointer-events: none; } }
 
   /* Barra flotante en forma de píldora (portada y páginas internas) */
   .site-header {
@@ -1161,7 +1163,8 @@
   /* Páginas de una columna (donar, voluntariado, aliados, transparencia) */
   .pagina-seccion { display: grid; gap: var(--e-4); max-width: 52rem; padding-block: var(--e-8) 0; padding-inline: var(--margen); }
   .pagina-seccion:last-of-type { padding-bottom: clamp(64px, 10vw, 120px); }
-  .pagina-seccion h1 { font-size: var(--t-h2); }
+  /* En celular baja lo justo para que la palabra más larga («oportunidades.») no se parta */
+  .pagina-seccion h1 { font-size: min(var(--t-h2), 7.6vw); }
   .pagina-seccion h2 { font-size: var(--t-h3); }
   .pagina-seccion p { max-width: 62ch; color: var(--texto-2); }
   .pagina-seccion .lead { color: var(--texto); }
@@ -1226,7 +1229,7 @@
   /* Páginas de texto (política de datos, términos) */
   .texto-legal { display: grid; gap: var(--e-4); max-width: 48rem; padding-block: var(--e-8) clamp(64px, 10vw, 120px); padding-inline: var(--margen); }
   .texto-legal-cabeza { display: grid; gap: var(--e-3); margin-bottom: var(--e-4); }
-  .texto-legal h1 { font-size: var(--t-h2); }
+  .texto-legal h1 { font-size: min(var(--t-h2), 7.6vw); }
   .texto-legal h2 { margin-top: var(--e-6); font-size: var(--t-destacado); }
   .texto-legal p, .texto-legal li { color: var(--texto-2); }
   .texto-legal ul { display: grid; gap: var(--e-2); padding-left: var(--e-6); list-style: disc; }
@@ -1259,7 +1262,7 @@
   .cierre-accion p { max-width: 60ch; color: var(--texto-2); }
   .otros-programas { display: grid; gap: var(--e-5); }
   .otros-programas ul { display: grid; gap: var(--e-4); }
-  @media (min-width: 760px) { .otros-programas ul { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 900px) { .otros-programas ul { grid-template-columns: repeat(3, 1fr); } }
   .otros-programas a { display: grid; align-content: start; gap: var(--e-2); height: 100%; padding: var(--e-6); border: 1px solid var(--linea); border-radius: var(--radio); color: var(--texto); text-decoration: none; transition: border-color 180ms ease; }
   .otros-programas a:hover { border-color: var(--texto); }
   .cierre-programa > *, .otros-programas li { min-width: 0; }
