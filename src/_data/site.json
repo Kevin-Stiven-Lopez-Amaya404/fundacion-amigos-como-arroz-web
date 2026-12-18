@@ -139,10 +139,10 @@
         "+ alianzas"
       ],
       "foto": {
-        "src": "assets/img/opt/img-team-directora-480.webp",
-        "srcset": "assets/img/opt/img-team-directora-480.webp 480w, assets/img/opt/img-team-directora-919.webp 919w",
-        "ancho": 720,
-        "alto": 817
+        "src": "assets/img/opt/img-team-directora-2026-480.webp",
+        "srcset": "assets/img/opt/img-team-directora-2026-480.webp 480w, assets/img/opt/img-team-directora-2026-960.webp 960w, assets/img/opt/img-team-directora-2026-1046.webp 1046w",
+        "ancho": 1046,
+        "alto": 1107
       },
       "alt": "Moira Quintero, directora de la Fundación Amigos Como Arroz"
     },
