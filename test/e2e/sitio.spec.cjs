@@ -102,6 +102,14 @@ test("menú: abre, guarda el foco y cierra con Escape", async ({ page, isMobile 
   await expect(boton).toBeFocused();
 });
 
+// iPhone: sin viewport-fit=cover, env(safe-area-inset-*) vale 0 y la barra flotante queda sobre el gesto de inicio.
+test("en iPhone la barra respeta la zona segura (viewport-fit=cover)", async ({ page }) => {
+  for (const url of PAGINAS) {
+    await page.goto(url, { waitUntil: "domcontentloaded" });
+    await expect(page.locator("meta[name=viewport]"), url).toHaveAttribute("content", /viewport-fit=cover/);
+  }
+});
+
 test("formulario: errores, autorización y mensaje de WhatsApp", async ({ page }) => {
   await ir(page, "index.html?temporada=off");
   await page.evaluate(() => {

@@ -130,7 +130,8 @@
     --e-7: 32px;
     --e-8: 48px;
 
-    --margen: clamp(18px, 5vw, 80px);
+    /* iPhone en horizontal: el texto nunca queda bajo la isla o el notch (viewport-fit=cover) */
+    --margen: max(clamp(18px, 5vw, 80px), env(safe-area-inset-left), env(safe-area-inset-right));
     --marco: clamp(8px, 1.1vw, 16px);
     --barra: 16px; /* aire arriba (la barra vive abajo) */
     --pildora: 60px;
@@ -532,7 +533,7 @@
   /* Chat (se abre desde la píldora) */
   .chatbot-panel {
     position: fixed;
-    right: 16px;
+    right: max(16px, env(safe-area-inset-right));
     bottom: calc(var(--pildora) + 34px + env(safe-area-inset-bottom));
     z-index: 1250;
     display: grid;
@@ -546,7 +547,7 @@
     overflow: hidden;
   }
   @media (max-width: 759px) {
-    .chatbot-panel { left: 12px; right: 12px; width: auto; height: min(600px, calc(100svh - 120px)); }
+    .chatbot-panel { left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); width: auto; height: min(600px, calc(100svh - 120px)); }
   }
   .chatbot-head { display: flex; align-items: center; gap: var(--e-3); padding: 14px 14px 14px 18px; border-bottom: 1px solid var(--linea); }
   .chatbot-head > div { display: grid; margin-right: auto; }
@@ -1237,7 +1238,7 @@
   .aviso-revision { padding: var(--e-4); border: 2px dashed var(--cifra); border-radius: var(--radio-s); background: var(--grafito); font-size: var(--t-etiqueta); }
 
   /* Aviso de cookies: abajo a la izquierda, sin tapar la barra; Aceptar y Rechazar con el mismo peso */
-  .aviso-cookies { position: fixed; left: 12px; right: 12px; bottom: calc(var(--pie-libre) + 8px); z-index: 1300; display: grid; gap: var(--e-3); max-width: 26rem; padding: var(--e-5); border: 1px solid var(--linea); border-radius: var(--radio); background: var(--tinta); box-shadow: var(--sombra); font-size: var(--t-etiqueta); }
+  .aviso-cookies { position: fixed; left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); bottom: calc(var(--pie-libre) + 8px); z-index: 1300; display: grid; gap: var(--e-3); max-width: 26rem; padding: var(--e-5); border: 1px solid var(--linea); border-radius: var(--radio); background: var(--tinta); box-shadow: var(--sombra); font-size: var(--t-etiqueta); }
   .aviso-cookies-titulo { font-weight: 700; font-size: var(--t-cuerpo); }
   .aviso-cookies-botones { display: flex; flex-wrap: wrap; gap: var(--e-2); }
   .aviso-cookies-botones .btn { flex: 1; }
