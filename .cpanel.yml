@@ -1,0 +1,7 @@
+---
+# cPanel → Git Version Control → «Deploy HEAD Commit» copia la página compilada (carpeta sitio/) a public_html.
+# No borra nada en public_html: .well-known (SSL), cgi-bin, .user.ini y php.ini se quedan.
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/ifundaci3/public_html/
+    - /bin/cp -R sitio/. $DEPLOYPATH
