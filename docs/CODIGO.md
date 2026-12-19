@@ -80,7 +80,7 @@ Lee `#site-data` (JSON que Eleventy escribe desde `site.json`): `SITE_DATA`, `CO
 
 | Módulo | Qué hace |
 |---|---|
-| `entrada.js` | Pantalla de entrada (solo pantallas ≥ 900 px y primera visita): se cierra sola a los 1,2 s desde que empezó la carga, o con scroll, toque, clic, tecla o «Saltar al contenido». Avisa con `entrada:cerrada`. |
+| `entrada.js` | Video del homenaje a los señores Roa a pantalla completa (computador y celular desde HU35; primera visita de la sesión; no con movimiento reducido, ahorro de datos ni robots). Se cierra con «Entrar a la página», Escape, la rueda del ratón, «Saltar al contenido» o al terminar el video. Avisa con `entrada:cerrada`. |
 | `menu.js` | Panel del menú como diálogo (con `foco.js`): foco dentro, Escape y fondo cierran, `aria-expanded`. |
 | `foco.js` | `atraparFoco(panel, boton)`: Tab y Mayús+Tab en círculo dentro del panel. |
 | `active-section.js` | `.active` en el enlace de la sección visible. |

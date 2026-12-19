@@ -1,6 +1,6 @@
 // Entrada: el video del homenaje a los señores Roa, con «Entrar a la página» para pasar cuando se quiera.
-// La decide un script en el <head> (clase con-entrada) para que no parpadee la página: solo en computador, una vez
-// por sesión, nunca con movimiento reducido, ahorro de datos ni enlace a una sección. Se cierra con «Entrar a la
+// La decide un script en el <head> (clase con-entrada) para que no parpadee la página: en computador y en celular,
+// una vez por sesión, nunca con movimiento reducido, ahorro de datos ni enlace a una sección. Se cierra con «Entrar a la
 // página», con Escape, con la rueda del ratón, con «Saltar al contenido» o cuando el video termina.
 import { atraparFoco } from "./foco.js";
 

@@ -124,7 +124,7 @@ La portada escribe `whatsapp` y `whatsappLabel` en `<script type="application/js
 |---|---|
 | `config.js` | Selectores, preferencias de movimiento (`shouldLimitMotion`) y contacto. |
 | `menu.js` | Menú hamburguesa: abrir/cerrar, foco en la primera entrada, Escape, `aria-expanded`. |
-| `entrada.js` | Pantalla de entrada (solo pantallas grandes, se cierra sola). |
+| `entrada.js` | Video del homenaje a los señores Roa al entrar, en computador y celular, con «Entrar a la página». |
 | `active-section.js` | Marca en el menú la sección visible. |
 | `reveal.js` | Aparición de `.reveal` (escalonada entre los que entran juntos) y contadores `data-counter`. |
 | `encaje.js` | Fotos enteras con relleno desenfocado en las cajas de forma fija (también en las páginas internas, vía `interna.js`). |
