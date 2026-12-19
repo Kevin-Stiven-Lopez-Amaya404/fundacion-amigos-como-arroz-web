@@ -110,8 +110,9 @@ regalos y una campana en la campaña; un regalito en cada botón Donar; y un ado
 Fundación, acebo en Historia, velitas en Testimonios, copos en Actividades, estrella de Belén con luces y nieve en Sede
 Espinal, guirnalda en Momentos, gorritos en Equipo, muñeco de nieve en Contacto y pinos nevados en el pie. Los dibujos son SVG propios
 (`assets/js/modules/navidad-svg.js`), los pone `navidad-adornos.js` y se animan con CSS en `navidad.css`. Son
-decorativos (`aria-hidden`, sin clics). El botón «Animaciones» de la barra detiene la nieve y todos los adornos (y
-se recuerda); con «reducir movimiento» o con ahorro de datos se ven quietos desde el inicio.
+decorativos (`aria-hidden`, sin clics). La nieve sale siempre apenas abre la página, sin botón para quitarla
+(HU34, lo pidió la fundación); con «reducir movimiento» no hay nieve y los adornos se ven quietos, y con ahorro de
+datos tampoco hay nieve.
 
 ## Correo con dominio propio
 
