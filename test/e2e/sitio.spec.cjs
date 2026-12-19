@@ -319,33 +319,11 @@ test.describe("Navidad", () => {
     await expect(donar.locator(".xmas-adorno")).toHaveCount(0);
   });
 
-  test("el botón Animaciones detiene toda la decoración navideña", async ({ page }) => {
-    await ir(page, NAVIDAD);
-    const boton = page.locator(".xmas-snow-toggle");
-    // En celular vive en el menú cerrado (oculto): se comprueba su texto, que es su nombre.
-    await expect(boton).toHaveText("Animaciones");
-    await expect(boton).toHaveAttribute("aria-pressed", "true");
-    await boton.evaluate((b) => b.click());
-    await expect(boton).toHaveAttribute("aria-pressed", "false");
-    await expect(page.locator(".xmas-snow")).toHaveCount(0);
-    const enMovimiento = await page.evaluate(() =>
-      [...document.querySelectorAll(".xmas-adorno, .xmas-adorno *, .xmas-ornament, .eyebrow, .program-detail-kicker")].flatMap((n) => [getComputedStyle(n), getComputedStyle(n, "::before"), getComputedStyle(n, "::after")])
-        .filter((s) => s.animationName !== "none" && s.animationPlayState !== "paused").length);
-    expect(enMovimiento).toBe(0);
-  });
-
-  test("los copitos salen al entrar, sin pulsar nada, aunque antes se hayan apagado", async ({ page, browser }, info) => {
+  test("los copitos salen al entrar y no hay botón para quitarlos", async ({ page }) => {
     await page.goto(NAVIDAD, { waitUntil: "domcontentloaded" });
     await expect(page.locator(".xmas-snow--pagina")).toHaveCount(1, { timeout: 3000 });
-    await page.locator(".xmas-snow-toggle").evaluate((b) => b.click());
-    await expect(page.locator(".xmas-snow")).toHaveCount(0);
-    // Una visita nueva (otra pestaña) vuelve a traer la nieve.
-    const otra = await browser.newContext({ baseURL: info.project.use.baseURL, viewport: info.project.use.viewport, reducedMotion: "no-preference" });
-    const nueva = await otra.newPage();
-    await nueva.addInitScript(() => sessionStorage.setItem("entrada", "1"));
-    await nueva.goto(NAVIDAD, { waitUntil: "domcontentloaded" });
-    await expect(nueva.locator(".xmas-snow--pagina")).toHaveCount(1, { timeout: 3000 });
-    await otra.close();
+    await expect(page.locator(".xmas-snow-toggle")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Animaciones" })).toHaveCount(0);
   });
 
   test("en celular los adornos no llevan desenfoques", async ({ page }, info) => {

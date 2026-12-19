@@ -1,12 +1,11 @@
-// Decoración de la temporada (nieve, botón para pausarla y cuenta regresiva). La temporada la decide
+// Decoración de la temporada (nieve y cuenta regresiva). La temporada la decide
 // seasonal.js en el <head> (atributo data-season); este módulo llega diferido con main.js e interna.js.
 import { initAdornosNavidad } from "./navidad-adornos.js";
 
 const SEASON_CONFIG = {
   // Copos simultáneos. En móvil se usa la versión reducida. «fotos»: sobre las fotos de portada; «pagina»: en toda
   // la página, detrás del contenido (se ven en los espacios claros y nunca tapan texto ni formularios).
-  snowflakes: { fotos: { desktop: 22, mobile: 10 }, pagina: { desktop: 26, mobile: 12 } },
-  storageKey: "fac-nieve"
+  snowflakes: { fotos: { desktop: 22, mobile: 10 }, pagina: { desktop: 26, mobile: 12 } }
 };
 
 export function initTemporada() {
@@ -15,23 +14,6 @@ export function initTemporada() {
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const isSmall = window.matchMedia("(max-width: 760px)");
-
-  const readSnowPreference = () => {
-    try {
-      // Por visita (sessionStorage): quien apagó la nieve la vuelve a ver al entrar otra vez.
-      return window.sessionStorage.getItem(SEASON_CONFIG.storageKey) !== "off";
-    } catch (error) {
-      return true;
-    }
-  };
-
-  const saveSnowPreference = (isOn) => {
-    try {
-      window.sessionStorage.setItem(SEASON_CONFIG.storageKey, isOn ? "on" : "off");
-    } catch (error) {
-      /* Almacenamiento no disponible: la preferencia dura solo esta visita. */
-    }
-  };
 
   // Muestra los bloques marcados con data-season-only="navidad" (vienen con hidden en el HTML).
   const revealSeasonBlocks = () => {
@@ -92,46 +74,6 @@ export function initTemporada() {
     else delete document.documentElement.dataset.xmasQuieto;
   };
 
-  // Botón «Animaciones»: detiene la nieve y todos los adornos (WCAG 2.2.2: todo movimiento de más de 5 s debe
-  // poder detenerse). La preferencia se guarda con la clave de siempre.
-  const buildSnowToggle = () => {
-    const menu = document.querySelector(".site-header .nav-list");
-    if (!menu || reduceMotion.matches || saveData || menu.querySelector(".xmas-snow-toggle")) return;
-
-    const button = document.createElement("button");
-    button.type = "button";
-    // Va dentro del menú con el estilo de Compartir: la píldora no crece ni se desborda.
-    button.className = "nav-compartir xmas-snow-toggle";
-    button.innerHTML =
-      '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">' +
-      '<path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17M9.2 3.6 12 5.8l2.8-2.2M9.2 20.4 12 18.2l2.8 2.2M3.6 10.4l2.9 1.6-2.9 1.6M20.4 10.4 17.5 12l2.9 1.6"/></svg>' +
-      '<span class="xmas-snow-toggle-text"></span>';
-
-    // Botón de alternar: su nombre es «Animaciones» y aria-pressed dice si están activas (el texto visible es el nombre).
-    button.querySelector(".xmas-snow-toggle-text").textContent = "Animaciones";
-    const render = (isOn) => button.setAttribute("aria-pressed", String(isOn));
-
-    // Estado propio (no la nieve): en páginas sin fotos donde cae nieve, el botón igual debe poder pausar.
-    let isOn = !("xmasQuieto" in document.documentElement.dataset);
-    button.addEventListener("click", () => {
-      isOn = !isOn;
-      if (isOn) {
-        buildSnow();
-      } else {
-        removeSnow();
-      }
-      setAdornosQuietos(!isOn);
-      saveSnowPreference(isOn);
-      render(isOn);
-    });
-
-    render(isOn);
-    const item = document.createElement("li");
-    item.className = "nav-item--nieve";
-    item.append(button);
-    menu.append(item);
-  };
-
   // Cuenta regresiva con la tradición colombiana: Novena (16-24 dic), Navidad y Año Nuevo.
   const updateCountdown = () => {
     const targets = document.querySelectorAll("[data-xmas-countdown]");
@@ -176,8 +118,6 @@ export function initTemporada() {
 
   const init = () => {
     revealSeasonBlocks();
-    // La nieve solo aparece si hay dónde poner su botón de pausa.
-    const canPause = Boolean(document.querySelector(".site-header .nav-list"));
     // Los adornos se crean cuando la página ya cargó y el navegador está libre: en celulares modestos crearlos
     // durante la carga la dejaba trabada 3-4 s (Lighthouse, TBT).
     const decorar = () => {
@@ -185,21 +125,18 @@ export function initTemporada() {
       pausarFueraDePantalla();
     };
     const cuandoEsteLibre = () => (window.requestIdleCallback ? requestIdleCallback(decorar, { timeout: 1500 }) : setTimeout(decorar, 300));
-    // La nieve (unas decenas de puntos con CSS) sale apenas abre la página, sin esperar videos ni fotos.
-    if (canPause && readSnowPreference()) buildSnow();
+    // La nieve (unas decenas de puntos con CSS) sale siempre apenas abre la página, sin esperar videos ni fotos
+    // y sin botón para quitarla (lo pidió la fundación). Solo no sale con «reducir movimiento» o ahorro de datos.
+    buildSnow();
     if (document.readyState === "complete") cuandoEsteLibre();
     else window.addEventListener("load", cuandoEsteLibre, { once: true });
-    // Sin botón que los detenga (ahorro de datos o sin barra) o con la preferencia apagada, los adornos van quietos.
-    if (saveData || !canPause || !readSnowPreference()) setAdornosQuietos(true);
-    buildSnowToggle();
+    // Con ahorro de datos los adornos van quietos.
+    if (saveData) setAdornosQuietos(true);
     updateCountdown();
 
     // Si el usuario activa "reducir movimiento" con la página abierta, se retira la nieve.
     reduceMotion.addEventListener?.("change", (event) => {
-      if (event.matches) {
-        removeSnow();
-        document.querySelector(".xmas-snow-toggle")?.remove();
-      }
+      if (event.matches) removeSnow();
     });
   };
 

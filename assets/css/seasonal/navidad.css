@@ -106,10 +106,6 @@
   .xmas-campaign .xmas-flake { background: rgb(233 176 26 / 0.55); }
   .xmas-campaign .xmas-flake:nth-child(3n) { background: rgb(224 36 94 / 0.35); }
 
-  /* Botón para pausar la nieve (lo crea temporada.js). Va en el menú de la barra, junto a Compartir, y toma su
-     estilo (.nav-compartir): ícono en escritorio, fila con texto en el menú del celular. */
-  .nav-item--nieve .xmas-snow-toggle { border-top: 0; margin-top: 0; }
-  .xmas-snow-toggle[aria-pressed="false"] { color: var(--texto-3); }
 
   /* ===== Adornos dibujados (los crea assets/js/modules/navidad-adornos.js) ===== */
   .xmas-adorno { pointer-events: none; }
@@ -154,7 +150,7 @@
   /* Sección fuera de pantalla (temporada.js): sus adornos y su nieve no gastan procesador */
   [data-xmas-fuera] :is(.xmas-adorno, .xmas-adorno *, .xmas-flake, .xmas-ornament) { animation-play-state: paused !important; }
 
-  /* Botón «Animaciones» apagado (o ahorro de datos): todo queda donde está */
+  /* Ahorro de datos: los adornos quedan donde están */
   html[data-xmas-quieto] :is(.xmas-adorno, .xmas-adorno *, .xmas-ornament),
   html[data-xmas-quieto] :is(.eyebrow, .program-detail-kicker)::before { animation-play-state: paused !important; }
 
@@ -192,6 +188,6 @@
     :is(.eyebrow, .program-detail-kicker)::before { animation: none !important; }
   }
   @media print {
-    .xmas-snow, .xmas-luces, .xmas-snow-toggle { display: none; }
+    .xmas-snow, .xmas-luces { display: none; }
   }
 }
