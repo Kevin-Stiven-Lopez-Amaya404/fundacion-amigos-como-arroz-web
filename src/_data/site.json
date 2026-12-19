@@ -163,6 +163,22 @@
       "alt": "Laura Daniela Tovar, coordinadora de programas de la Fundación Amigos Como Arroz"
     },
     {
+      "nombre": "Melba Charry",
+      "cargo": "Coordinadora de proyectos",
+      "descripcion": "Coordina la formulación, la ejecución y el seguimiento de los proyectos de la fundación.",
+      "etiquetas": [
+        "Proyectos",
+        "Seguimiento"
+      ],
+      "foto": {
+        "src": "assets/img/opt/img-team-melba-charry-480.webp",
+        "srcset": "assets/img/opt/img-team-melba-charry-480.webp 480w, assets/img/opt/img-team-melba-charry-957.webp 957w",
+        "ancho": 957,
+        "alto": 1083
+      },
+      "alt": "Melba Charry, coordinadora de proyectos de la Fundación Amigos Como Arroz"
+    },
+    {
       "nombre": "Andrés Cabrera",
       "cargo": "Acompañamiento",
       "descripcion": "Impulsa el bienestar emocional, el acompañamiento familiar y el enfoque psicosocial.",
@@ -193,22 +209,6 @@
         "alto": 1448
       },
       "alt": "Karol Rodriguez, de apoyo y gestión en la Fundación Amigos Como Arroz"
-    },
-    {
-      "nombre": "Melba Charry",
-      "cargo": "Coordinadora de proyectos",
-      "descripcion": "Coordina la formulación, la ejecución y el seguimiento de los proyectos de la fundación.",
-      "etiquetas": [
-        "Proyectos",
-        "Seguimiento"
-      ],
-      "foto": {
-        "src": "assets/img/opt/img-team-melba-charry-480.webp",
-        "srcset": "assets/img/opt/img-team-melba-charry-480.webp 480w, assets/img/opt/img-team-melba-charry-957.webp 957w",
-        "ancho": 957,
-        "alto": 1083
-      },
-      "alt": "Melba Charry, coordinadora de proyectos de la Fundación Amigos Como Arroz"
     }
   ],
   "documentos": [
