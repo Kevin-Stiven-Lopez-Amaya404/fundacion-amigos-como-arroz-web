@@ -21,7 +21,7 @@ import {
   indexable,
   ngoLd
 } from "../lib/sitio.mjs";
-import { armarPregunta, LIMITES } from "../api/chat.mjs";
+import { armarPregunta, origenPermitido, dentroDelLimite, LIMITES } from "../api/chat.mjs";
 import { armarContexto } from "../api/_contexto.mjs";
 import { responder } from "../assets/js/modules/respuestas.js";
 
@@ -127,6 +127,29 @@ test("chat: armarPregunta valida y arma el texto", () => {
   const dos = armarPregunta({ messages: [{ role: "user", text: "Hola" }, { role: "assistant", text: "¡Hola!" }, { role: "user", text: "¿Horarios?" }] }).texto;
   assert.match(dos, /Visitante: Hola/);
   assert.match(dos, /Pregunta actual del visitante:\n¿Horarios\?/);
+});
+
+test("chat: solo responde al dominio y a los despliegues propios", () => {
+  const prod = { VERCEL_ENV: "production", VERCEL_URL: "landign-abc123-equipo.vercel.app" };
+  assert.ok(origenPermitido("https://fundacionamigoscomoarroz.com", prod));
+  assert.ok(origenPermitido("https://landign-abc123-equipo.vercel.app", prod));
+  assert.ok(!origenPermitido("https://landign-ajeno.vercel.app", prod), "otro proyecto de Vercel no entra");
+  assert.ok(!origenPermitido("http://localhost:8080", prod), "localhost no entra en producción");
+  assert.ok(!origenPermitido("https://fundacionamigoscomoarroz.com.evil.com", prod));
+  assert.ok(!origenPermitido("", prod));
+  assert.ok(origenPermitido("http://localhost:8080", { VERCEL_ENV: "development" }));
+});
+
+test("chat: el límite no se reinicia al llenarse y tiene tope global", () => {
+  let t = 1e12;
+  for (let i = 0; i < LIMITES.porMinuto; i++) assert.ok(dentroDelLimite("1.1.1.1", t));
+  assert.ok(!dentroDelLimite("1.1.1.1", t), "la IP pasa su límite");
+  t += 120_000;
+  for (let i = 0; i < LIMITES.globalPorMinuto - 1; i++) assert.ok(dentroDelLimite(`ip-${i}`, t));
+  assert.ok(dentroDelLimite("2.2.2.2", t));
+  assert.ok(!dentroDelLimite("3.3.3.3", t), "tope global por minuto");
+  t += 120_000;
+  assert.ok(dentroDelLimite("1.1.1.1", t), "pasado el minuto vuelve a responder");
 });
 
 test("chat: el contexto sale de site.json y no inventa datos", () => {

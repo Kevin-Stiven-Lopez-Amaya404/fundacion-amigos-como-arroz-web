@@ -107,8 +107,10 @@ Lee `#site-data` (JSON que Eleventy escribe desde `site.json`): `SITE_DATA`, `CO
 ## 5. Asistente con Claude (`api/`)
 
 - **`api/chat.mjs`** (`POST /api/chat`): SDK oficial `@anthropic-ai/sdk`, modelo `claude-haiku-5-5`,
-  `max_tokens: 400`, prompt del sistema con caché. Solo `POST`, solo desde el dominio, `landign*.vercel.app` o
-  `localhost`, máximo 8 mensajes por minuto e IP (en memoria; cómo pasarlo a Upstash está en el código), cuerpo
+  `max_tokens: 400`, prompt del sistema con caché. Solo `POST`, solo desde el dominio, `landign.vercel.app` y los
+  despliegues de este proyecto (`VERCEL_URL`, `VERCEL_BRANCH_URL`); `localhost` solo fuera de producción. Máximo 8
+  mensajes por minuto e IP y 30 por minuto en total por instancia (en memoria; cómo pasarlo a Upstash está en el
+  código; al llenarse solo borra las IP inactivas), cuerpo
   de máximo 8 KB, 1 a 600 caracteres por mensaje y 8 turnos. `CHAT_ACTIVO=false` lo apaga. Los registros no
   guardan el texto de los usuarios.
 - **`api/_contexto.mjs`:** arma las instrucciones y los datos desde `site.json` (`armarContexto`), con la regla
