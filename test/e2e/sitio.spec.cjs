@@ -210,7 +210,6 @@ test("Quiénes somos: la historia completa y el equipo", async ({ page }) => {
 });
 
 test("entrada: el video del homenaje arranca y «Entrar a la página» lleva al inicio", async ({ browser }, info) => {
-  test.skip(info.project.use.viewport.width < 900, "la entrada solo sale en computador");
   // Contexto propio: sin la marca de entrada «vista» que ponen las demás pruebas.
   const contexto = await browser.newContext({ baseURL: info.project.use.baseURL, viewport: info.project.use.viewport, reducedMotion: "no-preference" });
   const page = await contexto.newPage();
