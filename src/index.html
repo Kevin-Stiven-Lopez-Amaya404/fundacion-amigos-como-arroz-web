@@ -323,22 +323,25 @@ canonical: /
         </article>
 
         <article class="historia timeline-item">
-          <img style="--encuadre: 50% 75%"
-            src="assets/img/opt/img-content-logro-cierre-480.webp"
-            srcset="assets/img/opt/img-content-logro-cierre-480.webp 480w, assets/img/opt/img-content-logro-cierre-720.webp 720w"
+          <img
+            src="assets/img/opt/img-content-cierre-2026-panorama-480.webp"
+            srcset="assets/img/opt/img-content-cierre-2026-panorama-480.webp 480w, assets/img/opt/img-content-cierre-2026-panorama-960.webp 960w, assets/img/opt/img-content-cierre-2026-panorama-1600.webp 1600w"
             sizes="(max-width: 759px) 78vw, 440px"
-            alt="Familias en la salida de la Media Maratón Bambuquera Kids, en Neiva"
+            alt="Familias llenan el salón para ver la presentación navideña de la fundación"
             loading="lazy"
             decoding="async"
-            width="720"
-            height="1280"
+            width="1600"
+            height="872"
           />
-          {#- Al compilar después de diciembre de 2026 deja de decir «próximamente» y pasa a pasado. #}
-          {%- set cierrePendiente = fechas.mesActual <= "2026-12" %}
-          <span class="timeline-date">Diciembre 2026{% if cierrePendiente %} · próximamente{% endif %}</span>
+          <div class="timeline-fotos">
+            <img src="assets/img/opt/img-content-cierre-2026-renos-480.webp" alt="Niñas vestidas de renos, con trajes rojos, antes de bailar" loading="lazy" decoding="async" width="480" height="270" />
+            <img src="assets/img/opt/img-content-cierre-2026-duendes-480.webp" alt="Niñas vestidas de duendes cargan cajas de regalo" loading="lazy" decoding="async" width="480" height="270" />
+            <img src="assets/img/opt/img-content-cierre-2026-escenario-480.webp" alt="Una niña baila entre regalos frente al público y el pesebre" loading="lazy" decoding="async" width="480" height="360" />
+          </div>
+          <span class="timeline-date">Diciembre 2026</span>
           <h3>Cierre de año</h3>
           <p>
-            {{ "Celebraremos" if cierrePendiente else "Celebramos" }} los aprendizajes, la permanencia, el liderazgo y el compromiso de los
+            Cerramos el año con una presentación navideña ante las familias. Celebramos los aprendizajes, la permanencia, el liderazgo y el compromiso de los
             participantes, voluntarios, familias y aliados.
           </p>
         </article>
@@ -479,12 +482,12 @@ canonical: /
         <article class="pantalla program-card" aria-labelledby="programa-psicosocial">
           <div class="pantalla-fondo" aria-hidden="true">
             <img
-              src="assets/img/opt/psicologia-3-960.webp"
-              srcset="assets/img/opt/psicologia-3-480.webp 480w, assets/img/opt/psicologia-3-960.webp 960w, assets/img/opt/psicologia-3-1600.webp 1600w"
+              src="assets/img/opt/psicologia-2026-03-taller-jovenes-960.webp"
+              srcset="assets/img/opt/psicologia-2026-03-taller-jovenes-480.webp 480w, assets/img/opt/psicologia-2026-03-taller-jovenes-960.webp 960w, assets/img/opt/psicologia-2026-03-taller-jovenes-1280.webp 1280w"
               sizes="100vw"
               alt=""
-              width="1600"
-              height="1067"
+              width="1280"
+              height="856"
               loading="lazy"
               decoding="async"
             />
