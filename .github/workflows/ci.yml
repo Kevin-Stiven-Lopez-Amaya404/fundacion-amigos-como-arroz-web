@@ -36,3 +36,73 @@ jobs:
           node scripts/servir.mjs _site 8180 &
           sleep 2
           CHROME_PATH="$(node -e "console.log(require('@playwright/test').chromium.executablePath())")" npm run lighthouse -- --aviso --veces=1
+
+  # Publica en el hosting de mi.com.co (cPanel) cada push a main que pase las pruebas:
+  # actualiza la rama despliegue-micomco (sitio/ = _site/ + .htaccess) y le pide a cPanel que la copie a public_html.
+  micomco:
+    needs: sitio
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency: micomco
+    permissions:
+      contents: write
+    env:
+      CPANEL: https://iris.hello.co:2083
+      CPANEL_USER: ifundaci3
+      REPO_CPANEL: /home/ifundaci3/repositories/landign-despliegue
+      SITIO_URL: https://fundacionamigoscomoarroz.com
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # el sitemap usa la fecha del último commit de cada archivo
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Actualizar la rama despliegue-micomco
+        id: rama
+        run: |
+          git fetch origin despliegue-micomco
+          git worktree add ../despliegue origin/despliegue-micomco
+          cd ../despliegue
+          cp sitio/.htaccess ../htaccess
+          git rm -rq sitio
+          mkdir sitio
+          cp -R "$GITHUB_WORKSPACE/_site/." sitio/
+          cp ../htaccess sitio/.htaccess
+          git add -A sitio
+          if git diff --cached --quiet; then
+            echo "Sin cambios en la página compilada."; echo "cambios=no" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Despliegue mi.com.co: página compilada desde main (${GITHUB_SHA::7})"
+          git push origin HEAD:despliegue-micomco
+          echo "cambios=si" >> "$GITHUB_OUTPUT"
+      - name: Desplegar en cPanel
+        if: steps.rama.outputs.cambios == 'si'
+        env:
+          CPANEL_TOKEN: ${{ secrets.CPANEL_TOKEN }}
+        run: |
+          test -n "$CPANEL_TOKEN" || { echo "::error::Falta el secreto CPANEL_TOKEN"; exit 1; }
+          uapi() {
+            r=$(curl -sS --fail -H "Authorization: cpanel $CPANEL_USER:$CPANEL_TOKEN" "$CPANEL/execute/$1") || return 1
+            echo "$r" | jq -c '{status, errors}'
+            [ "$(echo "$r" | jq .status)" = 1 ]
+          }
+          repo=$(jq -rn --arg v "$REPO_CPANEL" '$v|@uri')
+          uapi "VersionControl/update?repository_root=$repo&branch=despliegue-micomco"
+          uapi "VersionControlDeployment/create?repository_root=$repo"
+      - name: Comprobar el sitio en vivo
+        if: steps.rama.outputs.cambios == 'si'
+        run: |
+          esperado=$(sha256sum _site/index.html | cut -d' ' -f1)
+          for i in $(seq 1 30); do
+            vivo=$(curl -sS "$SITIO_URL/?v=$GITHUB_SHA-$i" | sha256sum | cut -d' ' -f1)
+            [ "$vivo" = "$esperado" ] && { echo "Publicado en $SITIO_URL"; exit 0; }
+            sleep 10
+          done
+          echo "::error::$SITIO_URL no sirve todavía la página nueva"; exit 1
