@@ -55,7 +55,6 @@ test("fechas: años desde septiembre de 2007 y mes actual", () => {
   assert.equal(calcularFechas(new Date(2026, 8, 1)).aniosFundacion, 19); // septiembre de 2026
   assert.equal(calcularFechas(new Date(2027, 0, 5)).mesActual, "2027-01");
   assert.equal(calcularFechas(new Date(2027, 0, 5)).iso, "2027-01-05");
-  assert.ok("2027-01" > "2026-12", "«próximamente» se apaga cuando el mes actual pasa a diciembre de 2026");
 });
 
 test("convocatorias abiertas según abre y cierra", () => {

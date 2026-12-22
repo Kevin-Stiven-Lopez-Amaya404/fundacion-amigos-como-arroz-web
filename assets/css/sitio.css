@@ -860,6 +860,10 @@
   .timeline-item p { font-size: var(--t-cuerpo); color: var(--crema-texto-2); }
   .timeline-date { order: -1; font-family: var(--f-mono); font-size: var(--t-nota); letter-spacing: 0.1em; text-transform: uppercase; color: var(--crema-texto-2); }
   .timeline-item > img { order: -2; }
+  /* Cierre de año: cinco miniaturas bajo la foto principal, tres cuadradas arriba y dos más anchas abajo */
+  .timeline-fotos { order: -2; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: -2px 0 8px; }
+  .timeline-fotos img { grid-column: span 2; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+  .timeline-fotos img:nth-child(n + 4) { grid-column: span 3; aspect-ratio: 3 / 2; }
   .timeline-item:last-child .timeline-date { color: var(--rosa-boton); }
 
   /* Equipo */
