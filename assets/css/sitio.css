@@ -1155,6 +1155,15 @@
     .espinal-pieza--vertical .espinal-medio { max-height: none; }
   }
 
+  /* Momentos de donación (inicio): texto y video lado a lado en escritorio; el marco tiene la proporción del video */
+  .donaciones-grid { display: grid; gap: var(--e-6); align-items: center; }
+  .donaciones-grid .encabezado { margin-bottom: 0; }
+  .donaciones-section .espinal-medio { aspect-ratio: 832 / 438; }
+  @media (min-width: 900px) {
+    .donaciones-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+    .donaciones-grid .espinal-pieza--video { grid-column: auto; } /* en Espinal ocupa dos columnas */
+  }
+
   .sede-service-grid .program-card { display: grid; grid-template-columns: 1fr; gap: var(--e-2); padding: 22px 0; border-bottom: 1px solid var(--linea); }
   @media (min-width: 760px) { .sede-service-grid .program-card { grid-template-columns: 22rem 1fr; align-items: baseline; } }
   .sede-service-grid .program-card h3 { font-family: var(--f-texto); font-size: var(--t-destacado); font-weight: 600; text-transform: none; letter-spacing: -0.02em; line-height: 1.15; }
