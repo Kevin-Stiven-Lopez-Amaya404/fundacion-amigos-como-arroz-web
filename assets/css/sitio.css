@@ -768,7 +768,9 @@
 
   /* Sede Espinal: foto a sangre con la palabra gigante */
   .sede-espinal-section { justify-items: center; align-content: space-between; gap: var(--e-7); padding-top: clamp(36px, 6vh, 72px); text-align: center; }
-  .sede-espinal-section .pantalla-fondo::after { background: linear-gradient(180deg, rgb(12 20 28 / 0.6) 0%, rgb(12 20 28 / 0.35) 22%, rgb(12 20 28 / 0.86) 35%, rgb(12 20 28 / 0.96) 65%); }
+  /* Velo más suave para que se vea la foto; la sombra del texto mantiene la lectura sobre las zonas claras */
+  .sede-espinal-section .pantalla-fondo::after { background: linear-gradient(180deg, rgb(12 20 28 / 0.45) 0%, rgb(12 20 28 / 0.15) 22%, rgb(12 20 28 / 0.5) 40%, rgb(12 20 28 / 0.72) 75%); }
+  .sede-espinal-copy { text-shadow: 0 1px 3px rgb(12 20 28 / 0.9), 0 0 18px rgb(12 20 28 / 0.6); }
   @media (max-width: 899px) {
     .sede-espinal-section .pantalla-fondo { bottom: auto; }
     .sede-espinal-section .pantalla-fondo img { height: auto; }
@@ -1153,6 +1155,15 @@
     .espinal-pieza--video { grid-column: 1 / span 2; }
     .espinal-pieza--vertical { grid-column: 3; grid-row: 1 / span 2; }
     .espinal-pieza--vertical .espinal-medio { max-height: none; }
+  }
+
+  /* Momentos de donación (inicio): texto y video lado a lado en escritorio; el marco tiene la proporción del video */
+  .donaciones-grid { display: grid; gap: var(--e-6); align-items: center; }
+  .donaciones-grid .encabezado { margin-bottom: 0; }
+  .donaciones-section .espinal-medio { aspect-ratio: 832 / 438; }
+  @media (min-width: 900px) {
+    .donaciones-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+    .donaciones-grid .espinal-pieza--video { grid-column: auto; } /* en Espinal ocupa dos columnas */
   }
 
   .sede-service-grid .program-card { display: grid; grid-template-columns: 1fr; gap: var(--e-2); padding: 22px 0; border-bottom: 1px solid var(--linea); }

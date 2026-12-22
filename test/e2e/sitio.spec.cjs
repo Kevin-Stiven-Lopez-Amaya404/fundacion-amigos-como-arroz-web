@@ -227,12 +227,15 @@ test("entrada: el video del homenaje arranca y «Entrar a la página» lleva al 
 
 test("videos: se cargan al pulsar el póster", async ({ page }) => {
   await ir(page, "index.html?temporada=off");
-  const boton = page.locator(".local-video-loader").first();
-  await boton.scrollIntoViewIfNeeded();
-  await boton.dispatchEvent("click"); // en celular la barra fija puede tapar el póster en la posición de la prueba
-  const video = page.locator(".testimonial-video-carousel video").first();
-  await expect(video).toHaveAttribute("controls", "");
-  await expect(video.locator("source")).toHaveAttribute("src", /\.mp4$/);
+  // Un video de testimonios y el de «Momentos de donación»
+  for (const zona of [".testimonial-video-carousel", "#donaciones"]) {
+    const boton = page.locator(`${zona} .local-video-loader`).first();
+    await boton.scrollIntoViewIfNeeded();
+    await boton.dispatchEvent("click"); // en celular la barra fija puede tapar el póster en la posición de la prueba
+    const video = page.locator(`${zona} video`).first();
+    await expect(video).toHaveAttribute("controls", "");
+    await expect(video.locator("source")).toHaveAttribute("src", /\.mp4$/);
+  }
 });
 
 test("datos vacíos no dejan secciones vacías; con ejemplo aparecen", async ({ page }) => {

@@ -11,7 +11,7 @@ const FOTOS = {
   siembra: "assets/siembra/becados/WhatsApp Image 2026-06-16 at 7.03.57 AM.jpeg",
   cosecha: "assets/cosecha/WhatsApp Image 2026-06-16 at 7.00.24 AM.jpeg",
   psicosocial: "assets/psicologia/1.jpg",
-  "sede-espinal": "assets/img/content/taller-educativo.jpg",
+  "sede-espinal": "assets/img/content/espinal-2026/baile.jpg",
   donar: "assets/img/hero/hero-principal.jpg"
 };
 mkdirSync(DESTINO, { recursive: true });
