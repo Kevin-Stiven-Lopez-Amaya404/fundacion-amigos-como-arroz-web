@@ -20,7 +20,7 @@ Con el programa [Siembra](../programas/siembra.html), la fundación mantiene 25 
 
 En 2026, la estrategia «La Salud Mental, una Responsabilidad Compartida» ha llegado a 329 padres de familia y 229 estudiantes de 22 instituciones educativas oficiales de Neiva, Rivera y Campoalegre. Hace parte del [acompañamiento psicosocial](../programas/psicosocial.html) de la fundación.
 
-«Hoy entendemos que la salud mental es una responsabilidad de todos y que el papel de las familias es fundamental en el desarrollo emocional de nuestros niños, niñas y adolescentes», dijo Moira del Carmen Landero, quien también destacó la importancia de fortalecer la resiliencia, la autoestima y el acompañamiento desde el hogar y los colegios.
+«Hoy entendemos que la salud mental es una responsabilidad de todos y que el papel de las familias es fundamental en el desarrollo emocional de nuestros niños, niñas y adolescentes», dijo Moira Quintero, quien también destacó la importancia de fortalecer la resiliencia, la autoestima y el acompañamiento desde el hogar y los colegios.
 
 ## Cómo apoyar
 
