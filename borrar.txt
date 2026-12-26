@@ -1,0 +1,2 @@
+assets/img/opt/img-team-andres-480.webp
+assets/img/opt/img-team-andres-720.webp
