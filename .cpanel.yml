@@ -1,7 +1,9 @@
 ---
-# cPanel → Git Version Control → «Deploy HEAD Commit» copia la página compilada (carpeta sitio/) a public_html.
-# No borra nada en public_html: .well-known (SSL), cgi-bin, .user.ini y php.ini se quedan.
+# cPanel → Git Version Control → «Deploy HEAD Commit» copia la página compilada (carpeta sitio/) a public_html
+# y borra solo los archivos de borrar.txt (los que salieron de la página; lo escribe el job micomco de CI).
+# Lo demás de public_html se queda: .well-known (SSL), cgi-bin, .user.ini y php.ini.
 deployment:
   tasks:
     - export DEPLOYPATH=/home/ifundaci3/public_html/
     - /bin/cp -R sitio/. $DEPLOYPATH
+    - while IFS= read -r f; do /bin/rm -f -- "$DEPLOYPATH$f"; done < borrar.txt
