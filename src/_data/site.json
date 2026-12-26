@@ -180,19 +180,19 @@
     },
     {
       "nombre": "Andrés Cabrera",
-      "cargo": "Acompañamiento",
+      "cargo": "Gestor psicosocial",
       "descripcion": "Impulsa el bienestar emocional, el acompañamiento familiar y el enfoque psicosocial.",
       "etiquetas": [
         "Bienestar",
         "Familias"
       ],
       "foto": {
-        "src": "assets/img/opt/img-team-andres-480.webp",
-        "srcset": "assets/img/opt/img-team-andres-480.webp 480w, assets/img/opt/img-team-andres-720.webp 720w",
-        "ancho": 720,
-        "alto": 960
+        "src": "assets/img/opt/img-team-andres-2026-480.webp",
+        "srcset": "assets/img/opt/img-team-andres-2026-480.webp 480w, assets/img/opt/img-team-andres-2026-960.webp 960w, assets/img/opt/img-team-andres-2026-1167.webp 1167w",
+        "ancho": 1167,
+        "alto": 1347
       },
-      "alt": "Andrés Cabrera, del equipo de acompañamiento psicosocial de la fundación"
+      "alt": "Andrés Cabrera, gestor psicosocial de la Fundación Amigos Como Arroz"
     },
     {
       "nombre": "Karol Rodriguez",
